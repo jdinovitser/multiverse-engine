@@ -40,7 +40,7 @@ export function SessionToolbar({ ex, lab }: { ex: Exploration; lab?: boolean }) 
             <History size={15} /> Checkpoints <span className="font-mono text-xs opacity-70">{s.checkpoints.length}</span>
           </button>
         </PopoverTrigger>
-        <PopoverContent className="w-80" align="end">
+        <PopoverContent className={`w-80 ${lab ? 'lab' : ''}`} align="end">
           <form
             className="flex gap-2"
             onSubmit={(e) => {
@@ -74,7 +74,7 @@ export function SessionToolbar({ ex, lab }: { ex: Exploration; lab?: boolean }) 
       <button className={btn} disabled={!ex.selected} onClick={() => setShareOpen(true)} data-testid="button-share">
         <Share2 size={15} /> Share
       </button>
-      {ex.selected && <ShareDialog p={ex.selected} open={shareOpen} onOpenChange={setShareOpen} />}
+      {ex.selected && <ShareDialog p={ex.selected} open={shareOpen} onOpenChange={setShareOpen} lab={lab} />}
       {ex.error && (
         <div role="alert" className="basis-full text-sm text-destructive mt-1" data-testid="text-session-error">
           {ex.error}
@@ -84,11 +84,11 @@ export function SessionToolbar({ ex, lab }: { ex: Exploration; lab?: boolean }) 
   );
 }
 
-function ShareDialog({ p, open, onOpenChange }: { p: Possibility; open: boolean; onOpenChange: (o: boolean) => void }) {
+function ShareDialog({ p, open, onOpenChange, lab }: { p: Possibility; open: boolean; onOpenChange: (o: boolean) => void; lab?: boolean }) {
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-xl">
+        <DialogContent className={`max-w-xl ${lab ? 'lab' : ''}`}>
           <DialogHeader>
             <DialogTitle className="font-display text-2xl">Take this world with you</DialogTitle>
             <DialogDescription>A poster of the selected concept, its origin, and its twist.</DialogDescription>

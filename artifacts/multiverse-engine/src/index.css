@@ -1,6 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import './styles/weird.css';
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
@@ -139,30 +140,33 @@
 
 .dark { color-scheme: dark; }
 
-/* "Specimen lab" — riso cream paper, coral ink, chartreuse, cobalt */
+/* "Night Shift Specimen Lab" — ultraviolet ink, acid chartreuse, hot magenta, tangerine */
 .lab {
-  --background: 44 60% 92%;
-  --foreground: 252 40% 14%;
-  --border: 252 30% 14%;
-  --card: 46 70% 96%;
-  --card-foreground: 252 40% 14%;
-  --card-border: 252 30% 14%;
-  --popover: 46 70% 96%;
-  --popover-foreground: 252 40% 14%;
-  --popover-border: 252 30% 14%;
-  --primary: 8 88% 58%;
-  --primary-foreground: 46 70% 97%;
-  --secondary: 74 82% 58%;
-  --secondary-foreground: 252 40% 14%;
-  --muted: 42 45% 85%;
-  --muted-foreground: 252 18% 38%;
-  --accent: 228 78% 52%;
-  --accent-foreground: 46 70% 97%;
-  --input: 252 30% 14%;
-  --ring: 228 78% 52%;
-  --elevate-1: rgba(30, 20, 60, 0.04);
-  --elevate-2: rgba(30, 20, 60, 0.09);
-  color-scheme: light;
+  --background: 264 40% 6%;
+  --foreground: 60 33% 94%;
+  --border: 264 24% 28%;
+  --card: 264 34% 10%;
+  --card-foreground: 60 33% 94%;
+  --card-border: 264 24% 28%;
+  --popover: 264 34% 10%;
+  --popover-foreground: 60 33% 94%;
+  --popover-border: 264 24% 32%;
+  --primary: 72 96% 58%;
+  --primary-foreground: 264 50% 7%;
+  --secondary: 322 82% 62%;
+  --secondary-foreground: 264 50% 7%;
+  --muted: 264 28% 15%;
+  --muted-foreground: 264 16% 74%;
+  --accent: 22 98% 63%;
+  --accent-foreground: 264 50% 7%;
+  --destructive: 352 88% 64%;
+  --destructive-foreground: 264 50% 7%;
+  --input: 264 24% 34%;
+  --ring: 72 96% 58%;
+  --elevate-1: rgba(230, 255, 120, 0.05);
+  --elevate-2: rgba(230, 255, 120, 0.1);
+  --app-font-serif: 'Syne', 'Bricolage Grotesque', ui-sans-serif, sans-serif;
+  color-scheme: dark;
   background: hsl(var(--background));
   color: hsl(var(--foreground));
 }
@@ -358,10 +362,10 @@ html.calm .story-art, html.calm .is-speaking .story-lantern, html.calm .is-speak
 .app-door .app-door__art { transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
 .app-door:hover .app-door__art, .app-door:focus-visible .app-door__art { transform: scale(1.06); }
 .app-door:hover, .app-door:focus-visible { transform: translateY(-3px); box-shadow: 0 30px 60px -30px hsl(var(--jade) / .55); }
-.app-door--lab { box-shadow: 6px 6px 0 hsl(252 30% 14%); }
+.app-door--lab { box-shadow: 6px 6px 0 hsl(72 96% 58%); }
 .app-door--explore { box-shadow: 6px 6px 0 #254c78; }
 .app-door--explore:hover, .app-door--explore:focus-visible { box-shadow: 9px 9px 0 #254c78; }
-.app-door--lab:hover, .app-door--lab:focus-visible { transform: translate(-2px,-2px) rotate(-.3deg); box-shadow: 9px 9px 0 hsl(252 30% 14%); }
+.app-door--lab:hover, .app-door--lab:focus-visible { transform: translate(-2px,-2px) rotate(-.3deg); box-shadow: 9px 9px 0 hsl(322 82% 62%); }
 .app-door:focus-visible { outline: 3px solid hsl(var(--brass)); outline-offset: 4px; border-radius: 2rem; }
 .app-door__specimen { transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
 .app-door--lab:hover .app-door__specimen { transform: rotate(2deg) scale(1.03); }

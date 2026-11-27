@@ -21,6 +21,7 @@ Both app entrances need clearly bounded boxes in different colors and prominent 
 
 - Build all functionality as new work; no old Open Door app code or Qloo integrations.
 - Use deterministic local generation, no paid APIs or required external AI.
+- Make It Weird should have a dark, modern, exciting interface with images and remain visually different from What If?. Keep its experimental identity distinct rather than applying one theme to both apps.
 - No mandatory login. Anonymous signed browser identity owns PostgreSQL projects, immutable versions and real activity.
 - Autosave unfinished prompts and changes; show saving/errors/conflicts honestly. Preserve recoverable local drafts and original browser saves.
 - Never expose public, on-demand, automatic or background paid AI image generation. Do not restore provider calls, generation routes, retries, or controls.

@@ -7,6 +7,7 @@ import { usePageMeta, timeAgo } from '@/lib/engine';
 import { StaticPlate, WorldArt } from '@/components/world-art';
 import { LIST_QUERY, activityLabel, asSession, leadPossibility, modeName, newestReadyByProject, projectHref } from '@/lib/projects';
 import { worldSignature } from '@/lib/art';
+import { WeirdObject } from '@/components/weird-objects';
 
 const RUMORS = [
   'a lighthouse that keeps the dark in', 'What if rain fell upward on Sundays?', 'a library with one book per citizen', 'What if cities migrated each winter?',
@@ -51,20 +52,23 @@ export default function Home() {
             </div>
           </Link>
           {/* CREATE */}
-          <Link href="/create" className="app-door app-door--lab lab lab-grid group relative block overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem] border-2 border-[hsl(252_30%_14%)] min-h-[310px] md:min-h-[600px] reveal" style={{ animationDelay: '120ms' }} data-testid="link-hero-create" aria-label="App 2 — Create: The Make It Weird Experience">
+          <Link href="/create" className="app-door app-door--lab lab lab-grid group relative block overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem] border-2 border-[hsl(72_96%_58%)] min-h-[310px] md:min-h-[600px] reveal" style={{ animationDelay: '120ms' }} data-testid="link-hero-create" aria-label="App 2 — Create: The Make It Weird Experience">
             <div className="relative z-[2] flex h-full min-h-[inherit] flex-col p-5 md:p-9">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 rounded-lg border-2 border-border bg-primary px-3 py-2 font-mono text-xs md:text-sm font-bold tracking-[0.12em] text-primary-foreground" data-testid="label-app-create"><FlaskConical size={16} /> APP 2 — CREATE</span>
+                <span className="inline-flex items-center gap-2 rounded-lg bg-primary px-3 py-2 font-mono text-xs md:text-sm font-bold tracking-[0.12em] text-primary-foreground" data-testid="label-app-create"><FlaskConical size={16} /> APP 2 — CREATE</span>
                 <span className="kicker !text-[0.58rem] opacity-75 hidden sm:inline">Experimental · lab</span>
               </div>
-              <div className="app-door__specimen mt-4 mx-auto w-[44%] md:w-[38%] max-w-[200px] aspect-square rotate-[-3deg] border-2 border-border bg-card p-1.5 shadow-[6px_6px_0_hsl(var(--border))]">
-                <StaticPlate k="lab" className="h-full w-full" imgClassName="app-door__art" showLabel={false} />
+              <div className="app-door__specimen relative mt-4 mx-auto w-[44%] md:w-[46%] max-w-[240px] aspect-square rotate-[-3deg] rounded-2xl overflow-hidden border-2 border-border bg-card shadow-[6px_6px_0_hsl(var(--secondary))]">
+                <div className="absolute inset-0 opacity-45" aria-hidden>
+                  <StaticPlate k="lab" className="h-full w-full" imgClassName="app-door__art" showLabel={false} />
+                </div>
+                <WeirdObject kind="umbrella" title="Illustrated example: an umbrella on legs" className="relative h-full w-full" />
               </div>
               <div className="mt-auto pt-4">
-                <p className="font-sans font-extrabold uppercase text-[2.5rem] leading-[0.85] md:text-[4.6rem] tracking-[-0.04em]">Make It <span className="inline-block bg-[hsl(var(--secondary))] px-2 -rotate-2">Weird</span></p>
-                <p className="mt-2 text-sm md:text-lg max-w-md text-[hsl(252_30%_22%)]">Drop in an ordinary object. Mutate it, splice it, crank the weirdness dial.</p>
-                <p className="mt-3 md:mt-5 font-mono text-[0.72rem] md:text-sm border-l-2 border-primary pl-3"><span className="opacity-60">You type: </span>"an umbrella" · delightfully weird</p>
-                <span className="mt-4 md:mt-7 inline-flex items-center gap-2 rounded-md border-2 border-border bg-primary px-5 py-3 font-mono text-xs tracking-[0.2em] text-primary-foreground shadow-[4px_4px_0_hsl(var(--border))] transition-transform group-hover:-translate-y-0.5">OPEN CREATE <ArrowRight size={15} /></span>
+                <p className="weird-hero-title uppercase text-[2.6rem] md:text-[4.8rem]">Make It <span className="inline-block text-primary -rotate-2">Weird</span></p>
+                <p className="mt-2 text-sm md:text-lg max-w-md weird-door-copy">Drop in an ordinary object. Mutate it, splice it, crank the weirdness dial.</p>
+                <p className="mt-3 md:mt-5 font-mono text-[0.72rem] md:text-sm border-l-2 border-secondary pl-3"><span className="opacity-60">You type: </span>"an umbrella" · delightfully weird</p>
+                <span className="mt-4 md:mt-7 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 font-mono text-xs font-bold tracking-[0.2em] text-primary-foreground shadow-[4px_4px_0_hsl(var(--secondary))] transition-transform group-hover:-translate-y-0.5">OPEN CREATE <ArrowRight size={15} /></span>
               </div>
             </div>
           </Link>

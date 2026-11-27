@@ -26,6 +26,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <path d="M6 30 V12 A5 5 0 0 1 16 12 V30 Z" fill="hsl(var(--background))" />
             </svg>
             <span className="kicker !text-[0.72rem] !tracking-[0.28em]">Possibility Engine</span>
+            {lab && <span className="hidden sm:inline weird-tag !text-[0.58rem] !py-0.5">Make It Weird</span>}
           </Link>
           <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
             {NAV.map((n) => {

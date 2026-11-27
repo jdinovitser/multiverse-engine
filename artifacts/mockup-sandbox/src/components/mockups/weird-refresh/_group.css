@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+.weird-current {
+  --app-font-sans: 'Bricolage Grotesque', sans-serif;
+  --app-font-serif: 'Fraunces', serif;
+  --app-font-mono: 'JetBrains Mono', monospace;
+  --background: 44 60% 92%;
+  --foreground: 252 40% 14%;
+  --border: 252 30% 14%;
+  --card: 46 70% 96%;
+  --card-foreground: 252 40% 14%;
+  --primary: 8 88% 58%;
+  --primary-foreground: 46 70% 97%;
+  --secondary: 74 82% 58%;
+  --secondary-foreground: 252 40% 14%;
+  --muted: 42 45% 85%;
+  --muted-foreground: 252 18% 38%;
+  --accent: 228 78% 52%;
+  --accent-foreground: 46 70% 97%;
+  color-scheme: light;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--app-font-sans);
+  background-image: linear-gradient(hsl(252 30% 14% / .07) 1px, transparent 1px), linear-gradient(90deg, hsl(252 30% 14% / .07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.weird-current h1 { font-family: var(--app-font-sans); font-weight: 800; }
+.weird-current .kicker { font-family: var(--app-font-mono); font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; }

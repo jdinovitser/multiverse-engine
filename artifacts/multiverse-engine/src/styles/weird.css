@@ -1,0 +1,72 @@
+/* Make It Weird — scoped "Night Shift Specimen Lab" styling. Everything here is under .lab */
+
+.lab.lab-grid, .lab .lab-grid {
+  background-color: hsl(var(--background));
+  background-image:
+    radial-gradient(900px 520px at 85% -8%, hsl(322 82% 45% / .22), transparent 65%),
+    radial-gradient(800px 520px at -10% 30%, hsl(72 96% 45% / .10), transparent 65%),
+    radial-gradient(700px 500px at 60% 110%, hsl(22 98% 50% / .12), transparent 70%),
+    linear-gradient(hsl(60 33% 94% / .045) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(60 33% 94% / .045) 1px, transparent 1px);
+  background-size: auto, auto, auto, 32px 32px, 32px 32px;
+  background-attachment: scroll;
+}
+
+.lab h1, .lab h2, .lab h3, .lab .font-display { font-weight: 700; letter-spacing: -0.035em; }
+.lab .italic { font-style: normal; }
+.lab ::selection { background: hsl(var(--primary) / .45); color: hsl(var(--foreground)); }
+.lab :focus-visible { outline: 3px solid hsl(var(--primary)); outline-offset: 3px; }
+
+.lab .lab-card {
+  border: 2px solid hsl(var(--border));
+  box-shadow: 5px 5px 0 hsl(264 60% 2%);
+  background-image: linear-gradient(160deg, hsl(264 40% 14% / .9), hsl(264 34% 10%) 55%);
+}
+.lab .lab-card:hover { box-shadow: 7px 7px 0 hsl(var(--primary)); border-color: hsl(var(--primary) / .7); }
+.lab .ring-accent { --tw-ring-color: hsl(var(--primary)); }
+
+.lab select, .lab textarea, .lab input { color: hsl(var(--foreground)); }
+.lab select option { background: hsl(var(--card)); color: hsl(var(--foreground)); }
+
+/* Hero */
+.weird-hero-title { font-family: 'Syne', sans-serif; font-weight: 800; line-height: .86; letter-spacing: -0.05em; }
+.weird-strike { position: relative; display: inline-block; color: hsl(var(--muted-foreground)); }
+.weird-strike::after { content: ''; position: absolute; left: -2%; right: -2%; top: 52%; height: .09em; background: hsl(var(--secondary)); transform: rotate(-4deg); }
+.weird-acid { color: hsl(var(--primary)); display: inline-block; transform: rotate(-2deg); }
+.weird-tag { font-family: var(--app-font-mono); font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; padding: .3rem .6rem; border-radius: 999px; border: 1.5px solid hsl(var(--primary) / .55); color: hsl(var(--primary)); background: hsl(var(--primary) / .08); }
+
+.weird-stage { position: relative; aspect-ratio: 1 / 1; border-radius: 2rem; overflow: hidden; border: 2px solid hsl(var(--border)); background: hsl(264 40% 4%); box-shadow: 10px 10px 0 hsl(var(--secondary)); }
+.weird-stage__plate { position: absolute; inset: 0; opacity: .5; filter: saturate(1.4) hue-rotate(-30deg) contrast(1.1); }
+.weird-stage__veil { position: absolute; inset: 0; background: radial-gradient(60% 55% at 50% 55%, transparent 10%, hsl(264 50% 4% / .9) 100%); }
+.weird-orbit { position: absolute; border-radius: 1.25rem; border: 2px solid hsl(var(--border)); background: hsl(264 34% 10% / .92); backdrop-filter: blur(6px); padding: .5rem; box-shadow: 4px 4px 0 hsl(264 60% 2%); }
+.weird-float { animation: weird-float 5s ease-in-out infinite alternate; }
+.weird-float--2 { animation-delay: -1.6s; animation-duration: 6.2s; }
+.weird-float--3 { animation-delay: -3s; animation-duration: 5.6s; }
+@keyframes weird-float { from { transform: translateY(0) rotate(var(--r, 0deg)); } to { transform: translateY(-10px) rotate(calc(var(--r, 0deg) * -1)); } }
+
+.weird-example { transition: transform .22s cubic-bezier(.3,1.6,.5,1), border-color .2s, box-shadow .2s; }
+.weird-example:hover, .weird-example:focus-visible { transform: translateY(-4px) rotate(-1deg); border-color: hsl(var(--primary)); box-shadow: 6px 6px 0 hsl(var(--primary)); }
+.weird-example:hover .weird-svg, .weird-example:focus-visible .weird-svg { transform: scale(1.06) rotate(2deg); }
+.weird-svg { transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+
+.weird-marquee { display: flex; gap: 2.5rem; width: max-content; animation: weird-marquee 38s linear infinite; }
+@keyframes weird-marquee { to { transform: translateX(-50%); } }
+
+.weird-level[aria-checked='true'] { box-shadow: 4px 4px 0 hsl(var(--secondary)); }
+
+.weird-door-copy { color: hsl(var(--muted-foreground)); }
+
+@media (max-width: 767px) {
+  .app-door--lab .app-door__specimen { top: 1rem; right: 1rem; width: 3rem; border-radius: .75rem; box-shadow: 3px 3px 0 hsl(var(--secondary)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weird-float, .weird-marquee { animation: none !important; }
+  .weird-example, .weird-svg { transition: none !important; transform: none !important; }
+}
+html.calm .weird-float, html.calm .weird-marquee { animation: none !important; }
+html.calm .weird-example, html.calm .weird-svg { transform: none !important; }
+
+/* Secondary (magenta) surfaces always carry dark ink for contrast */
+.lab .bg-secondary, .lab .hover\:bg-secondary:hover { color: hsl(var(--secondary-foreground)); }
+.lab .hover\:bg-primary:hover { color: hsl(var(--primary-foreground)); }

@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Bookmark, Columns2, FlaskConical, Merge, RefreshCw, Shuffle, Star, Trash2 } from 'lucide-react';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { LAB_OPERATIONS, WEIRD_LEVELS, combinePossibilities, levelName, mutatePossibility, usePageMeta, type Possibility, type ExplorationSession } from '@/lib/engine';
 import { readPrefs } from '@/lib/prefs';
 import { useExploration } from '@/hooks/use-exploration';
-import { Portal } from '@/components/portal';
+import { StaticPlate } from '@/components/world-art';
+import { WeirdObject, WEIRD_SHOWCASE } from '@/components/weird-objects';
 import { WorldPlate } from '@/components/world-plate';
 import { SaveState } from '@/components/save-state';
 import { SeedInput } from '@/components/seed-input';
@@ -62,15 +63,15 @@ export default function MakeItWeirdPage() {
   };
 
   const levelPicker = (
-    <fieldset className="mt-6">
+    <fieldset className="mt-5">
       <legend className="kicker text-muted-foreground">Weirdness dial</legend>
-      <div role="radiogroup" className="mt-3 grid grid-cols-3 gap-2 max-w-lg">
+      <div role="radiogroup" className="mt-3 grid grid-cols-3 gap-2 max-w-xl">
         {WEIRD_LEVELS.map((w) => (
           <button type="button" role="radio" aria-checked={level === w.level} key={w.level} onClick={() => { setLevel(w.level); ex.setDraftWeirdness(w.level); }}
-            className={`text-left p-3 rounded-xl border-2 border-border transition-transform ${level === w.level ? 'bg-primary text-primary-foreground -rotate-1 shadow-[4px_4px_0_hsl(var(--border))]' : 'bg-card hover:-translate-y-0.5'}`} data-testid={`button-level-${w.level}`}>
+            className={`weird-level text-left p-3 rounded-xl border-2 transition-transform ${level === w.level ? 'bg-primary text-primary-foreground border-primary -rotate-1' : 'bg-card border-border text-foreground hover:-translate-y-0.5 hover:border-primary/60'}`} data-testid={`button-level-${w.level}`}>
             <span className="font-mono text-xs">0{w.level}</span>
-            <span className="block font-display text-lg leading-tight">{w.name}</span>
-            <span className="block text-xs opacity-75">{w.note}</span>
+            <span className="block font-display text-base sm:text-lg leading-tight">{w.name}</span>
+            <span className={`block text-xs ${level === w.level ? 'opacity-85' : 'text-muted-foreground'}`}>{w.note}</span>
           </button>
         ))}
       </div>
@@ -78,22 +79,65 @@ export default function MakeItWeirdPage() {
   );
 
   if (!ex.session) {
+    const tryExample = (seed: string) => { const err = ex.start(seed, level); if (err) ex.setError(err); };
     return (
-      <section className="mx-auto max-w-7xl px-5 pt-12 md:pt-20 pb-10 grid md:grid-cols-[1.25fr_1fr] gap-12 items-center">
-        <div className="rise">
-          <p className="kicker text-primary">Create · The Make It Weird Experience</p>
-          <p className="mt-2 text-sm text-muted-foreground">Transform what exists into something unexpected. Bring an ordinary thing; mutate, splice and escalate it.</p>
-          <h1 className="mt-4 text-5xl md:text-7xl leading-[0.92] tracking-tight">Bring us something <span className="inline-block bg-secondary px-3 -rotate-2 border-2 border-border">ordinary.</span> We will make it weird.</h1>
-          {ex.loadError && <p role="alert" className="mt-6 text-destructive text-sm">{ex.loadError}</p>}
-          <div className="mt-6"><SaveState ex={ex} lab /></div>
-          <div className="mt-10">
-            <SeedInput lab prompt="Specimen for the bench" placeholder="a coffee mug, a commute, a birthday..." examples={EXAMPLES} cta="Make it weird" value={ex.draftText} onValueChange={ex.setDraftText} disabled={ex.loading} onSubmit={(t) => ex.start(t, level)}>
-              {levelPicker}
-            </SeedInput>
+      <div className="overflow-x-clip">
+        <section className="mx-auto max-w-7xl px-5 pt-8 md:pt-14 pb-8 grid lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-14 items-start">
+          <div className="rise min-w-0">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="weird-tag" data-testid="label-create-app">App 2 · Create</span>
+                <span className="kicker !text-[0.6rem] text-muted-foreground">The Make It Weird Experience</span>
+              </div>
+              <div className="lg:hidden w-20 h-20 shrink-0 rounded-2xl border border-secondary/60 bg-card -rotate-6" aria-hidden>
+                <WeirdObject kind="umbrella" className="h-full w-full" />
+              </div>
+            </div>
+            <h1 className="weird-hero-title mt-5 text-[2.9rem] sm:text-6xl md:text-[5.2rem]">
+              <span className="weird-strike">Ordinary</span> in.<br /><span className="weird-acid">Weird</span> out.
+            </h1>
+            <p className="mt-4 text-base md:text-lg text-muted-foreground max-w-xl">Put an everyday thing on the bench. Mutate it, splice it with another specimen, and crank the dial until it becomes an invention nobody asked for.</p>
+            {ex.loadError && <p role="alert" className="mt-4 text-destructive text-sm">{ex.loadError}</p>}
+            <div className="mt-4"><SaveState ex={ex} lab /></div>
+            <div className="mt-6">
+              <SeedInput lab prompt="Specimen for the bench" placeholder="a coffee mug, a commute, a birthday..." examples={EXAMPLES} cta="Make it weird" value={ex.draftText} onValueChange={ex.setDraftText} disabled={ex.loading} onSubmit={(t) => ex.start(t, level)}>
+                {levelPicker}
+              </SeedInput>
+            </div>
           </div>
-        </div>
-        <div className="w-full max-w-[18rem] md:max-w-[22rem] mx-auto"><Portal art="lab" label="A workshop doorway full of specimens" /><p className="mt-3 text-center plate-label !bg-transparent text-muted-foreground">Original plate · static artwork</p></div>
-      </section>
+          <div className="relative w-full max-w-[22rem] sm:max-w-[26rem] mx-auto lg:mt-6" aria-hidden>
+            <div className="weird-stage">
+              <StaticPlate k="lab" className="weird-stage__plate" showLabel={false} />
+              <div className="weird-stage__veil" />
+              <WeirdObject kind="mug" className="absolute inset-[16%] w-[68%] h-[68%]" />
+            </div>
+            <div className="weird-orbit weird-float w-[34%] -left-3 top-6" style={{ '--r': '-6deg' } as CSSProperties}><WeirdObject kind="umbrella" /></div>
+            <div className="weird-orbit weird-float weird-float--2 w-[30%] -right-3 top-[38%]" style={{ '--r': '5deg' } as CSSProperties}><WeirdObject kind="plant" /></div>
+            <div className="weird-orbit weird-float weird-float--3 w-[30%] left-[12%] -bottom-5" style={{ '--r': '3deg' } as CSSProperties}><WeirdObject kind="printer" /></div>
+            <p className="mt-8 text-center plate-label !bg-transparent text-muted-foreground">Illustrated examples · static artwork</p>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-5 pb-6" aria-labelledby="ex-h">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-t-2 border-border pt-8">
+            <div>
+              <h2 id="ex-h" className="text-2xl md:text-3xl">Specimens waiting on the shelf</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Hand-drawn examples, not saved work. Pick one to start it at level 0{level}, {levelName(level)}.</p>
+            </div>
+          </div>
+          <ul className="mt-6 flex md:grid md:grid-cols-4 gap-4 overflow-x-auto pb-3 -mx-5 px-5 md:mx-0 md:px-0 snap-x">
+            {WEIRD_SHOWCASE.map((w, i) => (
+              <li key={w.kind} className="snap-start shrink-0 w-[62%] sm:w-[40%] md:w-auto">
+                <button type="button" disabled={ex.loading} onClick={() => tryExample(w.seed)} className="weird-example w-full text-left rounded-2xl border-2 border-border bg-card p-3 disabled:opacity-50" style={{ transform: `rotate(${[-1, 0.8, -0.5, 1][i]}deg)` }} data-testid={`button-showcase-${w.kind}`}>
+                  <span className="block rounded-xl overflow-hidden bg-[hsl(264_40%_5%)]"><WeirdObject kind={w.kind} title={w.caption} className="w-full aspect-square" /></span>
+                  <span className="mt-3 block kicker !text-[0.58rem] text-primary">Start with "{w.seed}"</span>
+                  <span className="mt-1 block font-display text-lg leading-tight">{w.caption}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     );
   }
 
@@ -103,9 +147,9 @@ export default function MakeItWeirdPage() {
     <div className="mx-auto max-w-7xl px-5 pt-10">
       <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b-2 pb-8">
         <div className="min-w-0">
-          <button onClick={ex.reset} className="kicker text-muted-foreground hover:text-primary inline-flex items-center gap-2" data-testid="button-new-specimen"><RefreshCw size={12} /> New specimen</button>
+          <span className="weird-tag mr-3">App 2 · Create</span><button onClick={ex.reset} className="kicker text-muted-foreground hover:text-primary inline-flex items-center gap-2" data-testid="button-new-specimen"><RefreshCw size={12} /> New specimen</button>
           <h1 className="mt-3 text-3xl md:text-5xl leading-tight" data-testid="text-specimen">
-            {s.input.text} <span className="align-middle inline-block text-sm font-mono bg-primary text-primary-foreground px-2 py-1 rotate-2 border-2 border-border">LVL {s.input.weirdness ?? 1} {levelName(s.input.weirdness ?? 1).toUpperCase()}</span>
+            {s.input.text} <span className="align-middle inline-block text-sm font-mono bg-primary text-primary-foreground px-2 py-1 rotate-2 rounded-md">LVL {s.input.weirdness ?? 1} {levelName(s.input.weirdness ?? 1).toUpperCase()}</span>
           </h1>
           {ex.meta?.notice && <p className="mt-2 text-sm text-accent">{ex.meta.notice}</p>}
         </div>
@@ -121,7 +165,7 @@ export default function MakeItWeirdPage() {
       <div ref={benchRef} className="scroll-mt-20">
         {sel ? <Bench key={sel.id} p={sel} projectId={projectId} onSave={ex.save} saved={ex.status === 'saved'} custom={ui.customMutation ?? ''} setCustom={(v) => setUi({ customMutation: v })} partnerId={ui.partnerId} setPartner={(v) => setUi({ partnerId: v })} all={s.possibilities} favorite={s.favorites.includes(sel.id)} onFavorite={() => ex.toggleFavorite(sel.id)} onResult={ex.add} onError={ex.setError} /> : (
           <div className="mt-16 lab-card bg-card rounded-2xl p-12 text-center">
-            <FlaskConical className="mx-auto" />
+            <FlaskConical className="mx-auto text-primary" />
             <p className="mt-3 font-display text-2xl">Pick a specimen to put it on the bench.</p>
           </div>
         )}
@@ -197,7 +241,7 @@ function Bench({ p, projectId, onSave, saved, custom, setCustom, partnerId, setP
         <p className="mt-3 font-display italic text-xl text-muted-foreground">{p.subtitle}</p>
         <div className="mt-5"><ListenButton p={p} projectId={projectId} onSave={onSave} saved={saved} variant="lab" /></div>
         <p className="mt-6 text-lg leading-relaxed">{p.description}</p>
-        <div className="mt-6 p-5 rounded-xl border-2 border-border bg-secondary -rotate-[0.6deg]">
+        <div className="mt-6 p-5 rounded-xl bg-secondary text-secondary-foreground -rotate-[0.6deg]">
           <p className="kicker">The twist</p>
           <p className="mt-1 font-display text-xl leading-snug">{p.twist}</p>
         </div>
