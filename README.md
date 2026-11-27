@@ -1,11 +1,13 @@
-# Multiverse Engine
+# Possibility Engine
 
 **One engine. Infinite possibilities.**
 
-An account-free, browser-local creative playground with two experiences:
+One reusable possibility-generation platform, demonstrated through two distinct creative applications in the Multiverse experience:
 
-- **WHAT IF?** — propose a changed world, enter three interpretations, explore consequences, make decisions, and revisit a branching reality map.
-- **MAKE IT WEIRD** — transform an ordinary idea at three weirdness levels, mutate it, combine discoveries, and download a branded concept poster.
+- **EXPLORE — The What If? Experience:** discover what could happen. Propose a hypothetical world, enter three interpretations, explore consequences and decisions, and revisit branching realities.
+- **CREATE — The Make It Weird Experience:** transform what exists into something unexpected. Mutate ordinary objects and ideas, combine variations, and download a concept poster.
+
+These applications have different strategies, journeys and outcomes, not separate AI models or infrastructure. They share the UI-independent engine, saved workspace, history, and Storyteller.
 
 ## Run
 
@@ -16,19 +18,22 @@ pnpm install
 PORT=19149 BASE_PATH=/ pnpm --filter @workspace/multiverse-engine dev
 ```
 
-Open `/` for the collection, `/what-if` for the alternate-reality application, or `/make-it-weird` for the creative application. Both experiences are separately addressable within one deployable web application and share the same runtime. They are **not separate deployment artifacts**.
+Open `/` for Home, `/explore` for alternate realities, `/create` for the creative laboratory, `/multiverse` for your collection, and `/history` for the journal and version history. Original `/what-if`, `/make-it-weird` and `/saved` URLs still work.
 
-On Replit, use the existing **Multiverse Engine** workflow, which supplies routing and port configuration. The template API server is not needed by this product. No database, login, API key, or external generation service is required.
+Run both managed workflows: **Multiverse Engine** and **API Server**. The API requires PostgreSQL, `SESSION_SECRET`, and App Storage for the four preserved paintings. Apply development schema with `pnpm --filter @workspace/db push`. No mandatory account or external AI generation service is required. The preview proxy routes `/api` to the API server.
 
 ## Checks and builds
 
 ```sh
 pnpm --filter @workspace/scripts exec tsx --test ../packages/possibility-engine/engine.test.ts
+pnpm --filter @workspace/scripts exec tsx --test ../packages/possibility-engine/api.test.ts
+pnpm --filter @workspace/scripts exec tsx --test ../packages/possibility-engine/storyteller.test.ts
+pnpm --filter @workspace/api-server typecheck
 pnpm --filter @workspace/multiverse-engine typecheck
 PORT=19149 BASE_PATH=/ pnpm --filter @workspace/multiverse-engine build
 ```
 
-The build output is `artifacts/multiverse-engine/dist/public/`. Serve it as a single-page application with an index fallback for nested routes. Browser-local saved data stays on the browser and origin where it was created; publishing to another origin does not transfer it.
+The frontend output is `artifacts/multiverse-engine/dist/public/`. Serve it with SPA fallback and the accompanying `/api` server. API integration tests require the running preview proxy. Publishing to another origin does not transfer the anonymous cookie or old localStorage saves.
 
 ## Repository map
 
@@ -50,10 +55,24 @@ Scores are local editorial heuristics, not scientifically validated measurements
 
 ## Saving and sharing
 
-Save an exploration explicitly to keep it on this device. Favorites, branches, and checkpoints are part of that saved session. Storage errors are shown instead of silently claiming success. Deleting browser data removes local explorations. Concept downloads are self-contained SVG posters; printing uses the browser print dialog.
+Unfinished prompts, worlds, favorites, branches and checkpoints autosave to the backend. The save indicator only confirms server acknowledgement. Writes use revision checks and idempotency keys; conflicts never silently overwrite another tab. A browser recovery cache retains pending drafts. My Multiverse supports resume, rename, favorites, duplicate, complete and recoverable trash. History has real activity, version comparison and restore-as-new revisions, retaining later versions. Old local sessions can be imported without deleting their originals.
+
+Projects belong to a signed HttpOnly browser cookie, not to a user-supplied owner ID. Clearing it loses access; cross-device recovery is not promised. Concept downloads remain self-contained SVG posters; printing uses the browser print dialog.
+
+## Images and cost protection
+
+Four original paintings are pre-created assets served read-only from App Storage. Seeded SVG landscapes and CSS effects provide local visual variation. Existing saved image references are retained and ready artwork remains viewable.
+
+There is **no runtime AI image provider, generation endpoint, generation button, polling job or automatic image-generation retry**. The unused OpenAI integration package was removed. Local text/idea generation and procedural SVG illustration do not call AI services. Static delivery, hosting and database/storage usage can still incur platform costs; this is not a claim of zero operating cost.
+
+## The Storyteller
+
+Existing possibility content is arranged into five chapters and spoken through the browser Web Speech API. Opening a story is silent; Play starts narration. Pause, Resume, Restart, Stop, real event-based progress and a complete readable transcript are available. No audio files or new stories are generated.
+
+Only installed `localService` voices are eligible. The app prefers American English and recognised mature male voice names, then another local American or English voice. Gender is not standardised in browser metadata, so this is best-effort, not a promise. Remote-only or unsupported browsers retain the reading experience with an actionable notice. No paid narration, service keys or per-listen charges are introduced. See [Storyteller implementation and limitations](docs/storyteller.md).
 
 ## Honest provenance
 
-All new application and engine code was built here using Replit Agent. No Kiro session has been run or verified. The supplied brief referred to pre-existing Open Door artwork, but only the text brief was supplied; none of those external assets or old application code is included. The current doorway is original SVG/CSS. See [asset disclosure](docs/asset-disclosure.md) and [development provenance](docs/development-provenance.md).
+All new application and engine code was built here using Replit Agent. No Kiro session has been run or verified. The supplied brief referred to pre-existing Open Door artwork, but only text was supplied; none of those external assets or old application code is included. The experience uses original pre-created paintings plus SVG/CSS. See [asset disclosure](docs/asset-disclosure.md) and [development provenance](docs/development-provenance.md).
 
 New source code is MIT-licensed. Third-party dependencies and fonts retain their own licenses. No rights to absent legacy artwork are granted.

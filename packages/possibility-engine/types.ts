@@ -17,8 +17,17 @@ export interface CombineRequest { first: Possibility; second: Possibility; seed?
 export interface MutationRequest { possibility: Possibility; operation: string; seed?: number }
 export interface ExplorationCheckpoint { id: string; label: string; createdAt: string; snapshot: string }
 export interface ExplorationSession {
+  draft?: boolean;
   id: string; title: string; input: EngineInput; possibilities: Possibility[];
   history: { id: string; possibilityId: string; action: string; timestamp: string }[];
   checkpoints: ExplorationCheckpoint[]; createdAt: string; updatedAt: string; selectedId?: string; favorites: string[];
+  /** Optional resumable view context. Unknown/deleted IDs must fall back gracefully. */
+  uiState?: ExplorationUiState;
+}
+export interface ExplorationUiState {
+  activeCategory?: string;
+  comparePair?: [string, string];
+  customMutation?: string;
+  partnerId?: string;
 }
 export type ComparisonResult = { dimension: string; first: string; second: string }[];

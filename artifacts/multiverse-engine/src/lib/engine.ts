@@ -111,7 +111,7 @@ export function timeAgo(iso: string) {
 
 export function usePageMeta(title: string, description: string) {
   useEffect(() => {
-    document.title = `${title} | Multiverse Engine`;
+    document.title = `${title} | Possibility Engine`;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
   }, [title, description]);
 }

@@ -5,6 +5,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { useToast } from '@/hooks/use-toast';
 import { conceptSvg, downloadSvg, levelName, timeAgo, type Possibility } from '@/lib/engine';
 import type { Exploration } from '@/hooks/use-exploration';
+import { SaveState } from './save-state';
 
 export function SessionToolbar({ ex, lab }: { ex: Exploration; lab?: boolean }) {
   const { toast } = useToast();
@@ -13,22 +14,25 @@ export function SessionToolbar({ ex, lab }: { ex: Exploration; lab?: boolean }) 
   if (!ex.session) return null;
   const s = ex.session;
   const btn = `inline-flex items-center gap-2 px-3.5 py-2 text-sm rounded-full transition-colors ${lab ? 'border-2 border-border bg-card hover:bg-secondary' : 'border hover:border-primary hover:text-primary'}`;
-  const statusText = { unsaved: 'Not saved yet', saved: 'Saved on this device', changed: 'Unsaved changes' }[ex.status];
+  const st = ex.status;
+  const [busy, setBusy] = useState(false);
 
   return (
     <div className="no-print flex flex-wrap items-center gap-2">
-      <span className={`kicker mr-2 inline-flex items-center gap-2 ${ex.status === 'saved' ? 'text-accent' : 'text-muted-foreground'}`} data-testid="status-save" aria-live="polite">
-        <span className={`h-2 w-2 rounded-full ${ex.status === 'saved' ? 'bg-accent' : ex.status === 'changed' ? 'bg-primary' : 'bg-muted-foreground'}`} />
-        {statusText}
-      </span>
+      <SaveState ex={ex} lab={lab} compact />
       <button
         className={btn}
         data-testid="button-save-session"
         onClick={() => {
-          if (ex.save()) toast({ title: 'Session saved', description: 'Find it any time under Saved.' });
+          if (busy) return;
+          setBusy(true);
+          ex.save().then((ok) => {
+            if (ok) toast({ title: 'World kept', description: 'Find it any time in My Multiverse.' });
+            else toast({ title: 'Not saved', description: ex.error ?? 'Nothing was overwritten. Try again.', variant: 'destructive' });
+          }).finally(() => setBusy(false));
         }}
       >
-        <Bookmark size={15} /> Save
+        <Bookmark size={15} /> {busy || st === 'saving' ? 'Saving' : 'Save'}
       </button>
       <Popover>
         <PopoverTrigger asChild>
@@ -108,7 +112,7 @@ function ShareDialog({ p, open, onOpenChange }: { p: Possibility; open: boolean;
 export function PrintSheet({ p }: { p: Possibility }) {
   return (
     <section className="print-only p-10 font-serif">
-      <p className="kicker">Multiverse Engine · {p.mode === 'what-if' ? 'What If?' : `Make It Weird · Level ${p.weirdness} ${levelName(p.weirdness)}`}</p>
+      <p className="kicker">Possibility Engine · {p.mode === 'what-if' ? 'What If?' : `Make It Weird · Level ${p.weirdness} ${levelName(p.weirdness)}`}</p>
       <h1 className="text-4xl mt-4 italic">{p.title}</h1>
       <p className="mt-2 font-mono text-sm">Input: "{p.originalInput}"</p>
       <p className="mt-6 text-lg">{p.description}</p>

@@ -1,12 +1,16 @@
-import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useMemo, useRef, type KeyboardEvent } from 'react';
 import { CornerDownRight, GitBranch, RefreshCw, Sparkles } from 'lucide-react';
-import { Door, CATEGORIES, usePageMeta, continueExploration, branchFromPossibility, type CategoryKey, type Possibility } from '@/lib/engine';
+import { CATEGORIES, usePageMeta, continueExploration, branchFromPossibility, type CategoryKey, type Possibility, type ExplorationSession } from '@/lib/engine';
 import { useExploration } from '@/hooks/use-exploration';
+import { Portal } from '@/components/portal';
+import { WorldPlate } from '@/components/world-plate';
+import { SaveState } from '@/components/save-state';
 import { SeedInput } from '@/components/seed-input';
 import { PossibilityCard } from '@/components/possibility-card';
 import { SessionToolbar } from '@/components/session-toolbar';
 import { BranchMap } from '@/components/branch-map';
 import { ComparePanel } from '@/components/compare-panel';
+import { ListenButton } from '@/components/storyteller/listen-button';
 
 const EXAMPLES = [
   'What if humans never needed sleep?',
@@ -19,9 +23,14 @@ const EXAMPLES = [
 ];
 
 export default function WhatIfPage() {
-  usePageMeta('What If?', 'Name one change and step through three doors into alternate realities that took it seriously.');
+  usePageMeta('Explore: The What If? Experience', 'Name one change and step through three doors into alternate realities that took it seriously.');
   const ex = useExploration('what-if');
+  const projectId = ex.projectId ?? null;
   const detailRef = useRef<HTMLDivElement>(null);
+
+  const ui = ex.session?.uiState ?? {};
+  const setUi = (patch: Partial<NonNullable<ExplorationSession['uiState']>>) => ex.update((cur) => ({ ...cur, uiState: { ...cur.uiState, ...patch } }));
+  const activeCat: CategoryKey = CATEGORIES.some((c) => c.key === ui.activeCategory) ? (ui.activeCategory as CategoryKey) : 'dailyLife';
 
   const open = (id: string) => {
     ex.setSelectedId(id);
@@ -30,17 +39,19 @@ export default function WhatIfPage() {
 
   if (!ex.session) {
     return (
-      <section className="mx-auto max-w-5xl px-5 pt-16 md:pt-24 pb-10 grid md:grid-cols-[1fr_auto] gap-12 items-center">
+      <section className="mx-auto max-w-7xl px-5 pt-12 md:pt-20 pb-10 grid md:grid-cols-[1.25fr_1fr] gap-12 items-center">
         <div className="rise">
-          <p className="kicker text-primary">Destination one / alternate realities</p>
+          <p className="kicker text-[hsl(var(--jade))]">Explore · The What If? Experience</p>
+          <p className="mt-2 text-sm text-muted-foreground">Discover what could happen. Bring a hypothetical; follow its consequences through branching realities.</p>
           <h1 className="mt-4 text-5xl md:text-7xl leading-[0.95] tracking-tight">What if <em className="text-primary">this</em> had gone differently?</h1>
           <p className="mt-6 text-lg text-muted-foreground max-w-xl">Name one change. Three doors appear, each opening onto a world that took it seriously.</p>
           {ex.loadError && <p role="alert" className="mt-6 text-destructive text-sm">{ex.loadError}</p>}
+          <div className="mt-6"><SaveState ex={ex} /></div>
           <div className="mt-10">
-            <SeedInput prompt="Your premise" placeholder="What if gravity took weekends off..." examples={EXAMPLES} cta="Open the possibilities" onSubmit={(t) => ex.start(t)} />
+            <SeedInput prompt="Your premise" placeholder="What if gravity took weekends off..." examples={EXAMPLES} cta="Open the possibilities" value={ex.draftText} onValueChange={ex.setDraftText} disabled={ex.loading} onSubmit={(t) => ex.start(t)} />
           </div>
         </div>
-        <div className="hidden md:block drift"><Door theme="amber" label="The threshold" caption="Awaiting a premise" size={220} /></div>
+        <div className="w-full max-w-[18rem] md:max-w-[22rem] mx-auto"><Portal art="forest" label="A forest portal lit by lanterns" /><p className="mt-3 text-center plate-label !bg-transparent text-muted-foreground">Original plate · static artwork</p></div>
       </section>
     );
   }
@@ -73,7 +84,7 @@ export default function WhatIfPage() {
 
       <div ref={detailRef} className="scroll-mt-20">
         {ex.selected ? (
-          <WorldDetail key={ex.selected.id} p={ex.selected} favorite={s.favorites.includes(ex.selected.id)} onFavorite={() => ex.toggleFavorite(ex.selected!.id)}
+          <WorldDetail key={ex.selected.id} p={ex.selected} projectId={projectId} onSave={ex.save} saved={ex.status === 'saved'} cat={activeCat} setCat={(c) => setUi({ activeCategory: c })} favorite={s.favorites.includes(ex.selected.id)} onFavorite={() => ex.toggleFavorite(ex.selected!.id)}
             onFollow={(cat, decision) => {
               ex.update((cur) => continueExploration(cur, ex.selected!.id, cat, decision));
               window.scrollTo({ top: detailRef.current?.offsetTop ?? 0, behavior: 'smooth' });
@@ -86,7 +97,7 @@ export default function WhatIfPage() {
         ) : (
           <div className="mt-16 text-center py-16 border border-dashed rounded-2xl">
             <p className="font-display italic text-2xl">Choose a door.</p>
-            <p className="mt-2 text-muted-foreground text-sm">Each world has seven rooms, a handful of decisions, and at least one twist.</p>
+            <p className="mt-2 text-muted-foreground text-sm">Each world has ten rooms, a handful of decisions, and at least one twist.</p>
           </div>
         )}
       </div>
@@ -102,14 +113,13 @@ export default function WhatIfPage() {
 
       <section className="mt-20" aria-labelledby="cmp-h">
         <h2 id="cmp-h" className="text-3xl">Hold two worlds side by side</h2>
-        <div className="mt-6"><ComparePanel items={s.possibilities} /></div>
+        <div className="mt-6"><ComparePanel items={s.possibilities} value={ui.comparePair ?? [s.possibilities[0]?.id ?? '', s.possibilities[1]?.id ?? '']} onChange={(pair) => setUi({ comparePair: pair })} /></div>
       </section>
     </div>
   );
 }
 
-function WorldDetail({ p, favorite, onFavorite, onFollow, onBranch }: { p: Possibility; favorite: boolean; onFavorite: () => void; onFollow: (c: CategoryKey, d?: string) => void; onBranch: (c: CategoryKey) => void }) {
-  const [cat, setCat] = useState<CategoryKey>('dailyLife');
+function WorldDetail({ p, projectId, onSave, saved, cat, setCat, favorite, onFavorite, onFollow, onBranch }: { p: Possibility; projectId: string | null; onSave: () => Promise<boolean>; saved: boolean; cat: CategoryKey; setCat: (c: CategoryKey) => void; favorite: boolean; onFavorite: () => void; onFollow: (c: CategoryKey, d?: string) => void; onBranch: (c: CategoryKey) => void }) {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const onKey = (e: KeyboardEvent, i: number) => {
     const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
@@ -127,6 +137,7 @@ function WorldDetail({ p, favorite, onFavorite, onFollow, onBranch }: { p: Possi
 
   return (
     <article className={`theme-${p.theme} mt-16 rise`} data-testid="section-world-detail">
+      <WorldPlate p={p} projectId={projectId} className="mb-6 [&>div:first-child]:h-[38vh] [&>div:first-child]:min-h-[240px] [&>div:first-child]:rounded-3xl [&>div:first-child]:border" />
       <div className="relative overflow-hidden rounded-3xl border bg-card/50 p-6 md:p-12">
         <div aria-hidden className="absolute -right-24 -top-24 h-80 w-80 rounded-full blur-3xl opacity-25" style={{ background: 'hsl(var(--tone))' }} />
         <div className="relative grid lg:grid-cols-[1fr_300px] gap-10">
@@ -134,6 +145,7 @@ function WorldDetail({ p, favorite, onFavorite, onFollow, onBranch }: { p: Possi
             <p className="kicker" style={{ color: 'hsl(var(--tone))' }}>{p.operation === 'generate' || !p.parentIds.length ? 'You are standing in' : `Reached by: ${p.operation}`}</p>
             <h2 className="mt-3 text-4xl md:text-6xl leading-[1]">{p.title}</h2>
             <p className="mt-3 text-xl font-display italic text-muted-foreground">{p.subtitle}</p>
+            <div className="mt-6"><ListenButton p={p} projectId={projectId} onSave={onSave} saved={saved} /></div>
             <p className="mt-6 text-lg leading-relaxed max-w-2xl">{p.description}</p>
             <div className="mt-8 grid sm:grid-cols-2 gap-6">
               <div><p className="kicker text-muted-foreground">What changed</p><p className="mt-2 leading-relaxed">{p.changed}</p></div>

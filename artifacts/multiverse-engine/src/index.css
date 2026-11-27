@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;600&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -63,64 +63,68 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* "Observatory ink" — midnight plum with saffron light leaking through doorways */
+/* "Tidepool Nocturne" — abyssal teal ink, ember light, jade and brass leaking through portals */
 :root {
-  --button-outline: rgba(255, 240, 220, 0.12);
-  --badge-outline: rgba(255, 240, 220, 0.08);
+  --button-outline: rgba(240, 226, 200, 0.14);
+  --badge-outline: rgba(240, 226, 200, 0.08);
   --opaque-button-border-intensity: 8;
-  --elevate-1: rgba(255, 236, 210, 0.05);
-  --elevate-2: rgba(255, 236, 210, 0.1);
+  --elevate-1: rgba(240, 226, 200, 0.05);
+  --elevate-2: rgba(240, 226, 200, 0.1);
 
-  --background: 258 38% 9%;
-  --foreground: 38 45% 92%;
-  --border: 258 22% 22%;
-  --card: 258 32% 13%;
-  --card-foreground: 38 45% 92%;
-  --card-border: 258 24% 21%;
-  --sidebar: 258 34% 11%;
-  --sidebar-foreground: 38 45% 92%;
-  --sidebar-border: 258 22% 20%;
-  --sidebar-primary: 40 96% 60%;
-  --sidebar-primary-foreground: 258 40% 10%;
-  --sidebar-accent: 258 26% 18%;
-  --sidebar-accent-foreground: 38 45% 92%;
-  --sidebar-ring: 40 96% 60%;
-  --popover: 258 34% 12%;
-  --popover-foreground: 38 45% 92%;
-  --popover-border: 258 22% 24%;
-  --primary: 40 96% 60%;
-  --primary-foreground: 258 45% 10%;
-  --secondary: 258 26% 19%;
-  --secondary-foreground: 38 45% 92%;
-  --muted: 258 24% 16%;
-  --muted-foreground: 255 14% 66%;
-  --accent: 172 62% 44%;
-  --accent-foreground: 258 45% 8%;
-  --destructive: 4 78% 60%;
-  --destructive-foreground: 38 60% 96%;
-  --input: 258 20% 28%;
-  --ring: 40 96% 60%;
-  --chart-1: 40 96% 60%;
-  --chart-2: 172 62% 44%;
-  --chart-3: 276 70% 70%;
-  --chart-4: 8 88% 64%;
-  --chart-5: 74 80% 56%;
+  --background: 197 52% 7%;
+  --foreground: 40 42% 90%;
+  --border: 194 30% 19%;
+  --card: 196 44% 10%;
+  --card-foreground: 40 42% 90%;
+  --card-border: 194 30% 18%;
+  --sidebar: 197 48% 8%;
+  --sidebar-foreground: 40 42% 90%;
+  --sidebar-border: 194 30% 18%;
+  --sidebar-primary: 14 88% 62%;
+  --sidebar-primary-foreground: 197 60% 6%;
+  --sidebar-accent: 196 34% 15%;
+  --sidebar-accent-foreground: 40 42% 90%;
+  --sidebar-ring: 14 88% 62%;
+  --popover: 197 46% 9%;
+  --popover-foreground: 40 42% 90%;
+  --popover-border: 194 30% 22%;
+  --primary: 14 88% 62%;
+  --primary-foreground: 197 60% 6%;
+  --secondary: 196 34% 15%;
+  --secondary-foreground: 40 42% 90%;
+  --muted: 196 34% 13%;
+  --muted-foreground: 190 14% 64%;
+  --accent: 160 56% 50%;
+  --accent-foreground: 197 60% 6%;
+  --destructive: 352 74% 60%;
+  --destructive-foreground: 40 60% 96%;
+  --input: 194 26% 24%;
+  --ring: 42 82% 64%;
+  --chart-1: 14 88% 62%;
+  --chart-2: 160 56% 50%;
+  --chart-3: 42 82% 64%;
+  --chart-4: 204 80% 62%;
+  --chart-5: 330 62% 66%;
 
-  --saffron: 40 96% 60%;
-  --lagoon: 172 62% 46%;
-  --orchid: 276 70% 72%;
-  --coral: 8 88% 64%;
-  --lime: 74 82% 58%;
+  --saffron: 42 82% 64%;
+  --lagoon: 172 62% 48%;
+  --orchid: 330 58% 68%;
+  --coral: 14 88% 62%;
+  --lime: 74 72% 58%;
+  --brass: 42 82% 64%;
+  --jade: 160 56% 50%;
+  --ember: 14 88% 62%;
+  --tide: 204 80% 62%;
 
   --app-font-sans: 'Bricolage Grotesque', ui-sans-serif, sans-serif;
-  --app-font-serif: 'Fraunces', Georgia, serif;
+  --app-font-serif: 'Instrument Serif', 'Fraunces', Georgia, serif;
   --app-font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --radius: 0.75rem;
-  --shadow-sm: 0 1px 2px hsl(258 60% 3% / 0.4);
-  --shadow: 0 4px 14px -4px hsl(258 60% 3% / 0.6);
-  --shadow-md: 0 8px 24px -8px hsl(258 60% 3% / 0.6);
-  --shadow-lg: 0 20px 50px -20px hsl(258 60% 3% / 0.75);
-  --shadow-xl: 0 30px 80px -30px hsl(258 60% 3% / 0.8);
+  --shadow-sm: 0 1px 2px hsl(200 70% 2% / 0.4);
+  --shadow: 0 4px 14px -4px hsl(200 70% 2% / 0.6);
+  --shadow-md: 0 8px 24px -8px hsl(200 70% 2% / 0.6);
+  --shadow-lg: 0 20px 50px -20px hsl(200 70% 2% / 0.75);
+  --shadow-xl: 0 30px 80px -30px hsl(200 70% 2% / 0.8);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -192,10 +196,11 @@ body::after {
     radial-gradient(1px 1px at 12% 18%, hsl(40 80% 90% / 0.7), transparent),
     radial-gradient(1px 1px at 72% 12%, hsl(40 80% 90% / 0.5), transparent),
     radial-gradient(1.5px 1.5px at 33% 64%, hsl(172 80% 80% / 0.5), transparent),
-    radial-gradient(1px 1px at 88% 52%, hsl(276 80% 85% / 0.6), transparent),
+    radial-gradient(1px 1px at 88% 52%, hsl(14 80% 85% / 0.6), transparent),
     radial-gradient(1px 1px at 52% 88%, hsl(40 80% 90% / 0.4), transparent),
     radial-gradient(1px 1px at 6% 78%, hsl(40 80% 90% / 0.5), transparent),
-    radial-gradient(900px 500px at 50% -10%, hsl(276 60% 30% / 0.35), transparent 70%),
+    radial-gradient(1100px 600px at 20% -10%, hsl(172 60% 22% / 0.45), transparent 70%),
+    radial-gradient(800px 500px at 100% 10%, hsl(14 70% 30% / 0.22), transparent 70%),
     radial-gradient(700px 400px at 90% 110%, hsl(172 60% 30% / 0.2), transparent 70%);
 }
 
@@ -223,6 +228,8 @@ body::after {
 .theme-amber { --tone: var(--saffron); }
 .theme-teal { --tone: var(--lagoon); }
 .theme-violet { --tone: var(--orchid); }
+.theme-ember { --tone: var(--ember); }
+.theme-tide { --tone: var(--tide); }
 
 @keyframes rise { from { opacity: 1; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise 0.7s cubic-bezier(.2,.8,.2,1) both; }
@@ -265,3 +272,83 @@ body::after {
 
 html.calm *, html.calm *::before, html.calm *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 html.calm { scroll-behavior: auto; }
+
+/* ---------- Tidepool Nocturne: atmosphere + portals ---------- */
+h1, h2, h3, .font-display { font-weight: 400; letter-spacing: -0.01em; }
+.display-xl { font-family: var(--app-font-serif); line-height: 0.86; letter-spacing: -0.025em; }
+
+.aurora { position: absolute; inset: -20%; pointer-events: none; filter: blur(60px); opacity: .55;
+  background:
+    radial-gradient(40% 30% at 20% 30%, hsl(var(--jade) / .45), transparent 70%),
+    radial-gradient(35% 28% at 80% 20%, hsl(var(--ember) / .38), transparent 70%),
+    radial-gradient(45% 35% at 60% 85%, hsl(var(--tide) / .3), transparent 70%);
+  animation: aurora-shift 22s ease-in-out infinite alternate; }
+@keyframes aurora-shift { from { transform: translate3d(-3%, 0, 0) rotate(0deg); } to { transform: translate3d(3%, -2%, 0) rotate(6deg); } }
+
+.portal { position: relative; aspect-ratio: 3 / 4; width: 100%; perspective: 1200px; }
+.portal__frame { position: absolute; inset: 0; transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -8px), 0); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.portal__window { position: absolute; inset: 7% 11% 5%; border-radius: 999px 999px 18px 18px; overflow: hidden; isolation: isolate;
+  box-shadow: inset 0 0 0 1px hsl(var(--brass) / .5), 0 0 0 10px hsl(197 52% 7% / .6), 0 40px 120px -30px hsl(var(--ember) / .55); }
+.portal__scene { position: absolute; inset: -8%; transform: translate3d(calc(var(--px, 0) * 22px), calc(var(--py, 0) * 16px), 0) scale(1.06); transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.portal__scene img, .portal__scene svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.portal__swirl { position: absolute; inset: -40%; mix-blend-mode: screen; opacity: .5;
+  background: conic-gradient(from 0deg, transparent 0 20%, hsl(var(--brass) / .35) 28%, transparent 36% 60%, hsl(var(--jade) / .35) 68%, transparent 76%);
+  animation: spin 38s linear infinite; }
+.portal__veil { position: absolute; inset: 0; background: radial-gradient(70% 55% at 50% 62%, transparent 30%, hsl(197 60% 5% / .75) 100%); }
+.portal__ring { position: absolute; inset: 3% 7% 2%; border-radius: 999px 999px 24px 24px; border: 1px solid hsl(var(--brass) / .45); }
+.portal__ring--2 { inset: 0 4% 0; border-color: hsl(var(--brass) / .18); border-style: dashed; }
+.portal__glyphs { position: absolute; inset: 0; animation: spin 120s linear infinite reverse; opacity: .5; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.mote { position: absolute; bottom: 8%; width: 3px; height: 3px; border-radius: 99px; background: hsl(var(--brass)); opacity: 0; animation: mote 9s linear infinite; }
+@keyframes mote { 0% { opacity: 0; transform: translate3d(0, 0, 0); } 15% { opacity: .9; } 100% { opacity: 0; transform: translate3d(var(--dx, 20px), -420px, 0); } }
+
+.portal-card { position: relative; overflow: hidden; isolation: isolate; }
+.portal-card .portal-card__art { transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.portal-card:hover .portal-card__art, .portal-card:focus-visible .portal-card__art { transform: scale(1.06); }
+.portal-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 35%, hsl(197 60% 4% / .92)); z-index: 1; }
+.arch { border-radius: 999px 999px 14px 14px; }
+
+.plate-label { font-family: var(--app-font-mono); font-size: .58rem; letter-spacing: .18em; text-transform: uppercase; padding: .25rem .5rem; border-radius: 4px; background: hsl(197 60% 5% / .72); color: hsl(var(--foreground) / .85); backdrop-filter: blur(6px); }
+
+.shimmer { position: relative; overflow: hidden; background: hsl(var(--muted)); }
+.shimmer::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, hsl(var(--foreground) / .06), transparent); animation: shimmer 1.6s infinite; }
+@keyframes shimmer { to { transform: translateX(100%); } }
+
+.reveal { animation: reveal .9s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes reveal { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+
+.tide-line { background: linear-gradient(90deg, transparent, hsl(var(--brass) / .5), transparent); height: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora, .portal__swirl, .portal__glyphs, .mote { animation: none !important; }
+  .portal__frame, .portal__scene { transform: none !important; }
+}
+html.calm .aurora, html.calm .portal__swirl, html.calm .portal__glyphs, html.calm .mote { animation: none !important; }
+html.calm .portal__frame, html.calm .portal__scene { transform: none !important; }
+
+/* ---------- The Storyteller: lantern-lit narration stage ---------- */
+body.storyteller-open { padding-bottom: var(--story-pad, 0px); }
+.story-stage { background:
+  radial-gradient(120% 140% at 0% 100%, hsl(var(--ember) / .16), transparent 55%),
+  radial-gradient(90% 120% at 100% 0%, hsl(var(--jade) / .12), transparent 60%),
+  hsl(197 58% 6% / .94);
+  backdrop-filter: blur(18px) saturate(1.2); }
+.story-enter { animation: story-enter .7s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes story-enter { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.story-fade { animation: story-fade .9s ease both; }
+@keyframes story-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.story-art { transform: scale(1.04); animation: story-kenburns 26s ease-in-out infinite alternate; }
+@keyframes story-kenburns { from { transform: scale(1.04) translate3d(0,0,0); } to { transform: scale(1.12) translate3d(-2%,-1.5%,0); } }
+.story-lantern { position: absolute; inset: -6px; border-radius: inherit; border: 1px solid hsl(var(--ember) / .7); opacity: 0; pointer-events: none; }
+.is-speaking .story-lantern { animation: story-lantern 2.8s ease-out infinite; }
+.is-speaking .story-lantern--2 { animation-delay: 1.4s; }
+@keyframes story-lantern { 0% { opacity: .8; transform: scale(.98); } 100% { opacity: 0; transform: scale(1.1); } }
+.story-breath { display: inline-block; width: 7px; height: 7px; border-radius: 99px; background: hsl(var(--ember)); }
+.is-speaking .story-breath { animation: story-breath 1.6s ease-in-out infinite; }
+@keyframes story-breath { 0%,100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.25); } }
+.story-dropcap::first-letter { font-family: var(--app-font-serif); float: left; font-size: 3.4em; line-height: .82; padding: .06em .12em 0 0; color: hsl(var(--brass)); }
+.story-rule { height: 2px; background: hsl(var(--foreground) / .1); border-radius: 99px; overflow: hidden; }
+.story-rule > span { display: block; height: 100%; width: 100%; transform-origin: left; background: linear-gradient(90deg, hsl(var(--jade)), hsl(var(--brass)), hsl(var(--ember))); transition: transform .5s ease; }
+@media (prefers-reduced-motion: reduce) { .story-art, .is-speaking .story-lantern, .is-speaking .story-breath { animation: none !important; } }
+html.calm .story-art, html.calm .is-speaking .story-lantern, html.calm .is-speaking .story-breath { animation: none !important; }

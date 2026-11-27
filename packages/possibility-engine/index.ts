@@ -126,7 +126,9 @@ export function restoreCheckpoint(session:ExplorationSession,checkpointId:string
   if(!cp)throw new Error('That checkpoint could not be found.');
   const restored=JSON.parse(cp.snapshot) as ExplorationSession;
   if(restored.id!==session.id||!Array.isArray(restored.possibilities)||!restored.possibilities.every(validateResult))throw new Error('This checkpoint is damaged and could not be restored.');
-  return {...restored,checkpoints:session.checkpoints,updatedAt:new Date().toISOString()};
+  // Restoring changes the selected moment, never erases later discoveries.
+  const retained=[...restored.possibilities,...session.possibilities.filter(p=>!restored.possibilities.some(old=>old.id===p.id))];
+  return {...restored,possibilities:retained,history:[...session.history,{id:`restore-${Date.now()}`,possibilityId:restored.selectedId??restored.possibilities[0]?.id??'',action:`Restored checkpoint: ${cp.label}`,timestamp:new Date().toISOString()}],checkpoints:session.checkpoints,updatedAt:new Date().toISOString()};
 }
 export function continueExploration(session:ExplorationSession,id:string,category:string,decision?:string):ExplorationSession {
   const p=session.possibilities.find(p=>p.id===id);

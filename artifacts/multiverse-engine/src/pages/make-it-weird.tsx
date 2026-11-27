@@ -1,22 +1,29 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Bookmark, Columns2, FlaskConical, Merge, RefreshCw, Shuffle, Star, Trash2 } from 'lucide-react';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
-import { Door, LAB_OPERATIONS, WEIRD_LEVELS, combinePossibilities, levelName, mutatePossibility, usePageMeta, type Possibility } from '@/lib/engine';
+import { LAB_OPERATIONS, WEIRD_LEVELS, combinePossibilities, levelName, mutatePossibility, usePageMeta, type Possibility, type ExplorationSession } from '@/lib/engine';
 import { readPrefs } from '@/lib/prefs';
 import { useExploration } from '@/hooks/use-exploration';
+import { Portal } from '@/components/portal';
+import { WorldPlate } from '@/components/world-plate';
+import { SaveState } from '@/components/save-state';
 import { SeedInput } from '@/components/seed-input';
 import { PossibilityCard } from '@/components/possibility-card';
 import { SessionToolbar } from '@/components/session-toolbar';
 import { BranchMap } from '@/components/branch-map';
 import { ComparePanel } from '@/components/compare-panel';
+import { ListenButton } from '@/components/storyteller/listen-button';
 
 const EXAMPLES = ['an umbrella', 'a tax return', 'Tuesday afternoons', 'a houseplant', 'the office printer'];
 
 export default function MakeItWeirdPage() {
-  usePageMeta('Make It Weird', 'Bring something ordinary to the eccentric laboratory: three weirdness levels, lab mutations, and spliced ideas.');
+  usePageMeta('Create: The Make It Weird Experience', 'Bring something ordinary to the eccentric laboratory: three weirdness levels, lab mutations, and spliced ideas.');
   const ex = useExploration('make-it-weird');
+  const projectId = ex.projectId ?? null;
   const [removing, setRemoving] = useState<Possibility | null>(null);
-  const [pair, setPair] = useState<[string, string] | null>(null);
+  const ui = ex.session?.uiState ?? {};
+  const setUi = (patch: Partial<NonNullable<ExplorationSession['uiState']>>) => ex.update((cur) => ({ ...cur, uiState: { ...cur.uiState, ...patch } }));
+  const setPair = (pair: [string, string]) => setUi({ comparePair: pair });
   const cmpRef = useRef<HTMLElement>(null);
   const descendantsOf = (id: string) => {
     const all = ex.session?.possibilities ?? [];
@@ -40,6 +47,13 @@ export default function MakeItWeirdPage() {
     setRemoving(null);
   };
   const [level, setLevel] = useState<1 | 2 | 3>(() => readPrefs().defaultWeirdness);
+  const restoredLevel = useRef(false);
+  useEffect(() => {
+    if (restoredLevel.current || ex.loading) return;
+    restoredLevel.current = true;
+    const w = ex.draftWeirdness;
+    if (w === 1 || w === 2 || w === 3) setLevel(w);
+  }, [ex.loading, ex.draftWeirdness]);
   const benchRef = useRef<HTMLDivElement>(null);
 
   const open = (id: string) => {
@@ -52,7 +66,7 @@ export default function MakeItWeirdPage() {
       <legend className="kicker text-muted-foreground">Weirdness dial</legend>
       <div role="radiogroup" className="mt-3 grid grid-cols-3 gap-2 max-w-lg">
         {WEIRD_LEVELS.map((w) => (
-          <button type="button" role="radio" aria-checked={level === w.level} key={w.level} onClick={() => setLevel(w.level)}
+          <button type="button" role="radio" aria-checked={level === w.level} key={w.level} onClick={() => { setLevel(w.level); ex.setDraftWeirdness(w.level); }}
             className={`text-left p-3 rounded-xl border-2 border-border transition-transform ${level === w.level ? 'bg-primary text-primary-foreground -rotate-1 shadow-[4px_4px_0_hsl(var(--border))]' : 'bg-card hover:-translate-y-0.5'}`} data-testid={`button-level-${w.level}`}>
             <span className="font-mono text-xs">0{w.level}</span>
             <span className="block font-display text-lg leading-tight">{w.name}</span>
@@ -65,18 +79,20 @@ export default function MakeItWeirdPage() {
 
   if (!ex.session) {
     return (
-      <section className="mx-auto max-w-6xl px-5 pt-14 md:pt-20 pb-10 grid md:grid-cols-[1fr_auto] gap-12 items-center">
+      <section className="mx-auto max-w-7xl px-5 pt-12 md:pt-20 pb-10 grid md:grid-cols-[1.25fr_1fr] gap-12 items-center">
         <div className="rise">
-          <p className="kicker text-accent">Destination two / the eccentric laboratory</p>
+          <p className="kicker text-primary">Create · The Make It Weird Experience</p>
+          <p className="mt-2 text-sm text-muted-foreground">Transform what exists into something unexpected. Bring an ordinary thing; mutate, splice and escalate it.</p>
           <h1 className="mt-4 text-5xl md:text-7xl leading-[0.92] tracking-tight">Bring us something <span className="inline-block bg-secondary px-3 -rotate-2 border-2 border-border">ordinary.</span> We will make it weird.</h1>
           {ex.loadError && <p role="alert" className="mt-6 text-destructive text-sm">{ex.loadError}</p>}
+          <div className="mt-6"><SaveState ex={ex} lab /></div>
           <div className="mt-10">
-            <SeedInput lab prompt="Specimen for the bench" placeholder="a coffee mug, a commute, a birthday..." examples={EXAMPLES} cta="Make it weird" onSubmit={(t) => ex.start(t, level)}>
+            <SeedInput lab prompt="Specimen for the bench" placeholder="a coffee mug, a commute, a birthday..." examples={EXAMPLES} cta="Make it weird" value={ex.draftText} onValueChange={ex.setDraftText} disabled={ex.loading} onSubmit={(t) => ex.start(t, level)}>
               {levelPicker}
             </SeedInput>
           </div>
         </div>
-        <div className="hidden md:block wobble"><Door theme="teal" variant="lab" label="Lab entrance" caption="Mind the fumes" size={210} /></div>
+        <div className="w-full max-w-[18rem] md:max-w-[22rem] mx-auto"><Portal art="lab" label="A workshop doorway full of specimens" /><p className="mt-3 text-center plate-label !bg-transparent text-muted-foreground">Original plate · static artwork</p></div>
       </section>
     );
   }
@@ -103,7 +119,7 @@ export default function MakeItWeirdPage() {
       </section>
 
       <div ref={benchRef} className="scroll-mt-20">
-        {sel ? <Bench key={sel.id} p={sel} all={s.possibilities} favorite={s.favorites.includes(sel.id)} onFavorite={() => ex.toggleFavorite(sel.id)} onResult={ex.add} onError={ex.setError} /> : (
+        {sel ? <Bench key={sel.id} p={sel} projectId={projectId} onSave={ex.save} saved={ex.status === 'saved'} custom={ui.customMutation ?? ''} setCustom={(v) => setUi({ customMutation: v })} partnerId={ui.partnerId} setPartner={(v) => setUi({ partnerId: v })} all={s.possibilities} favorite={s.favorites.includes(sel.id)} onFavorite={() => ex.toggleFavorite(sel.id)} onResult={ex.add} onError={ex.setError} /> : (
           <div className="mt-16 lab-card bg-card rounded-2xl p-12 text-center">
             <FlaskConical className="mx-auto" />
             <p className="mt-3 font-display text-2xl">Pick a specimen to put it on the bench.</p>
@@ -114,7 +130,7 @@ export default function MakeItWeirdPage() {
       <section className="mt-20" aria-labelledby="gal-h">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 id="gal-h" className="text-3xl">Specimen gallery <span className="font-mono text-base text-muted-foreground">({s.possibilities.length})</span></h2>
-          <button onClick={ex.save} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 border-border bg-card text-sm hover:bg-secondary" data-testid="button-gallery-save"><Bookmark size={14} /> {ex.status === 'saved' ? 'Saved' : 'Save gallery'}</button>
+          <button onClick={() => { void ex.save(); }} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 border-border bg-card text-sm hover:bg-secondary" data-testid="button-gallery-save"><Bookmark size={14} /> {(ex.status as string) === 'saved' ? 'Saved' : 'Save gallery'}</button>
         </div>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {s.possibilities.map((p, i) => (
@@ -157,16 +173,15 @@ export default function MakeItWeirdPage() {
 
       <section ref={cmpRef} className="mt-20 scroll-mt-20" aria-labelledby="cmp-h">
         <h2 id="cmp-h" className="text-3xl">Compare two specimens</h2>
-        <div className="mt-6"><ComparePanel key={pair ? pair.join() : 'default'} items={s.possibilities} initial={pair ?? undefined} lab /></div>
+        <div className="mt-6"><ComparePanel items={s.possibilities} value={ui.comparePair ?? [s.possibilities[0]?.id ?? '', s.possibilities[1]?.id ?? '']} onChange={setPair} lab /></div>
       </section>
     </div>
   );
 }
 
-function Bench({ p, all, favorite, onFavorite, onResult, onError }: { p: Possibility; all: Possibility[]; favorite: boolean; onFavorite: () => void; onResult: (p: Possibility, a: string) => void; onError: (e: string | null) => void }) {
+function Bench({ p, projectId, onSave, saved, custom, setCustom, partnerId, setPartner, all, favorite, onFavorite, onResult, onError }: { p: Possibility; projectId: string | null; onSave: () => Promise<boolean>; saved: boolean; custom: string; setCustom: (v: string) => void; partnerId?: string; setPartner: (v: string) => void; all: Possibility[]; favorite: boolean; onFavorite: () => void; onResult: (p: Possibility, a: string) => void; onError: (e: string | null) => void }) {
   const others = all.filter((o) => o.id !== p.id);
-  const [partner, setPartner] = useState(others[0]?.id ?? '');
-  const [custom, setCustom] = useState('');
+  const partner = others.some((o) => o.id === partnerId) ? partnerId! : others[0]?.id ?? '';
   const run = (fn: () => Possibility, action: string) => {
     try { onResult(fn(), action); } catch (e) { onError(e instanceof Error ? e.message : 'The experiment fizzled.'); }
   };
@@ -176,9 +191,11 @@ function Bench({ p, all, favorite, onFavorite, onResult, onError }: { p: Possibi
   return (
     <article className={`theme-${p.theme} mt-16 grid lg:grid-cols-[1.2fr_1fr] gap-8 rise`} data-testid="section-bench">
       <div className="lab-card bg-card rounded-2xl p-6 md:p-10">
+        <WorldPlate p={p} projectId={projectId} className="-mx-2 -mt-2 mb-6 [&>div:first-child]:aspect-[16/9] [&>div:first-child]:rounded-xl [&>div:first-child]:border-2 [&>div:first-child]:border-border" />
         <p className="kicker text-accent">On the bench · {p.operation}</p>
         <h2 className="mt-3 text-4xl md:text-5xl leading-none">{p.title}</h2>
         <p className="mt-3 font-display italic text-xl text-muted-foreground">{p.subtitle}</p>
+        <div className="mt-5"><ListenButton p={p} projectId={projectId} onSave={onSave} saved={saved} variant="lab" /></div>
         <p className="mt-6 text-lg leading-relaxed">{p.description}</p>
         <div className="mt-6 p-5 rounded-xl border-2 border-border bg-secondary -rotate-[0.6deg]">
           <p className="kicker">The twist</p>

@@ -1,0 +1,1 @@
+- [App Storage SDK compatibility](storage-sdk-compatibility.md) — preserve the template's compatible SDK family; newer storage/auth majors broke the sidecar client.

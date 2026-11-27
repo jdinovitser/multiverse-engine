@@ -11,6 +11,197 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /multiverse/projects/{id}/images:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, maxLength: 100 }
+    get:
+      operationId: listMultiverseImages
+      responses:
+        "200":
+          description: Persistent image library for the owned project
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/MultiverseImage" }
+  /multiverse/images:
+    get:
+      operationId: listAllMultiverseImages
+      responses:
+        "200":
+          description: All artwork owned by this anonymous identity
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/MultiverseImage" }
+  /multiverse/images/{id}/file:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string }
+    get:
+      operationId: getMultiverseImageFile
+      responses:
+        "200":
+          description: Private generated artwork; ownership checked by server
+          content:
+            image/png:
+              schema: { type: string, format: binary }
+  /multiverse/identity:
+    get:
+      operationId: getMultiverseIdentity
+      responses:
+        "200":
+          description: Persistent anonymous browser identity established
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnonymousIdentity"
+  /multiverse/projects:
+    get:
+      operationId: listMultiverseProjects
+      parameters:
+        - in: query
+          name: trash
+          schema: { type: boolean }
+      responses:
+        "200":
+          description: Projects owned by this anonymous identity
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/MultiverseProject" }
+  /multiverse/projects/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, maxLength: 100 }
+    get:
+      operationId: getMultiverseProject
+      responses:
+        "200":
+          description: Current project
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MultiverseProject" }
+    put:
+      operationId: saveMultiverseProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MultiverseProjectInput" }
+      responses:
+        "200":
+          description: Backend-confirmed save with new revision
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MultiverseProject" }
+        "409":
+          description: Revision conflict; local work must not overwrite newer server work
+    patch:
+      operationId: updateMultiverseProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MultiverseProjectUpdate" }
+      responses:
+        "200":
+          description: Updated metadata or trash state
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MultiverseProject" }
+  /multiverse/projects/{id}/duplicate:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, maxLength: 100 }
+    post:
+      operationId: duplicateMultiverseProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProjectDuplicateInput" }
+      responses:
+        "201":
+          description: Independent copy; source untouched
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MultiverseProject" }
+  /multiverse/projects/{id}/versions:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, maxLength: 100 }
+    get:
+      operationId: listMultiverseVersions
+      responses:
+        "200":
+          description: Immutable project versions
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/MultiverseVersion" }
+  /multiverse/projects/{id}/restore:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, maxLength: 100 }
+    post:
+      operationId: restoreMultiverseVersion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/VersionRestoreInput" }
+      responses:
+        "200":
+          description: Earlier content restored as a new version; intervening versions preserved
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MultiverseProject" }
+  /multiverse/activity:
+    get:
+      operationId: listMultiverseActivity
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string, maxLength: 200 }
+        - in: query
+          name: type
+          schema: { type: string, maxLength: 50 }
+      responses:
+        "200":
+          description: Actual chronological activity for this anonymous identity
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/MultiverseActivity" }
+  /multiverse/activity/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: { type: string, maxLength: 100 }
+    delete:
+      operationId: deleteMultiverseActivity
+      responses:
+        "204":
+          description: Activity hidden without deleting projects or versions
   /healthz:
     get:
       operationId: healthCheck
@@ -26,6 +217,92 @@ paths:
                 $ref: "#/components/schemas/HealthStatus"
 components:
   schemas:
+    MultiverseImage:
+      type: object
+      required: [id, projectId, possibilityId, prompt, style, status, url, error, createdAt]
+      properties:
+        id: { type: string }
+        projectId: { type: string }
+        possibilityId: { type: string }
+        prompt: { type: string }
+        style: { type: string }
+        status: { type: string, enum: [generating, ready, failed] }
+        url: { type: [string, "null"] }
+        error: { type: [string, "null"] }
+        createdAt: { type: string }
+    AnonymousIdentity:
+      type: object
+      required: [ready, storage]
+      properties:
+        ready: { type: boolean }
+        storage: { type: string }
+    SessionDocument:
+      type: object
+      additionalProperties: true
+    MultiverseProject:
+      type: object
+      required: [id, title, mode, status, favorite, revision, session, createdAt, updatedAt, deletedAt]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        mode: { type: string, enum: [what-if, make-it-weird] }
+        status: { type: string, enum: [in-progress, completed] }
+        favorite: { type: boolean }
+        revision: { type: integer }
+        session: { $ref: "#/components/schemas/SessionDocument" }
+        createdAt: { type: string }
+        updatedAt: { type: string }
+        deletedAt: { type: [string, "null"] }
+    MultiverseProjectInput:
+      type: object
+      required: [title, mode, session, expectedRevision, action, mutationId]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 200 }
+        mode: { type: string, enum: [what-if, make-it-weird] }
+        session: { $ref: "#/components/schemas/SessionDocument" }
+        expectedRevision: { type: integer, minimum: 0 }
+        action: { type: string, enum: [started, generated, explored, modified, variation, saved, checkpoint, restored, imported, draft] }
+        mutationId: { type: string, minLength: 8, maxLength: 100 }
+    MultiverseProjectUpdate:
+      type: object
+      required: [expectedRevision]
+      properties:
+        expectedRevision: { type: integer, minimum: 1 }
+        title: { type: string, minLength: 1, maxLength: 200 }
+        status: { type: string, enum: [in-progress, completed] }
+        favorite: { type: boolean }
+        deleted: { type: boolean }
+    ProjectDuplicateInput:
+      type: object
+      properties:
+        versionId: { type: string }
+    VersionRestoreInput:
+      type: object
+      required: [versionId, expectedRevision]
+      properties:
+        versionId: { type: string }
+        expectedRevision: { type: integer, minimum: 1 }
+    MultiverseVersion:
+      type: object
+      required: [id, projectId, revision, title, action, session, createdAt]
+      properties:
+        id: { type: string }
+        projectId: { type: string }
+        revision: { type: integer }
+        title: { type: string }
+        action: { type: string }
+        session: { $ref: "#/components/schemas/SessionDocument" }
+        createdAt: { type: string }
+    MultiverseActivity:
+      type: object
+      required: [id, projectId, title, activityType, versionId, createdAt]
+      properties:
+        id: { type: string }
+        projectId: { type: string }
+        title: { type: string }
+        activityType: { type: string }
+        versionId: { type: [string, "null"] }
+        createdAt: { type: string }
     HealthStatus:
       type: object
       properties:

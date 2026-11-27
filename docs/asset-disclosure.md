@@ -8,7 +8,9 @@ Before integrating any legacy artwork, obtain the original files, source attribu
 
 ## Current original artwork
 
-The shared doorway illustration and animation are newly created SVG/CSS in `packages/door-experience`. They are used by both experiences and the landing world. Illustrations are not claims of legacy asset integration.
+The original shared SVG/CSS doorway remains in `packages/door-experience`. The upgraded UI uses four original paintings created once during development: a brass sea portal, a canopy civilization, an observatory laboratory and an ocean-shell city. Completed images were preserved in App Storage. The application serves them read-only; it never generates replacements on demand.
+
+Additional illustrations are seeded, locally drawn SVG landscapes. Parallax, lighting, particles and ambient effects respect reduced-motion preferences. Saved-image metadata and references are retained and viewable through owner-checked read-only routes. A missing image is replaced visually by a procedural illustration, without scheduling image generation. None of these assets is claimed to be legacy Open Door artwork.
 
 ## Third-party material
 

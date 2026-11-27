@@ -5,15 +5,17 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { AppShell } from '@/components/app-shell';
+import { StorytellerProvider } from '@/components/storyteller/storyteller-context';
 import NotFound from '@/pages/not-found';
 import Home from '@/pages/home';
 import WhatIfPage from '@/pages/what-if';
 import MakeItWeirdPage from '@/pages/make-it-weird';
-import SavedPage from '@/pages/saved';
+import MultiversePage from '@/pages/multiverse';
+import HistoryPage from '@/pages/history';
 import EnginePage from '@/pages/engine';
 import { applyPrefs, readPrefs } from '@/lib/prefs';
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 15_000, refetchOnWindowFocus: true, retry: 1 } } });
 if (typeof document !== 'undefined') applyPrefs(readPrefs());
 
 function Router() {
@@ -22,9 +24,13 @@ function Router() {
       <RoutedErrorBoundary>
         <Switch>
           <Route path="/" component={Home} />
+          <Route path="/explore" component={WhatIfPage} />
           <Route path="/what-if" component={WhatIfPage} />
+          <Route path="/create" component={MakeItWeirdPage} />
           <Route path="/make-it-weird" component={MakeItWeirdPage} />
-          <Route path="/saved" component={SavedPage} />
+          <Route path="/multiverse" component={MultiversePage} />
+          <Route path="/saved" component={MultiversePage} />
+          <Route path="/history" component={HistoryPage} />
           <Route path="/engine" component={EnginePage} />
           <Route component={NotFound} />
         </Switch>
@@ -43,7 +49,9 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <Router />
+          <StorytellerProvider>
+            <Router />
+          </StorytellerProvider>
         </WouterRouter>
         <Toaster />
       </TooltipProvider>

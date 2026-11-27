@@ -1,9 +1,15 @@
 import { useMemo, useState } from 'react';
 import { comparePossibilities, type Possibility } from '@/lib/engine';
 
-export function ComparePanel({ items, lab, initial }: { items: Possibility[]; lab?: boolean; initial?: [string, string] }) {
-  const [a, setA] = useState(initial?.[0] ?? items[0]?.id ?? '');
-  const [b, setB] = useState(initial?.[1] ?? items[1]?.id ?? '');
+export function ComparePanel({ items, lab, initial, value, onChange }: { items: Possibility[]; lab?: boolean; initial?: [string, string]; value?: [string, string]; onChange?: (pair: [string, string]) => void }) {
+  const has = (id?: string) => !!id && items.some((p) => p.id === id);
+  const [la, setLa] = useState(initial?.[0] ?? items[0]?.id ?? '');
+  const [lb, setLb] = useState(initial?.[1] ?? items[1]?.id ?? '');
+  // Controlled when value is given; deleted IDs fall back to the first available worlds.
+  const a = value ? (has(value[0]) ? value[0] : items[0]?.id ?? '') : la;
+  const b = value ? (has(value[1]) ? value[1] : items.find((p) => p.id !== a)?.id ?? '') : lb;
+  const setA = (id: string) => { if (value) onChange?.([id, b]); else { setLa(id); onChange?.([id, lb]); } };
+  const setB = (id: string) => { if (value) onChange?.([a, id]); else { setLb(id); onChange?.([la, id]); } };
   const first = items.find((p) => p.id === a);
   const second = items.find((p) => p.id === b);
   const rows = useMemo(() => (first && second && first.id !== second.id ? comparePossibilities(first, second) : []), [first, second]);

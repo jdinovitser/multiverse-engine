@@ -82,7 +82,7 @@ test('checkpoints restore earlier state without nested snapshots',()=>{
   const branched=continueExploration(s,s.possibilities[0]!.id,'Society','Share resources');
   assert.equal(branched.possibilities.length,4);
   const restored=restoreCheckpoint(branched,s.checkpoints[0]!.id);
-  assert.equal(restored.possibilities.length,3);
+  assert.equal(restored.possibilities.length,4);
   assert.equal(restored.checkpoints.length,1);
   assert.deepEqual(JSON.parse(s.checkpoints[0]!.snapshot).checkpoints,[]);
 });

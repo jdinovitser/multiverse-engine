@@ -9,12 +9,18 @@ interface Props {
   lab?: boolean;
   onSubmit: (text: string) => string | null;
   children?: ReactNode;
+  /** Optional controlled draft (parent autosaves it). */
+  value?: string;
+  onValueChange?: (text: string) => void;
+  disabled?: boolean;
 }
 
-export function SeedInput({ prompt, placeholder, examples, cta, lab, onSubmit, children }: Props) {
-  const [text, setText] = useState('');
+export function SeedInput({ prompt, placeholder, examples, cta, lab, onSubmit, children, value, onValueChange, disabled }: Props) {
+  const [inner, setInner] = useState('');
+  const text = value ?? inner;
+  const setText = (t: string) => { if (value === undefined) setInner(t); onValueChange?.(t); };
   const [error, setError] = useState<string | null>(null);
-  const submit = (value = text) => setError(onSubmit(value));
+  const submit = (v = text) => { if (!disabled) setError(onSubmit(v)); };
   return (
     <form
       onSubmit={(e) => {
@@ -40,9 +46,11 @@ export function SeedInput({ prompt, placeholder, examples, cta, lab, onSubmit, c
           aria-invalid={!!error}
           aria-describedby={error ? 'seed-error' : undefined}
           className="flex-1 resize-none bg-transparent px-4 py-3 text-lg md:text-xl font-display italic placeholder:text-muted-foreground/60 focus:outline-none"
+          disabled={disabled}
+          aria-busy={disabled}
           data-testid="input-seed"
         />
-        <button type="submit" className={`group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium bg-primary text-primary-foreground transition-transform active:scale-[0.97] ${lab ? 'border-2 border-border' : ''}`} data-testid="button-generate">
+        <button type="submit" disabled={disabled} className={`disabled:opacity-50 ${`group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium bg-primary text-primary-foreground transition-transform active:scale-[0.97] ${lab ? 'border-2 border-border' : ''}`}`} data-testid="button-generate">
           {cta} <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
         </button>
       </div>
@@ -53,7 +61,8 @@ export function SeedInput({ prompt, placeholder, examples, cta, lab, onSubmit, c
           <button
             type="button"
             key={ex}
-            onClick={() => { setText(ex); submit(ex); }}
+            disabled={disabled}
+            onClick={() => submit(ex)}
             className={`text-sm px-3.5 py-1.5 rounded-full transition-all ${lab ? 'border-2 border-border bg-card hover:-rotate-2 hover:bg-secondary' : 'border text-muted-foreground hover:text-foreground hover:border-primary'}`}
             data-testid={`button-example-${i}`}
           >

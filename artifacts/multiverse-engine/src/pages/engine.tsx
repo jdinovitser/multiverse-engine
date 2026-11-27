@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { generatePossibilities, validateInput, type Mode, type PossibilitySet, usePageMeta } from '@/lib/engine';
 import { ScoreMeter } from '@/components/score-meter';
+import { PlatformArchitecture } from '@/components/platform-architecture';
+import { ProceduralWorld, StaticPlate } from '@/components/world-art';
 
 const STEPS = [
   ['Normalize', 'Your words are trimmed, cleaned, and checked. Nothing is sent anywhere.'],
@@ -11,7 +13,7 @@ const STEPS = [
 ];
 
 export default function EnginePage() {
-  usePageMeta('Engine insights', 'How the local, deterministic Multiverse Engine generates worlds. No AI service, no server.');
+  usePageMeta('Platform and architecture', 'How the local, deterministic Possibility Engine powers Explore and Create. Generation is local; your worlds are kept on our server for this browser.');
   const [text, setText] = useState('What if libraries were open only at night?');
   const [mode, setMode] = useState<Mode>('what-if');
   const [seed, setSeed] = useState(1729);
@@ -23,9 +25,18 @@ export default function EnginePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-5 pt-14">
-      <p className="kicker text-primary">Engine insights</p>
+      <p className="kicker text-primary">Possibility Engine · platform and architecture</p>
       <h1 className="mt-3 text-5xl md:text-7xl leading-[0.95]">There is no oracle. <em className="text-primary">Only a very particular machine.</em></h1>
-      <p className="mt-6 max-w-2xl text-lg text-muted-foreground">Multiverse Engine runs entirely in your browser. It does not call an AI model, it does not learn from you, and it cannot know things it was not written to know. It is a deterministic generator: structured templates, a domain dictionary, and seeded randomness.</p>
+      <p className="mt-6 max-w-2xl text-lg text-muted-foreground">Worlds are generated in your browser. The engine does not call an AI model, does not learn from you, and cannot know things it was not written to know. It is a deterministic generator: structured templates, a domain dictionary, and seeded randomness. What changed is memory: what you make is now kept for you.</p>
+
+      <section className="mt-16 grid lg:grid-cols-[1fr_1.2fr] gap-10 items-start" aria-labelledby="arch-h">
+        <div>
+          <h2 id="arch-h" className="text-3xl md:text-4xl">One engine, two applications</h2>
+          <p className="mt-4 text-muted-foreground">Possibility Engine separates its underlying possibility-generation capabilities from the applications that use them. Explore and Create demonstrate how one shared foundation can support different user experiences, creative workflows, and outcomes.</p>
+          <p className="mt-4 text-sm text-muted-foreground">To be precise: both apps run the same deterministic, seeded generator in your browser. What differs is the generation strategy each app plugs in (consequences for Explore, transformation for Create) and the interface built around it. They share one deployment, one server for saving, and no language model.</p>
+        </div>
+        <PlatformArchitecture />
+      </section>
 
       <ol className="mt-16 grid md:grid-cols-5 gap-px bg-border rounded-2xl overflow-hidden border">
         {STEPS.map(([t, d], i) => (
@@ -37,6 +48,30 @@ export default function EnginePage() {
         ))}
       </ol>
 
+      <section className="mt-20 grid md:grid-cols-2 gap-6" aria-label="Memory and pictures">
+        <div className="rounded-2xl border bg-card/50 p-7">
+          <p className="kicker text-[hsl(var(--jade))]">Where your worlds live</p>
+          <h2 className="mt-2 text-3xl">Kept on our server, recognised by a cookie</h2>
+          <ul className="mt-4 space-y-2 text-sm text-muted-foreground list-disc pl-5">
+            <li>Each save becomes a numbered revision. Restoring an old one adds a new revision; nothing newer is erased.</li>
+            <li>No account. A private, signed cookie identifies this browser. Clear cookies or switch browsers and we cannot find your worlds again.</li>
+            <li>If two tabs edit the same world, the second save is refused rather than overwriting. You choose what to keep.</li>
+            <li>Older browser-only saves stay in this browser until you import them from My Multiverse.</li>
+          </ul>
+        </div>
+        <div className="rounded-2xl border bg-card/50 overflow-hidden">
+          <div className="grid grid-cols-2 h-40">
+            <StaticPlate k="entrance" className="h-full" />
+            <ProceduralWorld seed="engine-sample" className="h-full w-full" />
+          </div>
+          <div className="p-7">
+            <p className="kicker text-[hsl(var(--brass))]">Where the pictures come from</p>
+            <h2 className="mt-2 text-3xl">Painted plates and seeded landscapes</h2>
+            <p className="mt-3 text-sm text-muted-foreground">Four original paintings are static artwork, the same for everyone, and labelled as such. Every world also gets a procedural illustration drawn from its seed and title: palette, terrain and a small lit doorway. Nothing you do triggers paid image generation.</p>
+          </div>
+        </div>
+      </section>
+
       <section className="mt-20 grid lg:grid-cols-[1fr_1.2fr] gap-10" aria-labelledby="lab-h">
         <div>
           <h2 id="lab-h" className="text-3xl">Watch it think</h2>
@@ -45,7 +80,7 @@ export default function EnginePage() {
           <textarea id="eng-in" value={text} onChange={(e) => setText(e.target.value)} rows={3} className="mt-2 w-full rounded-xl border bg-card/60 p-3 font-display italic text-lg" data-testid="input-engine" />
           <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Mode">
             {(['what-if', 'make-it-weird'] as const).map((m) => (
-              <button key={m} role="radio" aria-checked={mode === m} onClick={() => setMode(m)} className={`px-4 py-2 rounded-full text-sm border ${mode === m ? 'bg-primary text-primary-foreground border-primary' : ''}`} data-testid={`button-mode-${m}`}>{m === 'what-if' ? 'What If?' : 'Make It Weird'}</button>
+              <button key={m} role="radio" aria-checked={mode === m} onClick={() => setMode(m)} className={`px-4 py-2 rounded-full text-sm border ${mode === m ? 'bg-primary text-primary-foreground border-primary' : ''}`} data-testid={`button-mode-${m}`}>{m === 'what-if' ? 'Explore strategy' : 'Create strategy'}</button>
             ))}
           </div>
           <div className="mt-4 flex items-center gap-3">
