@@ -14,26 +14,26 @@ export function ComparePanel({ items, lab, initial, value, onChange }: { items: 
   const second = items.find((p) => p.id === b);
   const rows = useMemo(() => (first && second && first.id !== second.id ? comparePossibilities(first, second) : []), [first, second]);
 
-  if (items.length < 2) return <p className="text-muted-foreground text-sm">Open at least two worlds to compare them side by side.</p>;
+  if (items.length < 2) return <p className="text-muted-foreground text-sm">{lab ? 'Create at least two ideas to compare them side by side.' : 'Open at least two worlds to compare them side by side.'}</p>;
   const sel = `w-full bg-card rounded-lg px-3 py-2.5 text-sm ${lab ? 'border-2 border-border' : 'border'}`;
   return (
     <div>
       <div className="grid sm:grid-cols-2 gap-3">
         <label className="block">
-          <span className="kicker text-muted-foreground">Left</span>
+          <span className="kicker text-muted-foreground">{lab ? 'First idea' : 'Left'}</span>
           <select className={sel} value={a} onChange={(e) => setA(e.target.value)} data-testid="select-compare-first">
             {items.map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}
           </select>
         </label>
         <label className="block">
-          <span className="kicker text-muted-foreground">Right</span>
+          <span className="kicker text-muted-foreground">{lab ? 'Second idea' : 'Right'}</span>
           <select className={sel} value={b} onChange={(e) => setB(e.target.value)} data-testid="select-compare-second">
             {items.map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}
           </select>
         </label>
       </div>
       {a === b ? (
-        <p className="mt-6 text-sm text-muted-foreground">Pick two different worlds. A world compared with itself is just a mirror.</p>
+        <p className="mt-6 text-sm text-muted-foreground">{lab ? 'Pick two different ideas to compare.' : 'Pick two different worlds. A world compared with itself is just a mirror.'}</p>
       ) : (
         <dl className="mt-6 divide-y" data-testid="table-compare">
           {rows.map((r) => (

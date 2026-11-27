@@ -27,7 +27,7 @@ export function SessionToolbar({ ex, lab }: { ex: Exploration; lab?: boolean }) 
           if (busy) return;
           setBusy(true);
           ex.save().then((ok) => {
-            if (ok) toast({ title: 'World kept', description: 'Find it any time in My Multiverse.' });
+            if (ok) toast({ title: lab ? 'Ideas saved' : 'World kept', description: 'Find it any time in My Multiverse.' });
             else toast({ title: 'Not saved', description: ex.error ?? 'Nothing was overwritten. Try again.', variant: 'destructive' });
           }).finally(() => setBusy(false));
         }}
@@ -37,7 +37,7 @@ export function SessionToolbar({ ex, lab }: { ex: Exploration; lab?: boolean }) 
       <Popover>
         <PopoverTrigger asChild>
           <button className={btn} data-testid="button-checkpoints">
-            <History size={15} /> Checkpoints <span className="font-mono text-xs opacity-70">{s.checkpoints.length}</span>
+            <History size={15} /> {lab ? 'Restore points' : 'Checkpoints'} <span className="font-mono text-xs opacity-70">{s.checkpoints.length}</span>
           </button>
         </PopoverTrigger>
         <PopoverContent className={`w-80 ${lab ? 'lab' : ''}`} align="end">
@@ -72,7 +72,7 @@ export function SessionToolbar({ ex, lab }: { ex: Exploration; lab?: boolean }) 
         </PopoverContent>
       </Popover>
       <button className={btn} disabled={!ex.selected} onClick={() => setShareOpen(true)} data-testid="button-share">
-        <Share2 size={15} /> Share
+        <Share2 size={15} /> {lab ? 'Share idea' : 'Share'}
       </button>
       {ex.selected && <ShareDialog p={ex.selected} open={shareOpen} onOpenChange={setShareOpen} lab={lab} />}
       {ex.error && (
