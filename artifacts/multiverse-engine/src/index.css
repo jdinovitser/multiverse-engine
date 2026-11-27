@@ -359,6 +359,8 @@ html.calm .story-art, html.calm .is-speaking .story-lantern, html.calm .is-speak
 .app-door:hover .app-door__art, .app-door:focus-visible .app-door__art { transform: scale(1.06); }
 .app-door:hover, .app-door:focus-visible { transform: translateY(-3px); box-shadow: 0 30px 60px -30px hsl(var(--jade) / .55); }
 .app-door--lab { box-shadow: 6px 6px 0 hsl(252 30% 14%); }
+.app-door--explore { box-shadow: 6px 6px 0 #254c78; }
+.app-door--explore:hover, .app-door--explore:focus-visible { box-shadow: 9px 9px 0 #254c78; }
 .app-door--lab:hover, .app-door--lab:focus-visible { transform: translate(-2px,-2px) rotate(-.3deg); box-shadow: 9px 9px 0 hsl(252 30% 14%); }
 .app-door:focus-visible { outline: 3px solid hsl(var(--brass)); outline-offset: 4px; border-radius: 2rem; }
 .app-door__specimen { transition: transform .4s cubic-bezier(.3,1.6,.5,1); }

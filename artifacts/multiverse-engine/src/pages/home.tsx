@@ -23,39 +23,38 @@ export default function Home() {
   const continuing = recent.filter((p) => p.status === 'in-progress').slice(0, 3);
   const [spin, setSpin] = useState(0);
   const rumors = useMemo(() => Array.from({ length: 4 }, (_, i) => RUMORS[(spin * 4 + i * 2 + spin) % RUMORS.length]), [spin]);
-  const returning = recent.length > 0;
 
   return (
     <div className="overflow-x-clip">
       {/* Two applications: the selector IS the opening */}
       <section className="relative" aria-labelledby="apps-h">
         <div className="mx-auto max-w-7xl px-4 pt-4 md:pt-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h1 id="apps-h" className="kicker text-[hsl(var(--brass))]">Possibility Engine{returning ? ' · welcome back' : ''} · choose an app</h1>
-          <p className="kicker !text-[0.6rem] text-muted-foreground">Two separate apps · one shared engine</p>
+          <h1 id="apps-h" className="font-display text-2xl md:text-4xl">Two apps. Choose yours.</h1>
+          <p className="kicker !text-[0.6rem] text-muted-foreground">Powered by Possibility Engine</p>
         </div>
         <div className="mx-auto max-w-7xl px-4 pt-3 pb-8 grid md:grid-cols-2 gap-3 md:gap-5">
           {/* EXPLORE */}
-          <Link href="/explore" className="app-door group relative block overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem] border border-[hsl(var(--jade)/0.5)] min-h-[310px] md:min-h-[600px] reveal" data-testid="link-hero-explore" aria-label="Open Explore: The What If? Experience">
+          <Link href="/explore" className="app-door app-door--explore group relative block overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem] border-2 border-[#254c78] bg-[#cfe3f8] min-h-[310px] md:min-h-[600px] reveal" data-testid="link-hero-explore" aria-label="App 1 — Explore: The What If? Experience">
             <div className="absolute inset-0" aria-hidden><StaticPlate k="forest" className="h-full w-full" imgClassName="app-door__art" showLabel={false} /></div>
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, hsl(170 60% 5% / .55) 0%, hsl(170 60% 5% / .15) 35%, hsl(168 70% 4% / .94) 78%)' }} aria-hidden />
-            <div className="relative z-[2] flex h-full min-h-[inherit] flex-col p-5 md:p-9 text-[hsl(40_42%_94%)]">
+            <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgb(207 227 248 / .76), rgb(207 227 248 / .88) 40%, #cfe3f8 72%)' }} aria-hidden />
+            <div className="relative z-[2] flex h-full min-h-[inherit] flex-col p-5 md:p-9 text-[#163756]">
               <div className="flex items-center justify-between">
-                <span className="kicker inline-flex items-center gap-2 rounded-full bg-[hsl(168_70%_4%/.6)] px-3 py-1.5 text-[hsl(var(--jade))] backdrop-blur"><Compass size={14} /> App 01 · EXPLORE</span>
+                <span className="inline-flex items-center gap-2 rounded-lg bg-[#254c78] px-3 py-2 font-mono text-xs md:text-sm font-bold tracking-[0.12em] text-white" data-testid="label-app-explore"><Compass size={16} /> APP 1 — EXPLORE</span>
                 <span className="kicker !text-[0.58rem] opacity-75 hidden sm:inline">Cinematic · branching</span>
               </div>
               <div className="mt-auto">
                 <p className="font-display italic text-[3.1rem] leading-[0.9] md:text-[5.6rem] tracking-tight">What If?</p>
                 <p className="mt-2 text-sm md:text-lg opacity-90 max-w-md">Imagine a hypothetical world, then walk its branching consequences door by door.</p>
-                <p className="mt-3 md:mt-5 font-mono text-[0.72rem] md:text-sm border-l-2 border-[hsl(var(--jade))] pl-3 opacity-95"><span className="opacity-60">You type: </span>"What if humans never needed sleep?"</p>
-                <span className="mt-4 md:mt-7 inline-flex items-center gap-2 rounded-full bg-[hsl(var(--jade))] px-5 py-3 font-mono text-xs tracking-[0.2em] text-[hsl(168_70%_6%)] transition-transform group-hover:translate-x-1">OPEN EXPLORE <ArrowRight size={15} /></span>
+                <p className="mt-3 md:mt-5 font-mono text-[0.72rem] md:text-sm border-l-2 border-[#254c78] pl-3 opacity-95"><span className="opacity-70">You type: </span>"What if humans never needed sleep?"</p>
+                <span className="mt-4 md:mt-7 inline-flex items-center gap-2 rounded-full bg-[#254c78] px-5 py-3 font-mono text-xs tracking-[0.2em] text-white transition-transform group-hover:translate-x-1">OPEN EXPLORE <ArrowRight size={15} /></span>
               </div>
             </div>
           </Link>
           {/* CREATE */}
-          <Link href="/create" className="app-door app-door--lab lab lab-grid group relative block overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem] border-2 border-[hsl(252_30%_14%)] min-h-[310px] md:min-h-[600px] reveal" style={{ animationDelay: '120ms' }} data-testid="link-hero-create" aria-label="Open Create: The Make It Weird Experience">
+          <Link href="/create" className="app-door app-door--lab lab lab-grid group relative block overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem] border-2 border-[hsl(252_30%_14%)] min-h-[310px] md:min-h-[600px] reveal" style={{ animationDelay: '120ms' }} data-testid="link-hero-create" aria-label="App 2 — Create: The Make It Weird Experience">
             <div className="relative z-[2] flex h-full min-h-[inherit] flex-col p-5 md:p-9">
               <div className="flex items-center justify-between">
-                <span className="kicker inline-flex items-center gap-2 rounded-full border-2 border-border bg-card px-3 py-1.5 text-primary"><FlaskConical size={14} /> App 02 · CREATE</span>
+                <span className="inline-flex items-center gap-2 rounded-lg border-2 border-border bg-primary px-3 py-2 font-mono text-xs md:text-sm font-bold tracking-[0.12em] text-primary-foreground" data-testid="label-app-create"><FlaskConical size={16} /> APP 2 — CREATE</span>
                 <span className="kicker !text-[0.58rem] opacity-75 hidden sm:inline">Experimental · lab</span>
               </div>
               <div className="app-door__specimen mt-4 mx-auto w-[44%] md:w-[38%] max-w-[200px] aspect-square rotate-[-3deg] border-2 border-border bg-card p-1.5 shadow-[6px_6px_0_hsl(var(--border))]">
