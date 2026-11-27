@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Multiverse Engine"
+description = "An immersive alternate-reality explorer and creative transformation playground powered by a shared deterministic local engine."
+version = "1.0.0"
+id = "artifacts/multiverse-engine"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19149
+
+[services.development]
+run = "pnpm --filter @workspace/multiverse-engine run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/multiverse-engine", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/multiverse-engine/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19149"
+BASE_PATH = "/"
