@@ -7,6 +7,8 @@ Possibility Engine is the shared technology platform powering two distinct creat
 
 My Multiverse, History and The Storyteller are shared capabilities, not additional competing applications. Refine the existing product; do not rebuild it or duplicate the underlying engine.
 
+The homepage must feel like choosing between two separate apps, not one app with two features. Lead with both distinct, branded app entrances visible on desktop and mobile; keep the platform explanation secondary. A large shared-platform hero above small entry cards does not communicate the distinction clearly enough.
+
 ## Run
 
 - Managed workflow: `artifacts/multiverse-engine: web`.

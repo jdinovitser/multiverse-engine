@@ -4,18 +4,9 @@ import { ArrowRight, ArrowUpRight, Compass, FlaskConical, Library, Shuffle } fro
 import { PlatformArchitecture } from '@/components/platform-architecture';
 import { useListAllMultiverseImages, useListMultiverseActivity, useListMultiverseProjects } from '@workspace/api-client-react';
 import { usePageMeta, timeAgo } from '@/lib/engine';
-import { Portal } from '@/components/portal';
 import { StaticPlate, WorldArt } from '@/components/world-art';
 import { LIST_QUERY, activityLabel, asSession, leadPossibility, modeName, newestReadyByProject, projectHref } from '@/lib/projects';
 import { worldSignature } from '@/lib/art';
-import type { StaticArtKey } from '@/lib/art';
-
-const APPS: { href: string; art: StaticArtKey; code: string; name: string; question: string; line: string; input: string; flow: string; outcome: string; cta: string; icon: typeof Compass; tone: string; lab?: boolean }[] = [
-  { href: '/explore', art: 'forest', code: 'EXPLORE', name: 'The What If? Experience', question: 'What if everything were different?', line: 'Discover alternate possibilities, unexpected scenarios, and branching realities.',
-    input: 'A hypothetical: "What if humans never needed sleep?"', flow: 'Open three doors, walk ten rooms of consequence, follow decisions down branching paths.', outcome: 'A mapped web of alternate realities.', cta: 'ENTER EXPLORE', icon: Compass, tone: 'var(--jade)' },
-  { href: '/create', art: 'lab', code: 'CREATE', name: 'The Make It Weird Experience', question: 'What if ordinary became extraordinary?', line: 'Transform everyday ideas into unexpected creative concepts.',
-    input: 'An ordinary thing: "an umbrella", "Tuesday afternoons".', flow: 'Set the weirdness dial, run lab mutations, splice two specimens together.', outcome: 'A gallery of invented, surprising concepts.', cta: 'ENTER CREATE', icon: FlaskConical, tone: 'var(--ember)', lab: true },
-];
 
 const RUMORS = [
   'a lighthouse that keeps the dark in', 'What if rain fell upward on Sundays?', 'a library with one book per citizen', 'What if cities migrated each winter?',
@@ -36,59 +27,53 @@ export default function Home() {
 
   return (
     <div className="overflow-x-clip">
-      {/* Entrance */}
-      <section className="relative">
-        <div className="aurora" aria-hidden />
-        <div className="relative mx-auto max-w-7xl px-5 pt-10 md:pt-16 pb-16 grid lg:grid-cols-[1.05fr_0.95fr] gap-10 items-center">
-          <div className="order-1">
-            <p className="kicker text-[hsl(var(--brass))] reveal">Possibility Engine{returning ? ' · welcome back, traveller' : ' · one platform, two applications'}</p>
-            <h1 className="display-xl mt-5 text-[3rem] sm:text-6xl md:text-7xl xl:text-[6.4rem] reveal" style={{ animationDelay: '120ms' }}>
-              One Engine. <em className="text-primary">Two Ways</em> to Explore Possibility.
-            </h1>
-            <p className="mt-7 max-w-lg text-lg text-muted-foreground reveal" style={{ animationDelay: '240ms' }}>
-              One reusable engine powers two distinct applications. <span className="text-foreground">Explore</span> investigates hypothetical worlds and their consequences. <span className="text-foreground">Create</span> transforms ordinary objects and ideas into unexpected creative concepts.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3 reveal" style={{ animationDelay: '360ms' }}>
-              <Link href="/explore" className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-medium text-primary-foreground" data-testid="link-hero-explore">
-                Enter Explore <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link href="/create" className="inline-flex items-center gap-2 rounded-full border px-6 py-3.5 hover:border-[hsl(var(--brass))] transition-colors" data-testid="link-hero-create">Enter Create</Link>
-            </div>
-            {continuing[0] && <Link href={projectHref(continuing[0])} className="mt-5 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary" data-testid="link-hero-continue">Continue "{continuing[0].title.slice(0,40)}" <ArrowRight size={15}/></Link>}
-          </div>
-          <div className="order-2 mx-auto w-full max-w-[min(30rem,56vw)] lg:max-w-[min(30rem,82vw)] reveal" style={{ animationDelay: '80ms' }}>
-            <Portal art="entrance" label="A brass portal opening onto a luminous other world" />
-            <p className="mt-4 text-center plate-label inline-block w-full !bg-transparent text-muted-foreground">Original plate · static artwork · move your cursor to look through</p>
-          </div>
+      {/* Two applications: the selector IS the opening */}
+      <section className="relative" aria-labelledby="apps-h">
+        <div className="mx-auto max-w-7xl px-4 pt-4 md:pt-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h1 id="apps-h" className="kicker text-[hsl(var(--brass))]">Possibility Engine{returning ? ' · welcome back' : ''} · choose an app</h1>
+          <p className="kicker !text-[0.6rem] text-muted-foreground">Two separate apps · one shared engine</p>
         </div>
-      </section>
-
-      {/* Two applications */}
-      <section className="mx-auto max-w-7xl px-5 pb-6" aria-labelledby="apps-h">
-        <h2 id="apps-h" className="kicker text-muted-foreground">Two applications on one engine</h2>
-        <div className="mt-5 grid md:grid-cols-2 gap-6">
-          {APPS.map((a) => (
-            <Link key={a.href} href={a.href} className={`group relative grid sm:grid-cols-[150px_1fr] overflow-hidden rounded-3xl transition-transform hover:-translate-y-1 ${a.lab ? 'lab lab-card !rounded-3xl' : 'border border-[hsl(var(--jade)/0.45)] bg-card/60'}`} data-testid={`link-app-${a.code.toLowerCase()}`}>
-              <StaticPlate k={a.art} className={`h-36 sm:h-full ${a.lab ? 'border-b-2 sm:border-b-0 sm:border-r-2 border-border' : ''}`} imgClassName="transition-transform duration-700 group-hover:scale-105" showLabel={false} />
-              <div className="p-6 md:p-7 flex flex-col">
-                <p className="kicker flex items-center gap-2" style={{ color: a.lab ? 'hsl(var(--primary))' : `hsl(${a.tone})` }}><a.icon size={14} /> {a.code} · {a.name}</p>
-                <h3 className={`mt-3 text-3xl md:text-4xl leading-[1.02] ${a.lab ? '' : 'italic'}`}>{a.question}</h3>
-                <p className="mt-2 text-sm opacity-80">{a.line}</p>
-                <dl className="mt-4 grid gap-1.5 text-sm">
-                  {([['You bring', a.input], ['You do', a.flow], ['You leave with', a.outcome]] as const).map(([k, v]) => (
-                    <div key={k} className="grid grid-cols-[96px_1fr] gap-2"><dt className="kicker !text-[0.56rem] opacity-60 pt-0.5">{k}</dt><dd>{v}</dd></div>
-                  ))}
-                </dl>
-                <span className={`mt-5 self-start inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs tracking-[0.18em] ${a.lab ? 'bg-primary text-primary-foreground border-2 border-border' : 'bg-[hsl(var(--jade))] text-primary-foreground'}`}>
-                  {a.cta} <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-                </span>
+        <div className="mx-auto max-w-7xl px-4 pt-3 pb-8 grid md:grid-cols-2 gap-3 md:gap-5">
+          {/* EXPLORE */}
+          <Link href="/explore" className="app-door group relative block overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem] border border-[hsl(var(--jade)/0.5)] min-h-[310px] md:min-h-[600px] reveal" data-testid="link-hero-explore" aria-label="Open Explore: The What If? Experience">
+            <div className="absolute inset-0" aria-hidden><StaticPlate k="forest" className="h-full w-full" imgClassName="app-door__art" showLabel={false} /></div>
+            <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, hsl(170 60% 5% / .55) 0%, hsl(170 60% 5% / .15) 35%, hsl(168 70% 4% / .94) 78%)' }} aria-hidden />
+            <div className="relative z-[2] flex h-full min-h-[inherit] flex-col p-5 md:p-9 text-[hsl(40_42%_94%)]">
+              <div className="flex items-center justify-between">
+                <span className="kicker inline-flex items-center gap-2 rounded-full bg-[hsl(168_70%_4%/.6)] px-3 py-1.5 text-[hsl(var(--jade))] backdrop-blur"><Compass size={14} /> App 01 · EXPLORE</span>
+                <span className="kicker !text-[0.58rem] opacity-75 hidden sm:inline">Cinematic · branching</span>
               </div>
-            </Link>
-          ))}
+              <div className="mt-auto">
+                <p className="font-display italic text-[3.1rem] leading-[0.9] md:text-[5.6rem] tracking-tight">What If?</p>
+                <p className="mt-2 text-sm md:text-lg opacity-90 max-w-md">Imagine a hypothetical world, then walk its branching consequences door by door.</p>
+                <p className="mt-3 md:mt-5 font-mono text-[0.72rem] md:text-sm border-l-2 border-[hsl(var(--jade))] pl-3 opacity-95"><span className="opacity-60">You type: </span>"What if humans never needed sleep?"</p>
+                <span className="mt-4 md:mt-7 inline-flex items-center gap-2 rounded-full bg-[hsl(var(--jade))] px-5 py-3 font-mono text-xs tracking-[0.2em] text-[hsl(168_70%_6%)] transition-transform group-hover:translate-x-1">OPEN EXPLORE <ArrowRight size={15} /></span>
+              </div>
+            </div>
+          </Link>
+          {/* CREATE */}
+          <Link href="/create" className="app-door app-door--lab lab lab-grid group relative block overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem] border-2 border-[hsl(252_30%_14%)] min-h-[310px] md:min-h-[600px] reveal" style={{ animationDelay: '120ms' }} data-testid="link-hero-create" aria-label="Open Create: The Make It Weird Experience">
+            <div className="relative z-[2] flex h-full min-h-[inherit] flex-col p-5 md:p-9">
+              <div className="flex items-center justify-between">
+                <span className="kicker inline-flex items-center gap-2 rounded-full border-2 border-border bg-card px-3 py-1.5 text-primary"><FlaskConical size={14} /> App 02 · CREATE</span>
+                <span className="kicker !text-[0.58rem] opacity-75 hidden sm:inline">Experimental · lab</span>
+              </div>
+              <div className="app-door__specimen mt-4 mx-auto w-[44%] md:w-[38%] max-w-[200px] aspect-square rotate-[-3deg] border-2 border-border bg-card p-1.5 shadow-[6px_6px_0_hsl(var(--border))]">
+                <StaticPlate k="lab" className="h-full w-full" imgClassName="app-door__art" showLabel={false} />
+              </div>
+              <div className="mt-auto pt-4">
+                <p className="font-sans font-extrabold uppercase text-[2.5rem] leading-[0.85] md:text-[4.6rem] tracking-[-0.04em]">Make It <span className="inline-block bg-[hsl(var(--secondary))] px-2 -rotate-2">Weird</span></p>
+                <p className="mt-2 text-sm md:text-lg max-w-md text-[hsl(252_30%_22%)]">Drop in an ordinary object. Mutate it, splice it, crank the weirdness dial.</p>
+                <p className="mt-3 md:mt-5 font-mono text-[0.72rem] md:text-sm border-l-2 border-primary pl-3"><span className="opacity-60">You type: </span>"an umbrella" · delightfully weird</p>
+                <span className="mt-4 md:mt-7 inline-flex items-center gap-2 rounded-md border-2 border-border bg-primary px-5 py-3 font-mono text-xs tracking-[0.2em] text-primary-foreground shadow-[4px_4px_0_hsl(var(--border))] transition-transform group-hover:-translate-y-0.5">OPEN CREATE <ArrowRight size={15} /></span>
+              </div>
+            </div>
+          </Link>
         </div>
-        <Link href="/multiverse" className="mt-5 flex items-center gap-3 rounded-2xl border border-dashed px-5 py-3 text-sm text-muted-foreground hover:text-foreground" data-testid="link-shared-workspace">
-          <Library size={16} className="text-[hsl(var(--tide))]" /> Both apps save into one shared workspace, My Multiverse, and any world can be narrated by the Storyteller. <ArrowRight size={14} className="ml-auto shrink-0" />
-        </Link>
+        <div className="mx-auto max-w-7xl px-4 pb-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+          {continuing[0] && <Link href={projectHref(continuing[0])} className="inline-flex items-center gap-2 hover:text-primary" data-testid="link-hero-continue">Continue "{continuing[0].title.slice(0,40)}" <ArrowRight size={15}/></Link>}
+          <Link href="/multiverse" className="inline-flex items-center gap-2 hover:text-foreground" data-testid="link-shared-workspace"><Library size={15} className="text-[hsl(var(--tide))]" /> Both save to My Multiverse <ArrowRight size={14} /></Link>
+        </div>
       </section>
 
       {/* Returning */}
