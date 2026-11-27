@@ -6,11 +6,13 @@ import type { BranchRequest, CombineRequest, ComparisonResult, EngineContext, En
 import { creativeDomains, worlds } from './knowledge';
 import { hash, pick, random } from './random';
 import { whatIfStrategy, makeItWeirdStrategy } from './strategies';
+import { combineWeirdIdeas, hasObjectIdeas, varyWeirdIdea } from './weird-ideas';
 
 export function normalizeInput(text:string):string { return text.normalize('NFKC').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim(); }
-export function validateInput(text:string):{valid:boolean;error?:string} {
+export function validateInput(text:string,mode?:EngineInput['mode']):{valid:boolean;error?:string} {
   const clean=normalizeInput(text);
-  if(clean.length<5)return {valid:false,error:'Give this possibility a little more detail—at least 5 characters.'};
+  const minimum=mode==='make-it-weird'?3:5;
+  if(clean.length<minimum)return {valid:false,error:mode==='make-it-weird'?'Name an everyday object using at least 3 characters, such as “mug” or “pen”.':'Give this possibility a little more detail—at least 5 characters.'};
   if(clean.length>500)return {valid:false,error:'Keep your starting idea under 500 characters.'};
   if(!/\p{L}/u.test(clean))return {valid:false,error:'Include a few words so the engine has an idea to work with.'};
   return {valid:true};
@@ -19,7 +21,7 @@ export function processContext(input:EngineInput):EngineContext {
   const stop=new Set(['what','if','the','a','an','and','is','are','was','were','could','would','should','never','how','to','of','it','that','had','have','make','create','design','plan']);
   const keywords=[...new Set(normalizeInput(input.text).toLowerCase().match(/\p{L}[\p{L}'-]*/gu)??[])].filter(w=>w.length>2&&!stop.has(w)).slice(0,12);
   const domains=input.mode==='what-if'?worlds:creativeDomains;
-  return {keywords,classification:domains.find(d=>d.match.test(input.text))?.key??'unmapped',constraints:(input.constraints??[]).map(normalizeInput).filter(Boolean).slice(0,10),ancestors:[],decisions:[]};
+  return {keywords,classification:domains.find(d=>d.match.test(input.text))?.key??(input.mode==='make-it-weird'&&hasObjectIdeas(input.text)?'object':'unmapped'),constraints:(input.constraints??[]).map(normalizeInput).filter(Boolean).slice(0,10),ancestors:[],decisions:[]};
 }
 function tokens(p:Possibility):Set<string> { return new Set(`${p.description} ${p.changed} ${p.features.join(' ')}`.toLowerCase().match(/\p{L}+/gu)??[]); }
 export function calculateDiversity(possibilities:Possibility[]):number {
@@ -42,7 +44,7 @@ export function validateResult(p:Possibility):boolean {
 }
 export function generatePossibilities(raw:EngineInput):PossibilitySet {
   const input={...raw,text:normalizeInput(raw.text)};
-  const validation=validateInput(input.text);
+  const validation=validateInput(input.text,input.mode);
   if(!validation.valid)throw new Error(validation.error);
   if(input.mode!=='what-if'&&input.mode!=='make-it-weird')throw new Error('Choose an experience before generating.');
   if(input.weirdness!==undefined&&![1,2,3].includes(input.weirdness))throw new Error('Choose one of the three weirdness levels.');
@@ -53,7 +55,7 @@ export function generatePossibilities(raw:EngineInput):PossibilitySet {
   if(possibilities.length!==3||!possibilities.every(validateResult))throw new Error('The engine could not construct a complete possibility set. Try a more specific premise.');
   const diversity=calculateDiversity(possibilities);
   possibilities.forEach(p=>p.score.diversity=diversity);
-  return {possibilities,seed,diversity,surprise:calculateSurprise(possibilities),classification:context.classification,keywords:context.keywords,...(context.classification==='unmapped'?{notice:'This topic is outside the curated knowledge library. These are broad speculative frameworks based on your premise, not a detailed simulation or factual prediction.'}:{})};
+  return {possibilities,seed,diversity,surprise:calculateSurprise(possibilities),classification:context.classification,keywords:context.keywords,...(context.classification==='unmapped'?{notice:input.mode==='make-it-weird'?'These ideas use simple object-based templates, not AI. For more specific results, try an umbrella, a mug, a houseplant or a printer.':'This topic is outside the curated knowledge library. These are broad speculative frameworks based on your premise, not a detailed simulation or factual prediction.'}:{})};
 }
 const categoryFields:Record<string,keyof Possibility>={'everyday life':'dailyLife','daily life':'dailyLife',dailylife:'dailyLife',society:'society',politics:'society',technology:'technology',science:'technology',culture:'culture',economy:'economy',relationships:'relationships',environment:'environment',twist:'twist',unexpected:'twist','unexpected consequences':'twist'};
 export function branchFromPossibility({possibility:p,category,decision,seed:requested}:BranchRequest):Possibility {
@@ -83,6 +85,7 @@ export function branchFromPossibility({possibility:p,category,decision,seed:requ
 }
 export function mutatePossibility({possibility:p,operation,seed:requested}:MutationRequest):Possibility {
   const seed=requested??hash(`${p.id}:${operation}`),rng=random(seed),op=operation.toLowerCase().replace(/[-_]/g,' ');
+  if(p.mode==='make-it-weird')return varyWeirdIdea(p,operation,seed);
   let title='',change='',practical=false;
   if(/practical|ground|realistic/.test(op)){title='The Possible Prototype';change=`Translate “${p.title}” into a one-day pilot for eight volunteers at an existing venue. Replace impossible mechanics with paper props, an actor-host, and clearly labeled fiction. Test one central interaction: ${p.features[0]}. Gather feedback before adding anything else.`;practical=true;}
   else if(/character/.test(op)){const character=pick(['a meticulous archivist who has lost their own past','a retired detective who believes every object deserves a witness','an overly honest apprentice who explains all the wrong things'],rng);title='An Uninvited Collaborator';change=`Introduce ${character}. They control an essential clue in “${p.title},” but will only share it when participants challenge one of the original rules. Their agenda changes the ending instead of merely decorating the story.`;}
@@ -101,6 +104,7 @@ export function combinePossibilities({first,second,seed:requested}:CombineReques
   if(first.id===second.id)throw new Error('Choose two different concepts to combine.');
   if(first.mode!==second.mode)throw new Error('Combine concepts from the same experience.');
   const seed=requested??hash(`${first.id}:${second.id}`);
+  if(first.mode==='make-it-weird')return combineWeirdIdeas(first,second,seed);
   const mechanismA=first.features[0]!,mechanismB=second.features[1]??second.features[0]!;
   const change=`Use ${mechanismA} from “${first.title}” as the entry ritual, then ${mechanismB} from “${second.title}” as the rule that determines what happens next. Neither part works alone: the first supplies the clues, and the second turns those clues into a collective decision.`;
   return {...first,id:`c-${hash(`${first.id}:${second.id}:${seed}`).toString(36)}`,seed,title:`${first.title.split(':')[0]} × ${second.title.split(':')[0]}`,subtitle:'Two discoveries. One new direction.',originalInput:`${first.originalInput} + ${second.originalInput}`,description:`${change}\n\nParticipants start by ${first.dailyLife.charAt(0).toLowerCase()+first.dailyLife.slice(1)} Their discoveries become the material for the second phase: ${second.dailyLife} The result is a collaborative experience with a beginning inherited from one idea and an ending made possible by the other.`,changed:change,features:[`From ${first.title}: ${mechanismA}`,`From ${second.title}: ${mechanismB}`,'A shared finale requiring both original mechanisms'],parentIds:[first.id,second.id],operation:'Combine two',twist:`What appears to be a prop from the first concept is actually the missing instruction for the second. ${second.twist}`,technology:`${first.technology} ${second.technology}`,culture:`${first.culture} ${second.culture}`,questions:['Which inherited rule should take precedence?','What happens if participants reverse the two phases?','What third purpose emerges only from the combination?'],score:{diversity:calculateDiversity([first,second]),surprise:Math.min(100,Math.round((first.score.surprise+second.score.surprise)/2)+10)}};

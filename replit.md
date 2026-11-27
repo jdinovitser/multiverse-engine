@@ -23,6 +23,7 @@ Both app entrances need clearly bounded boxes in different colors and prominent 
 - Use deterministic local generation, no paid APIs or required external AI.
 - Make It Weird should have a dark, modern, exciting interface with images and remain visually different from What If?. Keep its experimental identity distinct rather than applying one theme to both apps.
 - Make It Weird must be clear to end users without learning lab terminology: use plain labels, an obvious input → weirdness → create → choose/edit flow, and keep decorative imagery secondary to completing the task.
+- Make It Weird results must stay about the entered object. Do not turn ordinary objects into generic participatory events or unrelated world stories. Preserve earlier saved projects when changing the generator.
 - No mandatory login. Anonymous signed browser identity owns PostgreSQL projects, immutable versions and real activity.
 - Autosave unfinished prompts and changes; show saving/errors/conflicts honestly. Preserve recoverable local drafts and original browser saves.
 - Never expose public, on-demand, automatic or background paid AI image generation. Do not restore provider calls, generation routes, retries, or controls.

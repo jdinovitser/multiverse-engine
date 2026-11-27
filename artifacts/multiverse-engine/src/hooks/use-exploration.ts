@@ -76,7 +76,7 @@ export function useExploration(mode:Mode){
   },[document,commit,loading,session,draftTextState,mode]);
   const start=useCallback((text:string,weirdness?:1|2|3)=>{
     if(loading)return 'Your previous work is still loading. Please wait a moment.';
-    const check=validateInput(text);if(!check.valid)return check.error??'Add a little more detail.';
+    const check=validateInput(text,mode);if(!check.valid)return check.error??'Add a little more detail.';
     try{
       const input={text:normalizeInput(text),mode,seed:Date.now(),weirdness};
       const next=createSession(input);

@@ -1,1 +1,2 @@
 - [App Storage SDK compatibility](storage-sdk-compatibility.md) — preserve the template's compatible SDK family; newer storage/auth majors broke the sidecar client.
+- [Atomic session actions](atomic-session-actions.md) — add content and reset its input in one update; a stale second snapshot can silently erase the new content.

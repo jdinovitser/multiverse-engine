@@ -46,7 +46,7 @@ export function SeedInput({ prompt, placeholder, examples, cta, lab, onSubmit, c
             ))}
           </div>
         </div>
-        <div className="flex gap-3">{step(2)}<div className="flex-1 min-w-0 -mt-5">{children}</div></div>
+        <div className="flex gap-3">{step(2)}<div className="flex-1 min-w-0">{children}</div></div>
         <div className="flex items-center gap-3">
           {step(3)}
           <button type="submit" disabled={disabled || !text.trim()} className="group flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-lg bg-primary text-primary-foreground transition-transform active:scale-[0.97] disabled:opacity-50" data-testid="button-generate">
