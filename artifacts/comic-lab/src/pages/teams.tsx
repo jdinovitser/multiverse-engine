@@ -116,6 +116,7 @@ export default function Teams() {
                   <div className="mt-5 flex flex-wrap gap-2">
                     <button className="btn" onClick={() => startEdit(team)} data-testid="button-edit-team"><Pencil className="h-4 w-4" />Edit team</button>
                     <Link href={`/stories?team=${team.id}`} className="btn">Write a team story</Link>
+                    {team.members.length > 0 && <Link href={`/comics?team=${encodeURIComponent(team.id)}`} className="btn btn-primary" data-testid="link-team-comic">Make a team comic</Link>}
                     <button className="btn btn-danger ml-auto" onClick={() => del(team)} data-testid="button-delete-team"><Trash2 className="h-4 w-4" />Delete</button>
                   </div>
                 </header>

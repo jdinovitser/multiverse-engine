@@ -6,7 +6,7 @@ import { download } from '@/lib/storage';
 import { cn } from '@/lib/utils';
 
 const NAV = [
-  ['/', 'Comic Lab home'], ['/create', 'Create Character'], ['/characters', 'My Characters'], ['/universe', 'My Universe'],
+  ['/', 'Comic Lab home'], ['/comics', 'Comic Studio'], ['/create', 'Create Character'], ['/characters', 'My Characters'], ['/universe', 'My Universe'],
   ['/teams', 'Team Builder'], ['/matchups', 'Matchups'], ['/stories', 'Story Studio'], ['/inspiration', 'Inspiration'],
 ] as const;
 
@@ -34,23 +34,23 @@ export function Shell({ children }: { children: ReactNode }) {
             </span>
             <span className="display text-lg font-extrabold tracking-tight">COMIC<span style={{ color: 'hsl(var(--orange))' }}>LAB</span></span>
           </Link>
-          <nav aria-label="Comic Lab" className="ml-4 hidden flex-1 items-center gap-1 xl:flex">
+          <nav aria-label="Comic Lab" className="ml-2 hidden min-w-0 flex-1 items-center gap-0.5 xl:flex">
             {NAV.slice(1).map(([href, label]) => (
               <Link key={href} href={href} aria-current={active(href) ? 'page' : undefined} data-testid={`nav-${href.slice(1)}`}
-                className={cn('rounded-md px-2.5 py-1.5 text-sm transition-colors hover:text-foreground', active(href) ? 'bg-[hsl(268_50%_30%/.5)] text-foreground' : 'text-muted-foreground')}>
+                className={cn('whitespace-nowrap rounded-md px-2 py-1.5 text-[13px] transition-colors hover:text-foreground', href === '/comics' && 'mr-1 border border-[hsl(22_88%_56%/.55)] font-semibold text-[hsl(var(--orange))]', active(href) ? 'bg-[hsl(268_50%_30%/.5)] text-foreground' : 'text-muted-foreground')}>
                 {label}
               </Link>
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <span className="hidden items-center gap-1.5 text-xs sm:flex" data-testid="status-save" role="status"
+            <span className="hidden items-center gap-1.5 whitespace-nowrap text-xs sm:flex" data-testid="status-save" role="status"
               style={{ color: status === 'saved' ? 'hsl(var(--moss))' : 'hsl(356 70% 66%)' }}>
               {status === 'saved' ? <Check className="h-3.5 w-3.5" aria-hidden /> : <AlertTriangle className="h-3.5 w-3.5" aria-hidden />}
               {status === 'saved' ? 'Saved in this browser' : 'Not saved'}
             </span>
-            <button className="btn btn-ghost btn-sm xl:hidden" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-nav" data-testid="button-menu">
+            <span className="xl:hidden"><button className="btn btn-ghost btn-sm" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-nav" data-testid="button-menu">
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}<span className="sr-only">Menu</span>
-            </button>
+            </button></span>
           </div>
         </div>
         {open && (

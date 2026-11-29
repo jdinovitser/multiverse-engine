@@ -14,6 +14,8 @@ const Teams = lazy(() => import('@/pages/teams'));
 const Matchups = lazy(() => import('@/pages/matchups'));
 const Stories = lazy(() => import('@/pages/stories'));
 const StoryDetail = lazy(() => import('@/pages/story-detail'));
+const Comics = lazy(() => import('@/pages/comics'));
+const ComicReader = lazy(() => import('@/pages/comic-reader'));
 const Inspiration = lazy(() => import('@/pages/inspiration'));
 
 function PageSkeleton() {
@@ -42,6 +44,8 @@ function Routes() {
             <Route path="/matchups" component={Matchups} />
             <Route path="/stories" component={Stories} />
             <Route path="/stories/:id" component={StoryDetail} />
+            <Route path="/comics" component={Comics} />
+            <Route path="/comics/:id" component={ComicReader} />
             <Route path="/inspiration" component={Inspiration} />
             <Route component={NotFound} />
           </Switch>

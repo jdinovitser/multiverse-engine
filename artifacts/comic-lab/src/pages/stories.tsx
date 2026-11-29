@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Feather, Save, Trash2, X } from 'lucide-react';
+import { Feather, Save, Trash2, X, BookOpenCheck } from 'lucide-react';
 import { useLab } from '@/hooks/use-lab';
 import { STORY_TYPES, type Story, type StoryInput } from '@/lib/models';
 import { generateStory } from '@/lib/engine';
@@ -70,6 +70,7 @@ export default function Stories() {
                 <li key={s.id} className="panel flex items-start gap-2 p-4" data-testid={`card-story-${s.id}`}>
                   <div className="min-w-0 flex-1"><Link href={`/stories/${s.id}`} className="display font-bold hover:underline">{s.title}</Link>
                     <p className="text-xs text-muted-foreground">{s.type} · {s.chapters.length} chapter{s.chapters.length === 1 ? '' : 's'} · {fmtDate(s.updatedAt)}</p></div>
+                  <Link href={`/comics?story=${s.id}`} className="btn btn-ghost btn-sm" aria-label={`Convert ${s.title} to a comic`} title="Convert to comic" data-testid={`link-convert-comic-${s.id}`}><BookOpenCheck className="h-4 w-4" /></Link>
                   <button className="btn btn-ghost btn-sm" aria-label={`Delete ${s.title}`} onClick={() => del(s)}><Trash2 className="h-4 w-4" /></button></li>))}</ul>
             )}
           </aside>

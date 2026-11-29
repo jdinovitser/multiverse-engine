@@ -74,7 +74,7 @@ export default function Home() {
               </svg>
               <div className="mt-auto">
                 <p className="font-display text-[3.1rem] md:text-[4.7rem] leading-[0.95] tracking-tight">Comic <span className="text-[#efa874]">Lab</span></p>
-                <p className="mt-3 text-sm md:text-lg text-[#dbcdde]">Create the characters. Invent the legends. Build a universe of your own.</p>
+                <p className="mt-3 text-sm md:text-lg text-[#dbcdde]">Create original characters. Turn their stories into illustrated comic books you can read and keep.</p>
                 <p className="mt-3 md:mt-5 border-l-2 border-[#da8051] pl-3 font-mono text-[0.72rem] md:text-sm text-[#e4cbb5]">Start with: “a monster who collects forgotten dreams”</p>
                 <span className="mt-4 md:mt-7 inline-flex items-center gap-2 rounded-full bg-[#da8051] px-5 py-3 font-mono text-xs font-bold tracking-[0.12em] text-[#211622] transition-transform group-hover:translate-x-1">OPEN COMIC LAB <ArrowRight size={15} /></span>
               </div>

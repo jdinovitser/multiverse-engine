@@ -7,7 +7,7 @@ import { choose, hash, motifFor } from './narrative-data';
 export function castOf(character: Character): CastMember {
   return { id: character.id, name: character.name, category: character.category, concept: character.input.concept,
     powers: character.dossier.powers, weaknesses: character.dossier.weaknesses, personality: character.dossier.personality,
-    motivation: character.input.motivation || character.dossier.development.split('\n')[0]!, secret: character.dossier.secrets, home: character.home, origin: character.dossier.origin, backstory: character.dossier.backstory };
+    motivation: character.input.motivation || character.dossier.development.split('\n')[0]!, secret: character.dossier.secrets, home: character.home, origin: character.dossier.origin, backstory: character.dossier.backstory, appearance: character.appearance };
 }
 function activeCast(characterIds: string[], teamIds: string[], characters: Character[], teams: Team[]): Character[] {
   for (const teamId of teamIds) if (!teams.some(t => t.id === teamId)) throw new Error('One selected team no longer exists. Choose a saved team.');

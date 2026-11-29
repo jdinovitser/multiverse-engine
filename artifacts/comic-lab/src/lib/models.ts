@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { comicBookSchema, type ComicBook } from './comic-models';
 
 export const CATEGORIES = ['Monster', 'Hero', 'Villain', 'Antihero', 'Supernatural Being', 'Mysterious Creature', 'Something Else'] as const;
 export const STORY_TYPES = ['Origin story', 'Adventure', 'Mystery', 'Comedy', 'Horror', 'Drama', 'Rivalry', 'Friendship', 'Redemption', 'Crossover', 'Alternate reality', 'Sequel'] as const;
@@ -48,7 +49,7 @@ export const teamSchema = z.object({
 });
 export type Team = z.infer<typeof teamSchema>;
 export type TeamInput = Pick<Team, 'name' | 'description' | 'members' | 'leaderId' | 'objective'>;
-export const castSchema = z.object({ id, name: short, category: short, concept: text, powers: text, weaknesses: text, personality: text, motivation: text, secret: text, home: short, origin: text.default(''), backstory: text.default('') });
+export const castSchema = z.object({ id, name: short, category: short, concept: text, powers: text, weaknesses: text, personality: text, motivation: text, secret: text, home: short, origin: text.default(''), backstory: text.default(''), appearance: text.default('') });
 export type CastMember = z.infer<typeof castSchema>;
 export const chapterSchema = z.object({
   ...base, title: short.min(1), body: text.min(1), history: z.array(z.object({ id, createdAt: stamp, title: short, body: text })),
@@ -74,16 +75,17 @@ export const universeSchema = z.object({
   events: z.array(z.object({ ...base, title: short.min(1), description: text })),
 });
 export type Universe = z.infer<typeof universeSchema>;
-export type SavedCreativeContent = Character | Team | Story | Matchup;
+export type SavedCreativeContent = Character | Team | Story | Matchup | ComicBook;
 export const labSchema = z.object({
-  schemaVersion: z.literal(1), revision: z.number().int().nonnegative(), characters: z.array(characterSchema),
+  schemaVersion: z.literal(2), revision: z.number().int().nonnegative(), characters: z.array(characterSchema),
   teams: z.array(teamSchema), stories: z.array(storySchema), matchups: z.array(matchupSchema), universe: universeSchema,
+  comics: z.array(comicBookSchema),
 });
 export type LabData = z.infer<typeof labSchema>;
 export const uid = (prefix = 'item') => `${prefix}-${globalThis.crypto.randomUUID()}`;
 export const now = () => new Date().toISOString();
 export function newLab(): LabData {
   const time = now();
-  return { schemaVersion: 1, revision: 0, characters: [], teams: [], stories: [], matchups: [],
+  return { schemaVersion: 2, revision: 0, characters: [], teams: [], stories: [], matchups: [], comics: [],
     universe: { id: uid('universe'), createdAt: time, updatedAt: time, name: 'My extraordinary universe', description: '', locations: [], relationships: [], events: [] } };
 }

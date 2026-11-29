@@ -9,6 +9,8 @@ Comic Lab is the third independent Multiverse Engine destination, not a replacem
 | Route | Purpose |
 | --- | --- |
 | `/comic-lab/` | Landing, illustrated examples, recent saved work |
+| `/comic-lab/comics` | Concept-to-comic studio, story adaptation, art styles and saved comic collection |
+| `/comic-lab/comics/:id` | Cover, page-by-page/full-book reader, individual panel editing, continuation and export |
 | `/comic-lab/create` | Optional identity/creative inputs, inspiration, editable dossier preview, explicit creation |
 | `/comic-lab/characters` | Persistent collection, search, category filter, favorites and sorting |
 | `/comic-lab/characters/:id` | Identity and all 12 dossier sections, individual regeneration, weirdness, history/restore, export and confirmed deletion |
@@ -31,7 +33,7 @@ Teams read their actual members and approved relationships. Matchups use documen
 
 ## Persistence and safety
 
-- One schema-versioned, validated document in the separate `comic-lab:universe:v1` browser storage key.
+- One schema-versioned, validated document in the separate `comic-lab:universe:v1` browser storage key. The key is a stable namespace, not the current format version: the document is now schema version 2, with a comic collection. Valid version-1 universes upgrade in memory without changing the stored JSON until an explicit successful save; old app tabs reject version 2 rather than silently dropping comics.
 - Typed character, dossier, revision, power description, relationship, universe, location, event, team/member, matchup, cast snapshot, story and chapter structures.
 - Stable IDs and timestamps; character history and chapter edit history preserve previous writing.
 - Save only reports success after synchronous storage writes succeed. Quota, unavailable storage, malformed content, unsupported versions and stale-tab saves are explicit errors.
@@ -52,7 +54,7 @@ pnpm --filter @workspace/scripts exec tsx --test ../packages/possibility-engine/
 
 Managed workflow: `artifacts/comic-lab: web`. No new backend routes, database objects, auth provider, API credentials, remote AI calls, image endpoints or paid infrastructure are required. Fonts have local fallbacks, and illustrations are original SVG.
 
-## Implementation verification
+## Original studio verification
 
 - 21 Comic Lab generation/data-safety tests passed, alongside all 33 existing engine, Make It Weird, API/storage and Storyteller checks.
 - Both frontend TypeScript checks and both production builds passed. Build output retains nonblocking dependency/source-map and existing main-bundle warnings.

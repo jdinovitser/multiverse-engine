@@ -1,5 +1,8 @@
 import { Link } from 'wouter';
-import { ArrowRight, Users, BookOpen, Swords, Globe2, Sparkles } from 'lucide-react';
+import { ArrowRight, Users, BookOpen, Swords, Globe2, Sparkles, BookOpenCheck } from 'lucide-react';
+import '@/components/comic-book.css';
+import { ComicPageView } from '@/components/comic-book';
+import { sampleBook } from '@/components/comic-sample';
 import { useLab } from '@/hooks/use-lab';
 import { useSeo, CategoryChip } from '@/components/kit';
 import { Sigil } from '@/components/sigil';
@@ -15,6 +18,7 @@ export default function Landing() {
   useSeo('Create the characters. Invent the legends.', 'Comic Lab is a personal writing laboratory for unusual characters, their dossiers, teams, rivalries and stories.');
   const { data } = useLab();
   const counts = [
+    { href: '/comics', label: 'My Comics', n: data.comics.length, Icon: BookOpenCheck },
     { href: '/characters', label: 'My Characters', n: data.characters.length, Icon: Users },
     { href: '/teams', label: 'My Teams', n: data.teams.length, Icon: Users },
     { href: '/stories', label: 'My Stories', n: data.stories.length, Icon: BookOpen },
@@ -32,7 +36,8 @@ export default function Landing() {
             Create extraordinary monsters, unforgettable heroes and wonderfully questionable villains. Discover their secrets, develop their stories, form unlikely alliances and build a universe that is entirely your own.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/create" className="btn btn-primary !min-h-12 !px-6 text-base" data-testid="button-create-character">Create a character <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/comics" className="btn btn-primary !min-h-12 !px-6 text-base" data-testid="button-make-comic"><BookOpenCheck className="h-4 w-4" />Make a comic book <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/create" className="btn !min-h-12 !px-6 text-base" data-testid="button-create-character">Create a character</Link>
             <Link href="/universe" className="btn !min-h-12 !px-6 text-base" data-testid="button-explore-universe"><Globe2 className="h-4 w-4" />Explore my universe</Link>
           </div>
         </div>
@@ -48,7 +53,7 @@ export default function Landing() {
 
       <section aria-labelledby="your-lab" className="mb-16">
         <h2 id="your-lab" className="eyebrow mb-4">Your lab, so far</h2>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
           {counts.map(({ href, label, n, Icon }, i) => (
             <Link key={href} href={href} className="panel rise group p-5 transition-transform hover:-translate-y-1" style={{ animationDelay: `${i * 70}ms` }} data-testid={`link-quick-${href.slice(1)}`}>
               <Icon className="h-5 w-5 text-muted-foreground" aria-hidden />
@@ -58,6 +63,16 @@ export default function Landing() {
           ))}
         </div>
         {data.characters.length === 0 && <p className="mt-4 text-sm text-muted-foreground">Your universe is empty. That is the best possible place to start.</p>}
+      </section>
+
+      <section aria-labelledby="sample-comic" className="mb-16 grid items-center gap-8 lg:grid-cols-[.8fr_1.2fr]">
+        <div>
+          <p className="eyebrow" style={{ color: 'hsl(var(--orange))' }}>Example page, drawn by the lab</p>
+          <h2 id="sample-comic" className="display mt-2 text-3xl font-bold md:text-5xl">Your idea, lettered and inked.</h2>
+          <p className="mt-4 text-muted-foreground">Write one sentence. Comic Lab plans the pages, poses your cast, draws every panel as original vector art and letters real speech balloons you can edit word by word. Eight art styles, from midnight noir to storybook pastels.</p>
+          <Link href="/comics" className="btn btn-primary mt-6" data-testid="button-sample-make-comic">Start a comic <ArrowRight className="h-4 w-4" /></Link>
+        </div>
+        <div className="cb-book cb-style-classic -rotate-1 transition-transform hover:rotate-0"><ComicPageView book={sampleBook('classic')} page={sampleBook('classic').pages[0]} /></div>
       </section>
 
       <section aria-labelledby="examples" className="mb-16">

@@ -71,6 +71,7 @@ export default function CharacterDetail() {
           <button className="btn" onClick={() => setShowHistory((s) => !s)} aria-expanded={showHistory} data-testid="button-history"><History className="h-4 w-4" />History ({c.history.length})</button>
           <button className="btn" onClick={() => download(exportCharacter(c), `${slug(c.name)}.txt`, 'text/plain')} data-testid="button-export"><Download className="h-4 w-4" />Export</button>
           <Link href={`/stories?character=${c.id}`} className="btn"><BookOpen className="h-4 w-4" />Write a story</Link>
+          <Link href={`/comics?character=${encodeURIComponent(c.id)}`} className="btn btn-primary" data-testid="link-character-comic"><BookOpen className="h-4 w-4" />Make a comic</Link>
           <button className="btn btn-danger ml-auto" onClick={del} data-testid="button-delete"><Trash2 className="h-4 w-4" />Delete</button>
         </div>
         {msg && <div className="mt-4"><Notice kind={msg.kind}>{msg.t}</Notice></div>}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useParams } from 'wouter';
-import { ArrowLeft, Feather, Pencil, Save, X, Trash2, History, Plus } from 'lucide-react';
+import { ArrowLeft, Feather, Pencil, Save, X, Trash2, History, Plus, BookOpenCheck } from 'lucide-react';
 import { useLab } from '@/hooks/use-lab';
 import type { Story, StoryChapter } from '@/lib/models';
 import { continueStory, editChapter } from '@/lib/engine';
@@ -90,6 +90,7 @@ export default function StoryDetail() {
         <div className="mt-5 flex flex-wrap gap-2">
           <button className="btn btn-sm" onClick={() => setTitle(s.title)}><Pencil className="h-4 w-4" />Rename</button>
           <a href="#continue" className="btn btn-sm btn-violet"><Feather className="h-4 w-4" />Continue story</a>
+          <Link href={`/comics?story=${s.id}`} className="btn btn-sm btn-primary" data-testid="link-convert-comic"><BookOpenCheck className="h-4 w-4" />Convert to comic</Link>
           <button className="btn btn-sm btn-danger ml-auto" onClick={() => { if (!window.confirm(`Delete "${s.title}" and all its chapters? Nothing else is affected.`)) return; if (commit((d) => ({ ...d, stories: d.stories.filter((x) => x.id !== s.id) }))) navigate('/stories'); else setErr('Delete failed. The story is still saved.'); }} data-testid="button-delete-story"><Trash2 className="h-4 w-4" />Delete story</button>
         </div>
       </header>

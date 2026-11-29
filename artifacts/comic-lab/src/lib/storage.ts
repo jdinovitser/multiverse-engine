@@ -2,6 +2,7 @@ import {
   labSchema, newLab, now, uid, type Character, type CharacterSnapshot, type LabData,
 } from './models';
 import { identityText } from './character-engine';
+import { validateComic } from './comic-models';
 
 // Entirely separate from the original apps' local-recovery and server-owned records.
 export const STORAGE_KEY = 'comic-lab:universe:v1';
@@ -12,7 +13,7 @@ export function validateLab(value: unknown): LabData {
   const data = labSchema.parse(value);
   const characterIds = new Set(data.characters.map(c => c.id));
   const teamIds = new Set(data.teams.map(t => t.id));
-  for (const [name, list] of Object.entries({ characters: data.characters, teams: data.teams, stories: data.stories, matchups: data.matchups, relationships: data.universe.relationships, locations: data.universe.locations, events: data.universe.events })) {
+  for (const [name, list] of Object.entries({ characters: data.characters, teams: data.teams, stories: data.stories, matchups: data.matchups, comics: data.comics, relationships: data.universe.relationships, locations: data.universe.locations, events: data.universe.events })) {
     if (new Set(list.map(i => i.id)).size !== list.length) throw new Error(`Duplicate ${name} identifiers. Export the original data before repair.`);
   }
   for (const c of data.characters) {
@@ -32,15 +33,19 @@ export function validateLab(value: unknown): LabData {
     if (new Set(story.chapters.map(c => c.id)).size !== story.chapters.length) throw new Error('A story contains duplicate chapter identifiers.');
   }
   for (const m of data.matchups) if (m.characterIds.some(id => !characterIds.has(id))) throw new Error('A matchup has an invalid active character reference.');
+  for (const comic of data.comics) validateComic(comic);
   return data;
 }
 export function parseLab(raw: string): LabData {
   let value: unknown;
   try { value = JSON.parse(raw); } catch { throw new Error('Comic Lab could not read its saved JSON. The original data has not been replaced. Export it before attempting recovery.'); }
-  if (!value || typeof value !== 'object' || !('schemaVersion' in value) || value.schemaVersion !== 1) {
+  if (!value || typeof value !== 'object' || !('schemaVersion' in value) || ![1, 2].includes(value.schemaVersion as number)) {
     throw new Error('This Comic Lab data uses an unsupported format. It has not been changed. Keep an export and reopen it with a compatible version.');
   }
-  try { return validateLab(value); } catch (e) {
+  // Upgrade in memory only. The original is untouched until a successful explicit save.
+  // Older app tabs reject v2 rather than silently discarding the new comic collection.
+  const migrated = value.schemaVersion === 1 ? { ...value, schemaVersion: 2, comics: 'comics' in value ? value.comics : [] } : value;
+  try { return validateLab(migrated); } catch (e) {
     if (e instanceof Error && !('issues' in e)) throw e;
     throw new Error('Saved Comic Lab data is incomplete or invalid. The original has not been replaced; export it before recovery.');
   }
