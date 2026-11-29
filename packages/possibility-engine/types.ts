@@ -1,6 +1,8 @@
+import type { ExperimentSettings, LabExperiment, PortalWorld } from './facility-types';
+export type { ExperimentSettings, LabExperiment, PortalWorld } from './facility-types';
 export type Mode = 'what-if' | 'make-it-weird';
 export type Weirdness = 1 | 2 | 3;
-export interface EngineInput { text: string; mode: Mode; seed?: number; weirdness?: Weirdness; constraints?: string[] }
+export interface EngineInput { text: string; mode: Mode; seed?: number; weirdness?: Weirdness; constraints?: string[]; lab?: ExperimentSettings }
 export interface EngineContext { keywords: string[]; classification: string; constraints: string[]; ancestors: string[]; decisions: string[] }
 export interface PossibilityScore { diversity: number; surprise: number }
 export interface Possibility {
@@ -9,6 +11,8 @@ export interface Possibility {
   relationships: string; environment: string; twist: string; features: string[]; questions: string[];
   decisions: string[]; theme: string; parentIds: string[]; operation: string; score: PossibilityScore;
   originalInput: string; seed: number; mode: Mode; weirdness: Weirdness;
+  experiment?: LabExperiment;
+  portalWorld?: PortalWorld;
 }
 export interface PossibilitySet { possibilities: Possibility[]; seed: number; diversity: number; surprise: number; classification: string; keywords: string[]; notice?: string }
 export interface GenerationStrategy { mode: Mode; generate(input: EngineInput, context: EngineContext, seed: number): Possibility[] }
@@ -29,5 +33,8 @@ export interface ExplorationUiState {
   comparePair?: [string, string];
   customMutation?: string;
   partnerId?: string;
+  labSettings?: ExperimentSettings;
+  labPrompt?: string;
+  activeDiscoveryId?: string;
 }
 export type ComparisonResult = { dimension: string; first: string; second: string }[];

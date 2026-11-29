@@ -1,4 +1,4 @@
-import { useCallback,useEffect,useMemo,useState } from 'react';
+import { useCallback,useEffect,useMemo,useRef,useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { addToSession,createCheckpoint,createSession,generatePossibilities,loadSessions,normalizeInput,restoreCheckpoint,validateInput,type ExplorationSession,type Mode,type Possibility } from '@/lib/engine';
 import { activeProject,createProjectStore,discardLiveStore,flushProject,openProject,projectSnapshot,queueProject,recoverProjectCopy,rememberActive,subscribeProject,type SaveState } from '@/lib/project-sync';
@@ -6,7 +6,9 @@ import { invalidateMultiverse } from '@/lib/projects';
 import { readPrefs } from '@/lib/prefs';
 
 export function useExploration(mode:Mode){
-  const [projectId,setProjectId]=useState<string|null>(null);
+  const [projectId,setProjectIdState]=useState<string|null>(null);
+  const liveProjectId=useRef<string|null>(null);
+  const setProjectId=useCallback((id:string|null)=>{liveProjectId.current=id;setProjectIdState(id);},[]);
   const [,tick]=useState(0);
   const [draftTextState,setDraftTextState]=useState('');
   const [loadError,setLoadError]=useState<string|null>(null);
@@ -54,7 +56,7 @@ export function useExploration(mode:Mode){
     return ()=>window.removeEventListener('beforeunload',before);
   },[projectId]);
   const commit=useCallback((next:ExplorationSession,action:'started'|'generated'|'explored'|'modified'|'checkpoint'|'restored'|'draft'='modified')=>{
-    let id=projectId;
+    let id=liveProjectId.current;
     if(!id){const created=createProjectStore(next);id=created.projectId;setProjectId(id);}
     queueProject(id,next,action);
     tick(n=>n+1);setError(null);
@@ -74,17 +76,35 @@ export function useExploration(mode:Mode){
     const next:ExplorationSession=document??{id:crypto.randomUUID(),title:draftTextState.trim().slice(0,200)||'Untitled experiment',input:{text:draftTextState,mode},possibilities:[],history:[],checkpoints:[],favorites:[],createdAt:now,updatedAt:now,draft:true};
     commit({...next,input:{...next.input,weirdness},updatedAt:now},'draft');
   },[document,commit,loading,session,draftTextState,mode]);
-  const start=useCallback((text:string,weirdness?:1|2|3)=>{
+  const startWith=useCallback((text:string,factory:(input:ExplorationSession['input'])=>ExplorationSession,weirdness?:1|2|3)=>{
     if(loading)return 'Your previous work is still loading. Please wait a moment.';
     const check=validateInput(text,mode);if(!check.valid)return check.error??'Add a little more detail.';
     try{
       const input={text:normalizeInput(text),mode,seed:Date.now(),weirdness};
-      const next=createSession(input);
-      if(document){next.id=document.id;next.createdAt=document.createdAt;}
+      const next=factory(input);
+      const latest=projectSnapshot(liveProjectId.current)?.session;
+      if(latest){next.id=latest.id;next.createdAt=latest.createdAt;}
       commit(next,'generated');
       return null;
     }catch(e){return e instanceof Error?e.message:'The local engine could not construct this idea.';}
   },[mode,document,loading,commit]);
+  const start=useCallback((text:string,weirdness?:1|2|3)=>startWith(text,createSession,weirdness),[startWith]);
+  const setDraftLabSettings=useCallback((settings:NonNullable<ExplorationSession['uiState']>['labSettings'])=>{
+    if(loading||!settings)return;
+    const now=new Date().toISOString();
+    const next:ExplorationSession=projectSnapshot(liveProjectId.current)?.session??{id:crypto.randomUUID(),title:draftTextState.trim().slice(0,200)||'Untitled experiment',input:{text:draftTextState,mode},possibilities:[],history:[],checkpoints:[],favorites:[],createdAt:now,updatedAt:now,draft:true};
+    commit({...next,input:next.draft?{...next.input,lab:settings}:next.input,uiState:{...next.uiState,labSettings:settings},updatedAt:now},next.draft?'draft':'modified');
+  },[document,draftTextState,mode,loading,commit]);
+  const setLabDraft=useCallback((text:string,settings:NonNullable<ExplorationSession['uiState']>['labSettings'])=>{
+    if(loading||!settings)return;
+    const latest=projectSnapshot(liveProjectId.current)?.session;
+    if(latest&&!latest.draft)return;
+    const now=new Date().toISOString();
+    const clean=text.slice(0,500);
+    const next:ExplorationSession=latest??{id:crypto.randomUUID(),title:'Untitled experiment',input:{text:clean,mode},possibilities:[],history:[],checkpoints:[],favorites:[],createdAt:now,updatedAt:now,draft:true};
+    setDraftTextState(clean);
+    commit({...next,title:clean.trim()||'Untitled experiment',input:{...next.input,text:clean,lab:settings},uiState:{...next.uiState,labSettings:settings,labPrompt:clean},updatedAt:now},'draft');
+  },[loading,mode,commit]);
   const setSelectedId=useCallback((id:string|null)=>{
     if(!session)return;
     const prior=session.selectedId;
@@ -97,8 +117,9 @@ export function useExploration(mode:Mode){
     if(session)commit(addToSession(session,p,action),/variation|mutat/i.test(action)?'modified':'explored');
   },[session,commit]);
   const update=useCallback((fn:(s:ExplorationSession)=>ExplorationSession,select?:string|null)=>{
-    if(!session)return;
-    try{const next=fn(session);if(select!==undefined)next.selectedId=select??undefined;commit(next,'modified');}
+    const current=projectSnapshot(liveProjectId.current)?.session;
+    if(!current||current.draft)return;
+    try{const next=fn(current);if(select!==undefined)next.selectedId=select??undefined;commit(next,'modified');}
     catch(e){setError(e instanceof Error?e.message:'This action failed.');}
   },[session,commit]);
   const toggleFavorite=useCallback((id:string)=>{
@@ -140,6 +161,6 @@ export function useExploration(mode:Mode){
     try{const s=generatePossibilities(session.input);return {classification:s.classification,keywords:s.keywords,notice:s.notice,diversity:s.diversity,surprise:s.surprise};}catch{return null;}
   },[session?.input.text,session?.input.mode,session?.input.seed]);
   const status:SaveState=state?.status??'unsaved';
-  return {session,selected,selectedId,setSelectedId,roots,meta,error:error??state?.error??null,setError,loadError,loading,start,add,update,toggleFavorite,save,checkpoint,restore,reset,status,projectId,draftText,setDraftText,setDraftWeirdness,draftWeirdness:document?.input.weirdness,recoverCopy,reloadLatest};
+  return {session,selected,selectedId,setSelectedId,roots,meta,error:error??state?.error??null,setError,loadError,loading,start,startWith,setLabDraft,setDraftLabSettings,draftLabSettings:document?.uiState?.labSettings,add,update,toggleFavorite,save,checkpoint,restore,reset,status,projectId,draftText,setDraftText,setDraftWeirdness,draftWeirdness:document?.input.weirdness,recoverCopy,reloadLatest};
 }
 export type Exploration=ReturnType<typeof useExploration>;

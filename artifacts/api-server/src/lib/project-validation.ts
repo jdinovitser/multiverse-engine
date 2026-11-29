@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { facilityValidationIssues } from './facility-validation';
 const possibility=z.object({
   id:z.string().min(1).max(100),title:z.string().max(500),
   description:z.string().max(1000000),parentIds:z.array(z.string()).max(500),
@@ -14,6 +15,7 @@ export const sessionDocument=z.object({
   favorites:z.array(z.string()).max(300),
   createdAt:z.string(),updatedAt:z.string(),selectedId:z.string().optional(),
 }).passthrough().superRefine((s,ctx)=>{
+  for(const message of facilityValidationIssues(s))ctx.addIssue({code:'custom',message});
   const ids=new Set(s.possibilities.map(p=>p.id));
   if(ids.size!==s.possibilities.length)ctx.addIssue({code:'custom',message:'Duplicate world identifiers.'});
   if(s.selectedId&&!ids.has(s.selectedId))ctx.addIssue({code:'custom',message:'Selected world does not exist.'});

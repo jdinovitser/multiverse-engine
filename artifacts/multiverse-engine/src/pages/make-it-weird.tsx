@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'wouter';
 import { Bookmark, ChevronRight, Columns2, Plus, Star, Trash2 } from 'lucide-react';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { addToSession, WEIRD_LEVELS, usePageMeta, type Possibility, type ExplorationSession } from '@/lib/engine';
@@ -108,6 +109,7 @@ export default function MakeItWeirdPage() {
         <h1 className="weird-hero-title mt-3 text-[2rem] sm:text-5xl">Make an ordinary object <span className="weird-acid">weird</span></h1>
         <p className="mt-2 text-muted-foreground">Type an object, choose how weird, and get 3 invention ideas for it.</p>
         <p className="mt-1 text-xs text-muted-foreground">Ideas are made on your device by a built-in rule-based generator.</p>
+        <p className="mt-3 text-sm"><Link href="/lab" className="underline underline-offset-4 hover:text-primary" data-testid="link-optional-lab">Want more experimental controls? Try the optional Mad Scientist Lab.</Link></p>
         {ex.loadError && <p role="alert" className="mt-3 text-destructive text-sm">{ex.loadError}</p>}
         {(ex.loading || ex.draftText.trim() || ex.status !== 'unsaved' || ex.error) && <div className="mt-3"><SaveState ex={ex} lab /></div>}
         <div className="mt-5 rounded-3xl border-2 border-border bg-card/70 p-4 sm:p-6">

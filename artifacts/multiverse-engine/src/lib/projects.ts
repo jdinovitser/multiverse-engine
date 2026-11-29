@@ -13,7 +13,11 @@ export function asSession(doc: unknown): ExplorationSession | null {
 
 export const modeRoute = (mode: string) => (mode === 'what-if' ? '/explore' : '/create');
 export const modeName = (mode: string) => (mode === 'what-if' ? 'Explore' : 'Create');
-export const projectHref = (p: Pick<MultiverseProject, 'id' | 'mode'>) => `${modeRoute(p.mode)}?project=${encodeURIComponent(p.id)}`;
+export const projectHref = (p: Pick<MultiverseProject, 'id' | 'mode'> & { session?: unknown }) => {
+  const session = asSession(p.session);
+  const lab = p.mode === 'make-it-weird' && (session?.input.lab || session?.uiState?.labSettings || session?.possibilities.some(item => item.experiment));
+  return `${lab ? '/lab' : modeRoute(p.mode)}?project=${encodeURIComponent(p.id)}`;
+};
 
 /** Finite staleness, refetch on mount/focus: lists stay honest when you return. */
 export const LIST_QUERY = { staleTime: 15_000, refetchOnWindowFocus: true, refetchOnMount: true } as const;

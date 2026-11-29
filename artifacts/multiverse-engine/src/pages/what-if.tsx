@@ -1,120 +1,214 @@
-import { useMemo, useRef, type KeyboardEvent } from 'react';
-import { CornerDownRight, GitBranch, RefreshCw, Sparkles } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { Link } from 'wouter';
+import { CornerDownRight, DoorOpen, FlaskConical, GitBranch, RotateCcw, Shuffle, Sparkles } from 'lucide-react';
 import { CATEGORIES, usePageMeta, continueExploration, branchFromPossibility, type CategoryKey, type Possibility, type ExplorationSession } from '@/lib/engine';
+import { createPortalSession, getPortalWorld, recordWorldDiscovery, changePortalRule, PORTAL_EXAMPLES, type PortalWorld, type DiscoveryKind } from '@/lib/facility';
 import { useExploration } from '@/hooks/use-exploration';
-import { Portal } from '@/components/portal';
 import { WorldPlate } from '@/components/world-plate';
 import { SaveState } from '@/components/save-state';
-import { SeedInput } from '@/components/seed-input';
 import { PossibilityCard } from '@/components/possibility-card';
 import { SessionToolbar } from '@/components/session-toolbar';
 import { BranchMap } from '@/components/branch-map';
 import { ComparePanel } from '@/components/compare-panel';
 import { ListenButton } from '@/components/storyteller/listen-button';
+import { DimensionalPortal } from '@/components/facility/dimensional-portal';
+import { WorldExpedition } from '@/components/facility/world-expedition';
+import { reducedMotion } from '@/components/facility/share';
+import '@/components/facility/facility.css';
 
-const EXAMPLES = [
-  'What if humans never needed sleep?',
-  'What if animals could talk?',
-  'What if money was never invented?',
-  'What if everyone could see the future?',
-  'What if the oceans disappeared?',
-  'What if Earth had two moons?',
-  'What if people could never forget?',
+const EXAMPLES = PORTAL_EXAMPLES;
+const RANDOM_QUESTIONS = [
+  ...PORTAL_EXAMPLES,
+  'What if clouds were alive?',
+  'What if library books could rewrite themselves?',
 ];
+const pick = (list: string[], avoid: string) => {
+  const opts = list.filter((x) => x !== avoid);
+  return opts[Math.floor(Math.random() * opts.length)] ?? list[0];
+};
+const safeWorld = (p: Possibility): PortalWorld | null => { try { return getPortalWorld(p); } catch { return null; } };
 
 export default function WhatIfPage() {
-  usePageMeta('Explore: The What If? Experience', 'Name one change and step through three doors into alternate realities that took it seriously.');
+  usePageMeta('Explore: The What If? Portal', 'Ask one What If question, open the portal, and explore a whole alternate world with its own rules.');
   const ex = useExploration('what-if');
   const projectId = ex.projectId ?? null;
   const detailRef = useRef<HTMLDivElement>(null);
+  const [activating, setActivating] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const ui = ex.session?.uiState ?? {};
   const setUi = (patch: Partial<NonNullable<ExplorationSession['uiState']>>) => ex.update((cur) => ({ ...cur, uiState: { ...cur.uiState, ...patch } }));
   const activeCat: CategoryKey = CATEGORIES.some((c) => c.key === ui.activeCategory) ? (ui.activeCategory as CategoryKey) : 'dailyLife';
 
-  const open = (id: string) => {
-    ex.setSelectedId(id);
-    requestAnimationFrame(() => detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  const focusWorld = () => requestAnimationFrame(() => {
+    detailRef.current?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    (document.getElementById('world-name') as HTMLElement | null)?.focus({ preventScroll: true });
+  });
+  const open = (id: string) => { ex.setSelectedId(id); focusWorld(); };
+
+  const launch = (text: string) => {
+    setFormError(null);
+    if (!text.trim()) { setFormError('Type a What If question first, or press Surprise Me.'); return; }
+    if (activating) return;
+    const go = () => {
+      const err = ex.startWith(text, createPortalSession);
+      setActivating(false);
+      if (err) setFormError(err); else focusWorld();
+    };
+    if (reducedMotion()) { go(); return; }
+    setActivating(true);
+    timer.current = window.setTimeout(go, 650);
   };
+  const surprise = () => pick(RANDOM_QUESTIONS, ex.draftText);
+  const asQuestion = (s: string) => (/^what if/i.test(s.trim()) ? s : pick(RANDOM_QUESTIONS, ex.draftText));
 
   if (!ex.session) {
+    const submit = (e: FormEvent) => { e.preventDefault(); launch(ex.draftText); };
     return (
-      <section className="mx-auto max-w-7xl px-5 pt-12 md:pt-20 pb-10 grid md:grid-cols-[1.25fr_1fr] gap-12 items-center">
-        <div className="rise">
-          <p className="kicker text-[hsl(var(--jade))]">Explore · The What If? Experience</p>
-          <p className="mt-2 text-sm text-muted-foreground">Discover what could happen. Bring a hypothetical; follow its consequences through branching realities.</p>
-          <h1 className="mt-4 text-5xl md:text-7xl leading-[0.95] tracking-tight">What if <em className="text-primary">this</em> had gone differently?</h1>
-          <p className="mt-6 text-lg text-muted-foreground max-w-xl">Name one change. Three doors appear, each opening onto a world that took it seriously.</p>
-          {ex.loadError && <p role="alert" className="mt-6 text-destructive text-sm">{ex.loadError}</p>}
-          <div className="mt-6"><SaveState ex={ex} /></div>
-          <div className="mt-10">
-            <SeedInput prompt="Your premise" placeholder="What if gravity took weekends off..." examples={EXAMPLES} cta="Open the possibilities" value={ex.draftText} onValueChange={ex.setDraftText} disabled={ex.loading} onSubmit={(t) => ex.start(t)} />
+      <div className="facility facility-portal min-h-[100dvh]">
+        <section className="mx-auto max-w-7xl px-5 pt-10 md:pt-16 pb-16 grid md:grid-cols-[1.2fr_1fr] gap-10 items-center">
+          <div className="f-reveal">
+            <p className="f-tag f-hot" data-testid="label-portal-room">Portal Chamber · What If?</p>
+            <h1 className="f-title mt-4 text-5xl md:text-7xl">Ask one question. <span className="italic text-[hsl(var(--f-cyan))]">Step through.</span></h1>
+            <p className="mt-5 text-lg f-muted max-w-xl">Change one thing about reality. The portal opens onto three alternate worlds, each with its own rules, people and secrets you can explore.</p>
+            {ex.loadError && <p role="alert" className="mt-5 f-alert" data-testid="text-load-error">{ex.loadError}</p>}
+            {(ex.loading || ex.status !== 'unsaved') && <div className="mt-4"><SaveState ex={ex} /></div>}
+            <form onSubmit={submit} className="mt-8 f-panel p-5" noValidate>
+              <label htmlFor="whatif-q" className="text-sm font-semibold">Your What If question</label>
+              <input id="whatif-q" className="f-input mt-2" maxLength={500} placeholder="What if gravity took weekends off?" value={ex.draftText} onChange={(e) => { ex.setDraftText(e.target.value); setFormError(null); }} disabled={ex.loading || activating} aria-invalid={!!formError} aria-describedby={formError ? 'whatif-err' : undefined} data-testid="input-what-if" />
+              {formError && <p id="whatif-err" role="alert" className="mt-3 f-alert" data-testid="text-form-error">{formError}</p>}
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button type="submit" className="f-btn f-btn--hot" disabled={ex.loading || activating} data-testid="button-open-portal"><DoorOpen size={16} /> {activating ? 'Opening…' : 'Open the portal'}</button>
+                <button type="button" className="f-btn" disabled={ex.loading || activating} onClick={() => { ex.setDraftText(asQuestion(surprise())); setFormError(null); }} data-testid="button-surprise-me"><Sparkles size={16} /> Surprise Me</button>
+                <button type="button" className="f-btn f-btn--purple" disabled={ex.loading || activating} onClick={() => { const q = asQuestion(surprise()); ex.setDraftText(q); launch(q); }} data-testid="button-random-reality"><Shuffle size={16} /> Explore a random reality</button>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-1.5" aria-label="Example questions">
+                {EXAMPLES.map((q) => <button key={q} type="button" className="f-chip" disabled={ex.loading || activating} onClick={() => ex.setDraftText(q)} data-testid={`button-example-${EXAMPLES.indexOf(q)}`}>{q}</button>)}
+              </div>
+            </form>
+            <p className="mt-4 text-xs f-muted">Worlds are written on your device by a built-in local generator. They are imaginative fiction, not predictions.</p>
+            <p className="mt-2 text-sm"><Link href="/lab" className="underline text-[hsl(var(--f-green))]" data-testid="link-to-lab"><FlaskConical size={14} className="inline mr-1" />Visit the Mad Scientist Lab next door</Link></p>
           </div>
-        </div>
-        <div className="w-full max-w-[18rem] md:max-w-[22rem] mx-auto"><Portal art="forest" label="A forest portal lit by lanterns" /><p className="mt-3 text-center plate-label !bg-transparent text-muted-foreground">Original plate · static artwork</p></div>
-      </section>
+          <div className="w-full max-w-[26rem] mx-auto" role="img" aria-label={activating ? 'The portal is opening' : 'A swirling dimensional portal'}>
+            <DimensionalPortal active={activating} />
+            <p className="sr-only" role="status">{activating ? 'Opening the portal…' : ''}</p>
+          </div>
+        </section>
+      </div>
     );
   }
 
   const s = ex.session;
+  const sel = ex.selected;
+  const world = sel ? safeWorld(sel) : null;
+  const parent = sel && world?.lineage ? s.possibilities.find((x) => x.id === world.lineage!.parentId) : undefined;
+
+  const discover = (kind: DiscoveryKind) => {
+    if (!sel) return;
+    const id = sel.id;
+    let newestId: string | undefined;
+    ex.update((cur) => {
+      const next = recordWorldDiscovery(cur, id, kind, Date.now());
+      newestId = next.uiState?.activeDiscoveryId;
+      return next;
+    });
+    if(newestId)setNotice(`New ${kind} added to this world. Check the save indicator for server confirmation.`);
+  };
+  const changeRule = (changeId: string) => {
+    if (!sel) return;
+    try {
+      const child = changePortalRule(sel, changeId, Date.now());
+      ex.add(child, 'changed one rule');
+      setNotice('A new world opened with one rule changed. The original world is still saved in your map.');
+      focusWorld();
+    } catch (e) { ex.setError(e instanceof Error ? e.message : 'That rule could not be changed.'); }
+  };
+
   return (
-    <div className="mx-auto max-w-7xl px-5 pt-10">
-      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b pb-8">
-        <div className="min-w-0">
-          <button onClick={ex.reset} className="kicker text-muted-foreground hover:text-primary inline-flex items-center gap-2" data-testid="button-new-premise">
-            <RefreshCw size={12} /> New premise
-          </button>
-          <h1 className="mt-3 text-3xl md:text-5xl italic leading-tight" data-testid="text-premise">"{s.input.text}"</h1>
-          {ex.meta && (
-            <p className="mt-3 text-sm text-muted-foreground">
-              Read as <span className="text-foreground">{ex.meta.classification}</span>
-              {ex.meta.keywords.length > 0 && <> · keyed on {ex.meta.keywords.slice(0, 5).join(', ')}</>}
-            </p>
-          )}
-          {ex.meta?.notice && <p className="mt-2 text-sm text-primary">{ex.meta.notice}</p>}
-        </div>
-        <SessionToolbar ex={ex} />
-      </header>
-
-      <section aria-label="Three possible worlds" className="mt-10 grid gap-6 md:grid-cols-3">
-        {ex.roots.map((p, i) => (
-          <PossibilityCard key={p.id} p={p} index={i} variant="cinematic" active={p.id === ex.selectedId} favorite={s.favorites.includes(p.id)} onOpen={() => open(p.id)} onFavorite={() => ex.toggleFavorite(p.id)} />
-        ))}
-      </section>
-
-      <div ref={detailRef} className="scroll-mt-20">
-        {ex.selected ? (
-          <WorldDetail key={ex.selected.id} p={ex.selected} projectId={projectId} onSave={ex.save} saved={ex.status === 'saved'} cat={activeCat} setCat={(c) => setUi({ activeCategory: c })} favorite={s.favorites.includes(ex.selected.id)} onFavorite={() => ex.toggleFavorite(ex.selected!.id)}
-            onFollow={(cat, decision) => {
-              ex.update((cur) => continueExploration(cur, ex.selected!.id, cat, decision));
-              window.scrollTo({ top: detailRef.current?.offsetTop ?? 0, behavior: 'smooth' });
-            }}
-            onBranch={(cat) => {
-              const next = branchFromPossibility({ possibility: ex.selected!, category: cat, seed: Date.now() });
-              ex.add(next, `branched: ${cat}`);
-            }}
-          />
-        ) : (
-          <div className="mt-16 text-center py-16 border border-dashed rounded-2xl">
-            <p className="font-display italic text-2xl">Choose a door.</p>
-            <p className="mt-2 text-muted-foreground text-sm">Each world has ten rooms, a handful of decisions, and at least one twist.</p>
+    <div className="facility facility-portal min-h-[100dvh]">
+      <div className="mx-auto max-w-7xl px-5 pt-8 pb-16">
+        <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b pb-6" style={{ borderColor: 'hsl(var(--f-steel))' }}>
+          <div className="min-w-0">
+            <p className="f-tag f-hot">Portal Chamber · your question</p>
+            <h1 className="mt-3 text-3xl md:text-5xl italic font-display leading-tight" data-testid="text-premise">"{s.input.text}"</h1>
+            <div className="mt-3"><SaveState ex={ex} /></div>
+            {ex.error && <p role="alert" className="mt-3 f-alert" data-testid="text-world-error">{ex.error}</p>}
+            {notice && <p role="status" className="mt-3 text-sm text-[hsl(var(--f-cyan))]" data-testid="text-world-notice">{notice}</p>}
           </div>
-        )}
-      </div>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="f-btn" onClick={() => { setNotice(null); ex.reset(); }} data-testid="button-new-premise"><RotateCcw size={15} /> New What If</button>
+          </div>
+        </header>
 
-      <section className="mt-20" aria-labelledby="map-h">
-        <div className="flex items-baseline justify-between">
-          <h2 id="map-h" className="text-3xl">Branch map</h2>
-          <span className="kicker text-muted-foreground">{s.possibilities.length} worlds · {s.history.length} steps</span>
+        <section aria-label="Three possible worlds" className="mt-8">
+          <h2 className="text-2xl font-display">{sel ? 'Other worlds through this portal' : 'Choose a world to step into'}</h2>
+          <p className="text-sm f-muted mt-1">Your worlds and discoveries stay together. Check the save indicator before leaving.</p>
+          <div className="mt-5 grid gap-6 md:grid-cols-3">
+            {ex.roots.map((p, i) => (
+              <PossibilityCard key={p.id} p={p} index={i} variant="cinematic" active={p.id === ex.selectedId} favorite={s.favorites.includes(p.id)} onOpen={() => open(p.id)} onFavorite={() => ex.toggleFavorite(p.id)} />
+            ))}
+          </div>
+          {s.possibilities.some(p => p.portalWorld?.lineage) && (
+            <div className="mt-6 f-panel p-5" data-testid="section-changed-worlds">
+              <h3 className="font-semibold">Worlds you changed</h3>
+              <p className="mt-1 text-sm f-muted">Revisit a rule-change branch. The original worlds above remain intact.</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {s.possibilities.filter(p => p.portalWorld?.lineage).map(p => <button key={p.id} type="button" className="f-btn text-left whitespace-normal" aria-pressed={p.id === ex.selectedId} onClick={() => open(p.id)} data-testid={`button-revisit-world-${p.id}`}>{p.title}</button>)}
+              </div>
+            </div>
+          )}
+        </section>
+
+        <div ref={detailRef} className="scroll-mt-20">
+          {sel ? (
+            <>
+              {world ? (
+                <WorldExpedition key={sel.id} world={world} activeDiscoveryId={ui.activeDiscoveryId}
+                  onDiscover={discover} onSelectDiscovery={(id) => setUi({ activeDiscoveryId: id })} onChangeRule={changeRule}
+                  onReturn={() => { setNotice(null); ex.setSelectedId(null); requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' })); }}
+                  onNewWhatIf={() => { setNotice(null); ex.reset(); }}
+                  parentTitle={parent?.title} onOpenParent={parent ? () => open(parent.id) : undefined} />
+              ) : (
+                <p role="alert" className="mt-10 f-alert">This world's details could not be read. The classic view below still works.</p>
+              )}
+              <details className="mt-10 f-panel p-5" data-testid="details-classic-tools">
+                <summary className="cursor-pointer font-semibold">Classic tools: rooms, decisions, listen and branch</summary>
+                <WorldDetail key={sel.id} p={sel} projectId={projectId} onSave={ex.save} saved={ex.status === 'saved'} cat={activeCat} setCat={(c) => setUi({ activeCategory: c })} favorite={s.favorites.includes(sel.id)} onFavorite={() => ex.toggleFavorite(sel.id)}
+                  onFollow={(cat, decision) => { ex.update((cur) => continueExploration(cur, sel.id, cat, decision)); focusWorld(); }}
+                  onBranch={(cat) => { const next = branchFromPossibility({ possibility: sel, category: cat, seed: Date.now() }); ex.add(next, `branched: ${cat}`); }} />
+              </details>
+            </>
+          ) : (
+            <div className="mt-12 grid md:grid-cols-[220px_1fr] gap-8 items-center f-panel p-8">
+              <div className="w-48 mx-auto" aria-hidden><DimensionalPortal /></div>
+              <div>
+                <p className="font-display italic text-3xl">The portal is open.</p>
+                <p className="mt-2 f-muted">Choose one of the worlds above to step inside. Everything you discover is saved with it.</p>
+              </div>
+            </div>
+          )}
         </div>
-        <p className="mt-2 text-sm text-muted-foreground">Every door you opened, and where it led. Select a node to return to it.</p>
-        <div className="mt-5"><BranchMap session={s} selectedId={ex.selectedId} onSelect={open} /></div>
-      </section>
 
-      <section className="mt-20" aria-labelledby="cmp-h">
-        <h2 id="cmp-h" className="text-3xl">Hold two worlds side by side</h2>
-        <div className="mt-6"><ComparePanel items={s.possibilities} value={ui.comparePair ?? [s.possibilities[0]?.id ?? '', s.possibilities[1]?.id ?? '']} onChange={(pair) => setUi({ comparePair: pair })} /></div>
-      </section>
+        <details className="mt-12 f-panel p-5" data-testid="details-world-tools">
+          <summary className="cursor-pointer font-semibold">More tools: map, compare, history, save and share</summary>
+          <div className="mt-4"><SessionToolbar ex={ex} /></div>
+          <section className="mt-8" aria-labelledby="map-h">
+            <div className="flex items-baseline justify-between">
+              <h2 id="map-h" className="text-2xl">World map</h2>
+              <span className="kicker f-muted">{s.possibilities.length} worlds · {s.history.length} steps</span>
+            </div>
+            <p className="mt-1 text-sm f-muted">Every world you opened, and where it led. Select one to return to it.</p>
+            <div className="mt-4"><BranchMap session={s} selectedId={ex.selectedId} onSelect={open} /></div>
+          </section>
+          <section className="mt-8" aria-labelledby="cmp-h">
+            <h2 id="cmp-h" className="text-2xl">Hold two worlds side by side</h2>
+            <div className="mt-4"><ComparePanel items={s.possibilities} value={ui.comparePair ?? [s.possibilities[0]?.id ?? '', s.possibilities[1]?.id ?? '']} onChange={(pair) => setUi({ comparePair: pair })} /></div>
+          </section>
+        </details>
+      </div>
     </div>
   );
 }

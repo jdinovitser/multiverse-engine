@@ -5,7 +5,7 @@ import { Menu, X } from 'lucide-react';
 const NAV = [
   { href: '/', label: 'All apps', number: '', match: ['/'] },
   { href: '/explore', label: 'What If?', number: '01', match: ['/explore', '/what-if'] },
-  { href: '/create', label: 'Make It Weird', number: '02', match: ['/create', '/make-it-weird'] },
+  { href: '/create', label: 'Make It Weird', number: '02', match: ['/create', '/make-it-weird', '/lab'] },
 ];
 const WORKSPACE_NAV = [
   { href: '/multiverse', label: 'Saved projects', match: ['/multiverse', '/saved'] },
@@ -16,7 +16,7 @@ const isActive = (loc: string, m: string[]) => m.some((x) => (x === '/' ? loc ==
 export function AppShell({ children }: { children: ReactNode }) {
   const [location] = useLocation();
   const [open, setOpen] = useState(false);
-  const lab = location.startsWith('/make-it-weird') || location.startsWith('/create');
+  const lab = location.startsWith('/make-it-weird') || location.startsWith('/create') || location.startsWith('/lab');
   return (
     <div className={`min-h-[100dvh] flex flex-col ${lab ? 'lab lab-grid' : 'starfield'}`}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] bg-primary text-primary-foreground px-3 py-2 rounded-md">Skip to content</a>
@@ -69,6 +69,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               {lab ? 'App 02 · Make It Weird' : isActive(location, ['/explore', '/what-if']) ? 'App 01 · What If?' : 'What If? + Make It Weird'}
             </p>
             <nav aria-label="Shared workspace for What If? and Make It Weird" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
+              {lab && <>
+                <Link href="/create" aria-current={location === '/create' || location === '/make-it-weird' ? 'page' : undefined} className="hover:text-primary">Simple creator</Link>
+                <Link href="/lab" aria-current={location === '/lab' ? 'page' : undefined} className="hover:text-primary" data-testid="link-nav-lab">Mad Scientist Lab</Link>
+              </>}
               {WORKSPACE_NAV.map((n) => (
                 <Link key={n.href} href={n.href} data-testid={`link-nav-${n.href.slice(1)}`} aria-current={isActive(location, n.match) ? 'page' : undefined} className="hover:text-primary">{n.label}</Link>
               ))}

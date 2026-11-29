@@ -14,6 +14,7 @@ import { applyPrefs, readPrefs } from '@/lib/prefs';
 // Aliases below intentionally share the same lazy module.
 const WhatIfPage = lazy(() => import('@/pages/what-if'));
 const MakeItWeirdPage = lazy(() => import('@/pages/make-it-weird'));
+const MadScientistLabPage = lazy(() => import('@/pages/mad-scientist-lab'));
 const MultiversePage = lazy(() => import('@/pages/multiverse'));
 const HistoryPage = lazy(() => import('@/pages/history'));
 const EnginePage = lazy(() => import('@/pages/engine'));
@@ -32,6 +33,7 @@ function Router() {
             <Route path="/what-if" component={WhatIfPage} />
             <Route path="/create" component={MakeItWeirdPage} />
             <Route path="/make-it-weird" component={MakeItWeirdPage} />
+            <Route path="/lab" component={MadScientistLabPage} />
             <Route path="/multiverse" component={MultiversePage} />
             <Route path="/saved" component={MultiversePage} />
             <Route path="/history" component={HistoryPage} />
