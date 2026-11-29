@@ -8,7 +8,7 @@ Multiverse Engine contains three distinct creative applications. Explore and Cre
 
 My Multiverse, History and The Storyteller are shared Explore/Create capabilities, not additional competing applications. Comic Lab has independent navigation and browser-only saved content. Protect the existing two apps; do not rebuild them or mix their internal state with Comic Lab.
 
-The homepage must feel like choosing between three separate apps, not one app with three features. Lead with distinct, branded app entrances on desktop and mobile; keep the platform explanation secondary.
+The homepage is the shared home for all three apps, not the What If? dashboard. Show distinct app entrances, not world projects, world activity, “Doors left ajar,” rumored worlds, or the two-app architecture diagram. Keep saved projects and activity inside their relevant apps. Navigation must use the full app names (What If?, Make It Weird, Comic Lab), distinguish “All apps” from each app’s home, and separate app switching from in-app tools.
 All app entrances need clearly bounded boxes in different colors and prominent numbered app labels. What If? must not visually blend into the page background. Comic Lab has a midnight/burnt-orange identity, distinct from both other apps.
 
 ## Run

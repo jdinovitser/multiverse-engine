@@ -1,29 +1,11 @@
-import { useMemo, useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowRight, ArrowUpRight, Compass, FlaskConical, Library, Shuffle } from 'lucide-react';
-import { PlatformArchitecture } from '@/components/platform-architecture';
-import { useListAllMultiverseImages, useListMultiverseActivity, useListMultiverseProjects } from '@workspace/api-client-react';
-import { usePageMeta, timeAgo } from '@/lib/engine';
-import { StaticPlate, WorldArt } from '@/components/world-art';
-import { LIST_QUERY, activityLabel, asSession, leadPossibility, modeName, newestReadyByProject, projectHref } from '@/lib/projects';
-import { worldSignature } from '@/lib/art';
+import { ArrowRight, Compass, FlaskConical } from 'lucide-react';
+import { usePageMeta } from '@/lib/engine';
+import { StaticPlate } from '@/components/world-art';
 import { WeirdObject } from '@/components/weird-objects';
-
-const RUMORS = [
-  'a lighthouse that keeps the dark in', 'What if rain fell upward on Sundays?', 'a library with one book per citizen', 'What if cities migrated each winter?',
-  'a staircase that remembers footsteps', 'What if colours had to be licensed?', 'an orchard grown from old letters', 'What if tides followed music?', 'a tram line to yesterday',
-];
 
 export default function Home() {
   usePageMeta('Three Creative Apps. Choose Your Universe.', 'Explore hypothetical worlds with What If?, invent unusual objects with Make It Weird, or create a character and story universe in Comic Lab.');
-  const projects = useListMultiverseProjects(undefined, { query: { ...LIST_QUERY } });
-  const activity = useListMultiverseActivity(undefined, { query: { ...LIST_QUERY } });
-  const images = useListAllMultiverseImages({ query: { ...LIST_QUERY } });
-  const art = useMemo(() => newestReadyByProject(images.data), [images.data]);
-  const recent = (projects.data ?? []).filter((p) => !p.deletedAt).slice().sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-  const continuing = recent.filter((p) => p.status === 'in-progress').slice(0, 3);
-  const [spin, setSpin] = useState(0);
-  const rumors = useMemo(() => Array.from({ length: 4 }, (_, i) => RUMORS[(spin * 4 + i * 2 + spin) % RUMORS.length]), [spin]);
 
   return (
     <div className="overflow-x-clip">
@@ -31,8 +13,9 @@ export default function Home() {
       <section className="relative" aria-labelledby="apps-h">
         <div className="mx-auto max-w-7xl px-4 pt-4 md:pt-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h1 id="apps-h" className="font-display text-2xl md:text-4xl">Three apps. Choose yours.</h1>
-          <p className="kicker !text-[0.6rem] text-muted-foreground">Powered by Possibility Engine</p>
+          <p className="kicker !text-[0.6rem] text-muted-foreground">Multiverse Engine · App collection</p>
         </div>
+        <p className="mx-auto max-w-7xl px-4 pt-3 text-muted-foreground">Explore a hypothetical world, reinvent an everyday object, or build a cast of original characters. Each app has its own creative space.</p>
         <div className="mx-auto max-w-7xl px-4 pt-3 pb-8 grid md:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-5">
           {/* EXPLORE */}
           <Link href="/explore" className="app-door app-door--explore group relative block overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem] border-2 border-[#254c78] bg-[#cfe3f8] min-h-[310px] md:min-h-[600px] reveal" data-testid="link-hero-explore" aria-label="App 1 — Explore: The What If? Experience">
@@ -47,7 +30,7 @@ export default function Home() {
                 <p className="font-display italic text-[3.1rem] leading-[0.9] md:text-[5.6rem] tracking-tight">What If?</p>
                 <p className="mt-2 text-sm md:text-lg opacity-90 max-w-md">Imagine a hypothetical world, then walk its branching consequences door by door.</p>
                 <p className="mt-3 md:mt-5 font-mono text-[0.72rem] md:text-sm border-l-2 border-[#254c78] pl-3 opacity-95"><span className="opacity-70">You type: </span>"What if humans never needed sleep?"</p>
-                <span className="mt-4 md:mt-7 inline-flex items-center gap-2 rounded-full bg-[#254c78] px-5 py-3 font-mono text-xs tracking-[0.2em] text-white transition-transform group-hover:translate-x-1">OPEN EXPLORE <ArrowRight size={15} /></span>
+                <span className="mt-4 md:mt-7 inline-flex items-center gap-2 rounded-full bg-[#254c78] px-5 py-3 font-mono text-xs tracking-[0.12em] text-white transition-transform group-hover:translate-x-1">OPEN WHAT IF? <ArrowRight size={15} /></span>
               </div>
             </div>
           </Link>
@@ -68,7 +51,7 @@ export default function Home() {
                 <p className="weird-hero-title uppercase !text-[clamp(2rem,4vw,3rem)]">Make It <span className="inline-block text-primary -rotate-2">Weird</span></p>
                 <p className="mt-2 text-sm md:text-lg max-w-md weird-door-copy">Drop in an ordinary object. Mutate it, splice it, crank the weirdness dial.</p>
                 <p className="mt-3 md:mt-5 font-mono text-[0.72rem] md:text-sm border-l-2 border-secondary pl-3"><span className="opacity-60">You type: </span>"an umbrella" · delightfully weird</p>
-                <span className="mt-4 md:mt-7 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 font-mono text-xs font-bold tracking-[0.2em] text-primary-foreground shadow-[4px_4px_0_hsl(var(--secondary))] transition-transform group-hover:-translate-y-0.5">OPEN CREATE <ArrowRight size={15} /></span>
+                <span className="mt-4 md:mt-7 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 font-mono text-xs font-bold tracking-[0.1em] text-primary-foreground shadow-[4px_4px_0_hsl(var(--secondary))] transition-transform group-hover:-translate-y-0.5">OPEN MAKE IT WEIRD <ArrowRight size={15} /></span>
               </div>
             </div>
           </Link>
@@ -98,117 +81,6 @@ export default function Home() {
             </div>
           </a>
         </div>
-        <div className="mx-auto max-w-7xl px-4 pb-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-          {continuing[0] && <Link href={projectHref(continuing[0])} className="inline-flex items-center gap-2 hover:text-primary" data-testid="link-hero-continue">Continue "{continuing[0].title.slice(0,40)}" <ArrowRight size={15}/></Link>}
-          <Link href="/multiverse" className="inline-flex items-center gap-2 hover:text-foreground" data-testid="link-shared-workspace"><Library size={15} className="text-[hsl(var(--tide))]" /> Explore & Create save to My Multiverse <ArrowRight size={14} /></Link>
-          <span>Comic Lab keeps its own universe in this browser.</span>
-        </div>
-      </section>
-
-      {/* Returning */}
-      <section className="mx-auto max-w-7xl px-5 py-14" aria-labelledby="resume-h">
-        <div className="tide-line mb-10" />
-        <div className="grid lg:grid-cols-[1.6fr_1fr] gap-10">
-          <div>
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 id="resume-h" className="text-4xl md:text-5xl">Doors left ajar</h2>
-              <Link href="/multiverse" className="kicker text-muted-foreground hover:text-primary" data-testid="link-all-projects">All worlds</Link>
-            </div>
-            {projects.isLoading ? (
-              <div className="mt-6 grid sm:grid-cols-3 gap-4">{[0, 1, 2].map((i) => <div key={i} className="shimmer arch aspect-[3/4]" />)}</div>
-            ) : projects.isError ? (
-              <div role="alert" className="mt-6 rounded-xl border border-destructive/60 p-4 text-sm flex justify-between gap-4">Your worlds could not be reached just now.<button className="underline" onClick={() => projects.refetch()} data-testid="button-retry-projects">Retry</button></div>
-            ) : continuing.length === 0 ? (
-              <div className="mt-6 rounded-2xl border border-dashed p-8 grid sm:grid-cols-[120px_1fr] gap-6 items-center">
-                <WorldArt seed="empty-threshold" className="arch aspect-[3/4]" />
-                <div>
-                  <p className="font-display text-3xl">Nothing unfinished. Yet.</p>
-                  <p className="mt-2 text-muted-foreground">Open a world and it will be kept here, mid-sentence, for whenever you come back.</p>
-                </div>
-              </div>
-            ) : (
-              <ul className="mt-6 grid sm:grid-cols-3 gap-5">
-                {continuing.map((p, i) => {
-                  const lead = leadPossibility(asSession(p.session));
-                  return (
-                    <li key={p.id} className="reveal" style={{ animationDelay: `${i * 90}ms` }}>
-                      <Link href={projectHref(p)} className="portal-card group block arch aspect-[3/4] border border-[hsl(var(--brass)/0.3)]" data-testid={`link-continue-${p.id}`}>
-                        <WorldArt seed={p.id + (lead?.title ?? '')} title={p.title} src={art.get(p.id)?.url} className="portal-card__art absolute inset-0" />
-                        <div className="absolute inset-x-0 bottom-0 z-[2] p-4">
-                          <span className="kicker text-[hsl(var(--brass))]">{modeName(p.mode)} · {timeAgo(p.updatedAt)}</span>
-                          <p className="mt-1 font-display text-2xl leading-tight line-clamp-2">{p.title}</p>
-                          <span className="mt-2 inline-flex items-center gap-1 text-sm text-primary">Continue <ArrowUpRight size={14} /></span>
-                        </div>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </div>
-          <aside aria-labelledby="act-h">
-            <div className="flex items-baseline justify-between">
-              <h2 id="act-h" className="text-3xl">Recently</h2>
-              <Link href="/history" className="kicker text-muted-foreground hover:text-primary" data-testid="link-history">Journal</Link>
-            </div>
-            {activity.isLoading ? <div className="mt-6 space-y-3">{[0, 1, 2, 3].map((i) => <div key={i} className="shimmer h-12 rounded-lg" />)}</div>
-              : activity.isError ? <p role="alert" className="mt-6 text-sm text-destructive">Journal unavailable. <button className="underline" onClick={() => activity.refetch()}>Retry</button></p>
-              : (activity.data ?? []).length === 0 ? <p className="mt-6 text-muted-foreground">Your journal begins with your first world.</p>
-              : (
-                <ol className="mt-6 relative border-l border-[hsl(var(--brass)/0.3)] ml-1.5 space-y-5">
-                  {(activity.data ?? []).slice(0, 6).map((a) => (
-                    <li key={a.id} className="pl-5 relative">
-                      <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-[hsl(var(--brass))]" />
-                      <p className="kicker text-muted-foreground !text-[0.6rem]">{activityLabel(a.activityType)} · {timeAgo(a.createdAt)}</p>
-                      <p className="mt-0.5 font-display text-lg leading-snug">{a.title}</p>
-                    </li>
-                  ))}
-                </ol>
-              )}
-          </aside>
-        </div>
-      </section>
-
-      {/* Shared technology */}
-      <section className="mx-auto max-w-7xl px-5 py-16 grid lg:grid-cols-[1fr_1.1fr] gap-10 items-start" aria-labelledby="tech-h">
-        <div>
-          <p className="kicker text-[hsl(var(--brass))]">The shared technology</p>
-          <h2 id="tech-h" className="mt-3 text-4xl md:text-5xl">Three apps. Their own creative worlds.</h2>
-          <p className="mt-5 text-muted-foreground max-w-lg">Explore and Create use the shared Possibility Engine for worlds and unusual inventions. Comic Lab adds a separate character-and-story engine, with its own browser-only collection. All three use local writing rules, not a hidden AI service.</p>
-          <Link href="/engine" className="mt-6 inline-flex items-center gap-2 kicker text-primary hover:underline" data-testid="link-architecture">See the architecture <ArrowRight size={14} /></Link>
-        </div>
-        <PlatformArchitecture compact />
-      </section>
-
-      {/* Rumoured worlds */}
-      <section className="mx-auto max-w-7xl px-5 py-16" aria-labelledby="rumor-h">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="kicker text-[hsl(var(--jade))]">Rumoured worlds</p>
-            <h2 id="rumor-h" className="mt-2 text-4xl md:text-5xl max-w-2xl">Premises other doors might open onto</h2>
-          </div>
-          <button onClick={() => setSpin((s) => s + 1)} className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm hover:border-[hsl(var(--jade))]" data-testid="button-shuffle-rumors"><Shuffle size={15} /> Reveal others</button>
-        </div>
-        <ul className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {rumors.map((r, i) => {
-            const sig = worldSignature(r);
-            const isWhatIf = r.startsWith('What if');
-            return (
-              <li key={r + spin} className="reveal" style={{ animationDelay: `${i * 80}ms` }}>
-                <Link href={isWhatIf ? '/explore' : '/create'} className="group block" data-testid={`link-rumor-${i}`}>
-                  <WorldArt seed={r} title={r} className="aspect-[4/5] rounded-2xl border transition-transform duration-500 group-hover:-translate-y-1" showLabel />
-                  <p className="mt-3 font-display text-xl leading-snug">{r}</p>
-                  <p className="kicker !text-[0.58rem] text-muted-foreground mt-1">{sig.palette.name} · {sig.biome}</p>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      <section className="mx-auto max-w-4xl px-5 py-20 text-center">
-        <p className="font-display italic text-3xl md:text-5xl leading-tight">"No oracle in the cloud. One particular little engine, a seed, your premise, and a place to keep what you find."</p>
-        <Link href="/engine" className="mt-8 inline-flex items-center gap-2 kicker text-primary hover:underline" data-testid="link-engine">How the engine works <ArrowRight size={14} /></Link>
       </section>
     </div>
   );

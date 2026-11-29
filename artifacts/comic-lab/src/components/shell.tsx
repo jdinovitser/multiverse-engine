@@ -6,7 +6,7 @@ import { download } from '@/lib/storage';
 import { cn } from '@/lib/utils';
 
 const NAV = [
-  ['/', 'Home'], ['/create', 'Create Character'], ['/characters', 'My Characters'], ['/universe', 'My Universe'],
+  ['/', 'Comic Lab home'], ['/create', 'Create Character'], ['/characters', 'My Characters'], ['/universe', 'My Universe'],
   ['/teams', 'Team Builder'], ['/matchups', 'Matchups'], ['/stories', 'Story Studio'], ['/inspiration', 'Inspiration'],
 ] as const;
 
@@ -19,6 +19,14 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="min-h-[100dvh]">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 btn">Skip to content</a>
       <header className="sticky top-0 z-40 border-b border-border/70 backdrop-blur-md" style={{ background: 'hsl(262 26% 7% / .82)' }}>
+        <nav aria-label="Choose an app" className="border-b border-border/60">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2 text-xs md:px-6">
+            <a href="/" className="py-1 text-muted-foreground hover:text-foreground" data-testid="link-all-apps">All apps</a>
+            <a href="/explore" className="py-1 text-muted-foreground hover:text-foreground"><span className="mr-1.5 opacity-60" aria-hidden="true">01</span>What If?</a>
+            <a href="/create" className="py-1 text-muted-foreground hover:text-foreground"><span className="mr-1.5 opacity-60" aria-hidden="true">02</span>Make It Weird</a>
+            <a href="/comic-lab/" aria-current="true" className="py-1 text-[hsl(var(--orange))]"><span className="mr-1.5 opacity-60" aria-hidden="true">03</span>Comic Lab</a>
+          </div>
+        </nav>
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 md:px-6">
           <Link href="/" className="flex items-center gap-2.5" data-testid="link-home-brand">
             <span className="grid h-9 w-9 place-items-center rounded-lg border border-[hsl(22_88%_56%/.6)] bg-[hsl(22_88%_56%/.12)]">
@@ -73,7 +81,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <footer className="mx-auto max-w-7xl border-t border-border/60 px-4 py-8 text-sm text-muted-foreground md:px-6">
         <div className="flex flex-col gap-3 md:flex-row md:justify-between">
           <p>Your universe lives only in this browser. Clearing browser data erases it, so export a JSON copy from My Universe now and then. Writing comes from a local engine that uses curated templates and follows set rules. It is not an AI service and does not understand open-ended instructions.</p>
-          <a href="/" className="underline-offset-4 hover:underline" data-testid="link-ecosystem">Back to Multiverse Engine</a>
+          <a href="/" className="underline-offset-4 hover:underline" data-testid="link-ecosystem">All apps · Multiverse Engine</a>
         </div>
       </footer>
     </div>
