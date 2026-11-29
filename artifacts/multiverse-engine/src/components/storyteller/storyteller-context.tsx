@@ -1,9 +1,11 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'wouter';
 import type { Possibility } from '@/lib/engine';
-import { buildStory, type Story } from '@/lib/storyteller/story';
-import { useNarration } from '@/hooks/use-narration';
-import { StoryPlayer } from '@/components/storyteller/story-player';
+import { ErrorBoundary } from '@/components/error-boundary';
+
+// Listening controls can be shared without pulling in the player, story builder,
+// or speech controller. None of those run until a story is explicitly opened.
+const StorySession = lazy(() => import('./story-session'));
 
 export type OpenStoryArgs = { p: Possibility; projectId: string | null; onSave?: () => Promise<boolean>; saved?: boolean };
 type Selected = OpenStoryArgs & { returnFocus: HTMLElement | null };
@@ -20,16 +22,7 @@ export function useStoryteller() {
 export function StorytellerProvider({ children }: { children: ReactNode }) {
   const [sel, setSel] = useState<Selected | null>(null);
   const [location] = useLocation();
-  const story: Story | null = useMemo(() => {
-    if (!sel) return null;
-    try { return buildStory(sel.p); } catch { return null; }
-  }, [sel?.p]);
-  const narration = useNarration(story);
-  const stopRef = useRef(narration.stop);
-  stopRef.current = narration.stop;
-
   const closeStory = useCallback(() => {
-    stopRef.current();
     setSel((cur) => {
       const el = cur?.returnFocus;
       if (el && el.isConnected) requestAnimationFrame(() => el.focus());
@@ -39,10 +32,7 @@ export function StorytellerProvider({ children }: { children: ReactNode }) {
 
   const openStory = useCallback((a: OpenStoryArgs) => {
     const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    setSel((cur) => {
-      if (cur && cur.p.id !== a.p.id) stopRef.current();
-      return { ...a, returnFocus: active };
-    });
+    setSel({ ...a, returnFocus: active });
   }, []);
 
   // Leaving the page closes the story and silences the narrator.
@@ -50,20 +40,31 @@ export function StorytellerProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (firstPath.current === location) return;
     firstPath.current = location;
-    stopRef.current();
     setSel(null);
   }, [location]);
-
-  useEffect(() => () => { stopRef.current(); }, []);
 
   const value = useMemo(() => ({ openStory, closeStory, activeId: sel?.p.id ?? null }), [openStory, closeStory, sel?.p.id]);
 
   return (
     <StorytellerContext.Provider value={value}>
       {children}
-      {sel && story && (
-        <StoryPlayer key={story.id} p={sel.p} projectId={sel.projectId} story={story} narration={narration} onSave={sel.onSave} saved={!!sel.saved} onClose={closeStory} />
+      {sel && (
+        <ErrorBoundary key={sel.p.id} FallbackComponent={() => <StoryNotice failed onClose={closeStory} />}>
+          <Suspense fallback={<StoryNotice onClose={closeStory} />}>
+            <StorySession p={sel.p} projectId={sel.projectId} onSave={sel.onSave} saved={sel.saved} onClose={closeStory} />
+          </Suspense>
+        </ErrorBoundary>
       )}
     </StorytellerContext.Provider>
+  );
+}
+
+function StoryNotice({ failed = false, onClose }: { failed?: boolean; onClose: () => void }) {
+  return (
+    <section className="fixed inset-x-0 bottom-0 z-50 m-2 rounded-3xl border bg-card p-5 text-foreground md:m-5"
+      onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }}>
+      <p role={failed ? 'alert' : 'status'}>{failed ? 'The Storyteller could not load. Close it and reload the page to try again.' : 'Opening the Storyteller…'}</p>
+      <button type="button" autoFocus onClick={onClose} className="mt-3 underline">Close the story and return to reading</button>
+    </section>
   );
 }

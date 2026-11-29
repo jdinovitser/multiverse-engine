@@ -7,7 +7,17 @@ Executed November 27, 2026, against the development preview.
 - **26/26 checks passed:** 12 generation/storage checks, 2 API integration checks and 12 Storyteller checks.
 - Frontend TypeScript check passed.
 - API TypeScript check passed.
-- Production Vite build passed (1,860 modules). Non-blocking warnings remain for scaffold component sourcemaps and the approximately 604 KB uncompressed frontend chunk.
+- Original production Vite build passed (1,860 modules). That baseline reported scaffold component sourcemap notices and an approximately 604 KB uncompressed frontend chunk.
+
+### Lazy-loading update
+
+The production build now emits separate creative-screen and Storyteller chunks
+(1,862 modules). Startup JavaScript is 390.18 KB, down from 603.66 KB; gzip is
+125.63 KB, down from 191.08 KB. The large-chunk warning is gone; existing scaffold
+sourcemap notices remain. Frontend type checking, four production import-graph
+checks and all twelve existing narration checks passed. The Explore route was
+also visually confirmed in the running development preview. See
+[frontend bundle comparison](frontend-bundles.md) for commands and lifecycle notes.
 
 Engine checks cover input bounds, seeded reproducibility, distinct outcomes, domain behavior, knowledge limits, weirdness, contextual branches, mutation, combination, comparison, scores, non-destructive checkpoints and original local-save protection.
 
