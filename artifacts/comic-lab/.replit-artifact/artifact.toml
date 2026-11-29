@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/comic-lab/"
+title = "Comic Lab"
+description = "The third Multiverse Engine application: an original-character and connected-story studio with editable dossiers, relationships, teams, narrative matchups, and continuing chapters. Works locally with browser-only persistence and no external AI or account."
+version = "1.0.0"
+id = "artifacts/comic-lab"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/comic-lab/" ]
+localPort = 18107
+
+[services.development]
+run = "pnpm --filter @workspace/comic-lab run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/comic-lab", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/comic-lab/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18107"
+BASE_PATH = "/comic-lab/"

@@ -1,21 +1,25 @@
 # Multiverse Engine
 
-Possibility Engine is the shared technology platform powering two distinct creative applications within the illustrated Multiverse experience:
+Multiverse Engine contains three distinct creative applications. Explore and Create share Possibility Engine; Comic Lab is a separately bundled writing studio with its own local rules and saved universe:
 
 - **EXPLORE — The What If? Experience:** discover what could happen through hypothetical worlds, consequences and branching realities.
 - **CREATE — The Make It Weird Experience:** transform existing objects and ideas through mutations, combinations and creative variations.
+- **COMIC LAB — Create the characters. Invent the legends:** original character dossiers, relationships, teams, narrative encounters and continuing stories at `/comic-lab/`.
 
-My Multiverse, History and The Storyteller are shared capabilities, not additional competing applications. Refine the existing product; do not rebuild it or duplicate the underlying engine.
+My Multiverse, History and The Storyteller are shared Explore/Create capabilities, not additional competing applications. Comic Lab has independent navigation and browser-only saved content. Protect the existing two apps; do not rebuild them or mix their internal state with Comic Lab.
 
-The homepage must feel like choosing between two separate apps, not one app with two features. Lead with both distinct, branded app entrances visible on desktop and mobile; keep the platform explanation secondary. A large shared-platform hero above small entry cards does not communicate the distinction clearly enough.
-Both app entrances need clearly bounded boxes in different colors and prominent numbered app labels. What If? must not visually blend into the page background.
+The homepage must feel like choosing between three separate apps, not one app with three features. Lead with distinct, branded app entrances on desktop and mobile; keep the platform explanation secondary.
+All app entrances need clearly bounded boxes in different colors and prominent numbered app labels. What If? must not visually blend into the page background. Comic Lab has a midnight/burnt-orange identity, distinct from both other apps.
 
 ## Run
 
 - Managed workflow: `artifacts/multiverse-engine: web`.
 - Managed API workflow: `artifacts/api-server: API Server`.
+- Managed Comic Lab workflow: `artifacts/comic-lab: web`.
 - `pnpm --filter @workspace/multiverse-engine typecheck`.
 - `PORT=19149 BASE_PATH=/ pnpm --filter @workspace/multiverse-engine build`.
+- `pnpm --filter @workspace/comic-lab typecheck`.
+- `PORT=18107 BASE_PATH=/comic-lab/ pnpm --filter @workspace/comic-lab build`.
 
 ## Product constraints
 
@@ -25,6 +29,8 @@ Both app entrances need clearly bounded boxes in different colors and prominent 
 - Make It Weird must be clear to end users without learning lab terminology: use plain labels, an obvious input → weirdness → create → choose/edit flow, and keep decorative imagery secondary to completing the task.
 - Make It Weird results must stay about the entered object. Do not turn ordinary objects into generic participatory events or unrelated world stories. Preserve earlier saved projects when changing the generator.
 - No mandatory login. Anonymous signed browser identity owns PostgreSQL projects, immutable versions and real activity.
+- Comic Lab is the exception to server persistence: browser-only, versioned storage; no account, backend, external AI, game, image generation or new paid infrastructure. Clearing browser data loses its collection; provide exports and honest storage errors.
+- Comic Lab generation must use entered character facts and established limitations. Suggested connections require explicit approval; saved stories retain cast snapshots and earlier chapters. Never automatically rewrite histories.
 - Autosave unfinished prompts and changes; show saving/errors/conflicts honestly. Preserve recoverable local drafts and original browser saves.
 - Never expose public, on-demand, automatic or background paid AI image generation. Do not restore provider calls, generation routes, retries, or controls.
 - Preserve existing images, saved image references and animations. Use pre-created artwork, seeded SVG and CSS for visual richness.
@@ -38,6 +44,7 @@ Both app entrances need clearly bounded boxes in different colors and prominent 
 ## Structure
 
 - `artifacts/multiverse-engine`: Home, Explore, Create, My Multiverse, History and engine insights.
+- `artifacts/comic-lab`: independent frontend, local character/narrative engines, validated browser storage and related regression tests.
 - `artifacts/api-server`: owner-scoped persistence and read-only artwork serving.
 - `packages/possibility-engine`: pure TypeScript generation plus a separate browser-storage adapter.
 - `packages/door-experience`: shared React/SVG door.
@@ -47,6 +54,7 @@ Both app entrances need clearly bounded boxes in different colors and prominent 
 ## Boundaries and tradeoffs
 
 - Both experiences are routes in one web app backed by the shared API.
+- Comic Lab is a separate frontend artifact under `/comic-lab/`; plain anchors cross between artifacts. Its routes are base-prefixed and it never calls the project API.
 - Generator scores are local heuristics, not validated measures. Keyword-based content has explicit knowledge limits.
 - Anonymous identity is tied to this browser's cookie. Clearing it loses access; no account recovery or cross-device synchronization is promised.
 - Backend saves are authoritative. Local browser recovery is not a successful server save.

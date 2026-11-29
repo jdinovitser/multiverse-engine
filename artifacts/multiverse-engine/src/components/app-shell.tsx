@@ -44,6 +44,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </Link>
               );
             })}
+            <a href="/comic-lab/" className="px-3 py-2 text-sm rounded-full text-[#da8051] hover:text-foreground" data-testid="link-nav-comic-lab">Comic Lab</a>
           </nav>
           <button className="md:hidden p-2 -mr-2" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen((o) => !o)} data-testid="button-menu">
             {open ? <X size={20} /> : <Menu size={20} />}
@@ -56,6 +57,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 {n.label}
               </Link>
             ))}
+            <a href="/comic-lab/" className="py-3 font-display text-xl italic text-[#da8051]" data-testid="link-mobile-comic-lab">Comic Lab</a>
           </nav>
         )}
       </header>

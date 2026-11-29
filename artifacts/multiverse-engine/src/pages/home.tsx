@@ -15,7 +15,7 @@ const RUMORS = [
 ];
 
 export default function Home() {
-  usePageMeta('One Engine. Two Ways to Explore Possibility.', 'Possibility Engine powers two distinct experiences: Explore, the What If? experience, and Create, the Make It Weird experience.');
+  usePageMeta('Three Creative Apps. Choose Your Universe.', 'Explore hypothetical worlds with What If?, invent unusual objects with Make It Weird, or create a character and story universe in Comic Lab.');
   const projects = useListMultiverseProjects(undefined, { query: { ...LIST_QUERY } });
   const activity = useListMultiverseActivity(undefined, { query: { ...LIST_QUERY } });
   const images = useListAllMultiverseImages({ query: { ...LIST_QUERY } });
@@ -27,13 +27,13 @@ export default function Home() {
 
   return (
     <div className="overflow-x-clip">
-      {/* Two applications: the selector IS the opening */}
+      {/* Three independent creative destinations: the selector IS the opening */}
       <section className="relative" aria-labelledby="apps-h">
         <div className="mx-auto max-w-7xl px-4 pt-4 md:pt-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h1 id="apps-h" className="font-display text-2xl md:text-4xl">Two apps. Choose yours.</h1>
+          <h1 id="apps-h" className="font-display text-2xl md:text-4xl">Three apps. Choose yours.</h1>
           <p className="kicker !text-[0.6rem] text-muted-foreground">Powered by Possibility Engine</p>
         </div>
-        <div className="mx-auto max-w-7xl px-4 pt-3 pb-8 grid md:grid-cols-2 gap-3 md:gap-5">
+        <div className="mx-auto max-w-7xl px-4 pt-3 pb-8 grid md:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-5">
           {/* EXPLORE */}
           <Link href="/explore" className="app-door app-door--explore group relative block overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem] border-2 border-[#254c78] bg-[#cfe3f8] min-h-[310px] md:min-h-[600px] reveal" data-testid="link-hero-explore" aria-label="App 1 — Explore: The What If? Experience">
             <div className="absolute inset-0" aria-hidden><StaticPlate k="forest" className="h-full w-full" imgClassName="app-door__art" showLabel={false} /></div>
@@ -65,17 +65,43 @@ export default function Home() {
                 <WeirdObject kind="umbrella" title="Illustrated example: an umbrella on legs" className="relative h-full w-full" />
               </div>
               <div className="mt-auto pt-4">
-                <p className="weird-hero-title uppercase text-[2.6rem] md:text-[4.8rem]">Make It <span className="inline-block text-primary -rotate-2">Weird</span></p>
+                <p className="weird-hero-title uppercase !text-[clamp(2rem,4vw,3rem)]">Make It <span className="inline-block text-primary -rotate-2">Weird</span></p>
                 <p className="mt-2 text-sm md:text-lg max-w-md weird-door-copy">Drop in an ordinary object. Mutate it, splice it, crank the weirdness dial.</p>
                 <p className="mt-3 md:mt-5 font-mono text-[0.72rem] md:text-sm border-l-2 border-secondary pl-3"><span className="opacity-60">You type: </span>"an umbrella" · delightfully weird</p>
                 <span className="mt-4 md:mt-7 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 font-mono text-xs font-bold tracking-[0.2em] text-primary-foreground shadow-[4px_4px_0_hsl(var(--secondary))] transition-transform group-hover:-translate-y-0.5">OPEN CREATE <ArrowRight size={15} /></span>
               </div>
             </div>
           </Link>
+          {/* Separate artifact: use a full navigation rather than the ecosystem's client router. */}
+          <a href="/comic-lab/" className="app-door group relative block overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem] border-2 border-[#da8051] bg-[#181422] text-[#f3e9df] min-h-[310px] md:min-h-[600px] reveal" style={{ animationDelay: '200ms' }} data-testid="link-hero-comic-lab" aria-label="App 3 — Comic Lab: The Character and Story Universe">
+            <div className="absolute inset-0 opacity-30" aria-hidden style={{ backgroundImage: 'radial-gradient(#bb865b 1px, transparent 1px)', backgroundSize: '12px 12px' }} />
+            <div className="relative flex h-full min-h-[inherit] flex-col p-5 md:p-9">
+              <span className="self-start rounded-lg bg-[#da8051] px-3 py-2 font-mono text-xs md:text-sm font-bold tracking-[0.12em] text-[#211622]" data-testid="label-app-comic-lab">APP 3 — COMIC LAB</span>
+              <svg viewBox="0 0 280 190" role="img" aria-label="Original illustrated character specimens: a masked hero and a small horned monster" className="mx-auto my-5 w-full max-w-[270px] h-[130px] md:h-[190px]">
+                <path d="M30 178Q18 112 60 55L94 75 120 36 159 96 156 178Z" fill="#50406c" stroke="#ac93c4" strokeWidth="2" />
+                <path d="M40 65 26 26 69 53M97 54 123 22 116 77" fill="#da8051" stroke="#f3b078" strokeWidth="2" />
+                <ellipse cx="76" cy="101" rx="47" ry="49" fill="#a0ac89" />
+                <ellipse cx="62" cy="99" rx="7" ry="10" fill="#211622" /><ellipse cx="91" cy="99" rx="7" ry="10" fill="#211622" />
+                <path d="M56 125Q76 139 98 123" fill="none" stroke="#211622" strokeWidth="3" strokeLinecap="round" />
+                <path d="M152 178 153 113Q149 77 195 62L232 103 245 178" fill="#a15e49" stroke="#e1a27e" strokeWidth="2" />
+                <path d="M163 67Q162 20 199 24T234 72L224 111Q196 141 172 109Z" fill="#ddc4a0" stroke="#f1d9b6" strokeWidth="2" />
+                <path d="m164 65 33 12 38-13-12 34-24-8-26 9Z" fill="#38344b" />
+                <path d="m178 78 11 3m19 0 11-3M188 110l18-1" stroke="#ffcb83" strokeWidth="3" />
+                <path d="m144 162 19-28 9 44m44-39 16 39" fill="#38344b" stroke="#d4936c" strokeWidth="2" />
+              </svg>
+              <div className="mt-auto">
+                <p className="font-display text-[3.1rem] md:text-[4.7rem] leading-[0.95] tracking-tight">Comic <span className="text-[#efa874]">Lab</span></p>
+                <p className="mt-3 text-sm md:text-lg text-[#dbcdde]">Create the characters. Invent the legends. Build a universe of your own.</p>
+                <p className="mt-3 md:mt-5 border-l-2 border-[#da8051] pl-3 font-mono text-[0.72rem] md:text-sm text-[#e4cbb5]">Start with: “a monster who collects forgotten dreams”</p>
+                <span className="mt-4 md:mt-7 inline-flex items-center gap-2 rounded-full bg-[#da8051] px-5 py-3 font-mono text-xs font-bold tracking-[0.12em] text-[#211622] transition-transform group-hover:translate-x-1">OPEN COMIC LAB <ArrowRight size={15} /></span>
+              </div>
+            </div>
+          </a>
         </div>
         <div className="mx-auto max-w-7xl px-4 pb-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
           {continuing[0] && <Link href={projectHref(continuing[0])} className="inline-flex items-center gap-2 hover:text-primary" data-testid="link-hero-continue">Continue "{continuing[0].title.slice(0,40)}" <ArrowRight size={15}/></Link>}
-          <Link href="/multiverse" className="inline-flex items-center gap-2 hover:text-foreground" data-testid="link-shared-workspace"><Library size={15} className="text-[hsl(var(--tide))]" /> Both save to My Multiverse <ArrowRight size={14} /></Link>
+          <Link href="/multiverse" className="inline-flex items-center gap-2 hover:text-foreground" data-testid="link-shared-workspace"><Library size={15} className="text-[hsl(var(--tide))]" /> Explore & Create save to My Multiverse <ArrowRight size={14} /></Link>
+          <span>Comic Lab keeps its own universe in this browser.</span>
         </div>
       </section>
 
@@ -147,8 +173,8 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-5 py-16 grid lg:grid-cols-[1fr_1.1fr] gap-10 items-start" aria-labelledby="tech-h">
         <div>
           <p className="kicker text-[hsl(var(--brass))]">The shared technology</p>
-          <h2 id="tech-h" className="mt-3 text-4xl md:text-5xl">One foundation, two very different journeys</h2>
-          <p className="mt-5 text-muted-foreground max-w-lg">Possibility Engine separates its underlying possibility-generation capabilities from the applications that use them. Explore and Create demonstrate how one shared foundation can support different user experiences, creative workflows, and outcomes.</p>
+          <h2 id="tech-h" className="mt-3 text-4xl md:text-5xl">Three apps. Their own creative worlds.</h2>
+          <p className="mt-5 text-muted-foreground max-w-lg">Explore and Create use the shared Possibility Engine for worlds and unusual inventions. Comic Lab adds a separate character-and-story engine, with its own browser-only collection. All three use local writing rules, not a hidden AI service.</p>
           <Link href="/engine" className="mt-6 inline-flex items-center gap-2 kicker text-primary hover:underline" data-testid="link-architecture">See the architecture <ArrowRight size={14} /></Link>
         </div>
         <PlatformArchitecture compact />
