@@ -25,6 +25,7 @@ All app entrances need clearly bounded boxes in different colors and prominent n
 
 - Build all functionality as new work; no old Open Door app code or Qloo integrations.
 - Use deterministic local generation, no paid APIs or required external AI.
+- What If? should feel mysterious and portal-focused, not like a plain form. Keep its question input clear and its visual identity distinct from Make It Weird.
 - Make It Weird should have a dark, modern, exciting interface with images and remain visually different from What If?. Keep its experimental identity distinct rather than applying one theme to both apps.
 - Make It Weird must be clear to end users without learning lab terminology: use plain labels, an obvious input → weirdness → create → choose/edit flow, and keep decorative imagery secondary to completing the task.
 - Make It Weird results must stay about the entered object. Do not turn ordinary objects into generic participatory events or unrelated world stories. Preserve earlier saved projects when changing the generator.

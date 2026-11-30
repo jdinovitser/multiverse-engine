@@ -1,0 +1,20 @@
+.portal-current {
+  --f-midnight: 230 48% 7%; --f-charcoal: 226 14% 12%; --f-steel: 226 12% 22%;
+  --f-ink: 210 40% 94%; --f-dim: 222 16% 70%; --f-purple: 274 92% 68%;
+  --f-green: 108 100% 60%; --f-cyan: 186 100% 56%; --f-warn: 46 100% 58%; --f-err: 352 90% 66%;
+  min-height:100vh; display:grid; place-items:center; padding:20px;
+  background:radial-gradient(1000px 640px at 50% -5%, hsl(var(--f-purple) / .28), transparent 70%), radial-gradient(800px 500px at 100% 70%, hsl(var(--f-cyan) / .1), transparent 70%), hsl(var(--f-midnight));
+}
+.portal-current .dportal { position: relative; aspect-ratio: 1; width: 100%; display: grid; place-items: center; isolation: isolate; }
+.portal-current .dportal__halo { position: absolute; inset: 4%; border-radius: 50%; background: radial-gradient(circle, hsl(var(--f-cyan) / .35), hsl(var(--f-purple) / .25) 45%, transparent 70%); filter: blur(18px); }
+.portal-current .dportal__ring { position: absolute; border-radius: 50%; }
+.portal-current .dportal__ring--a { inset: 10%; background: conic-gradient(from 0deg, hsl(var(--f-purple)), hsl(var(--f-cyan)), hsl(230 48% 7%), hsl(var(--f-purple)) 70%, hsl(var(--f-green) / .8), hsl(var(--f-purple))); -webkit-mask: radial-gradient(circle, transparent 54%, #000 56%, #000 70%, transparent 72%); mask: radial-gradient(circle, transparent 54%, #000 56%, #000 70%, transparent 72%); animation: current-dp-spin 9s linear infinite; }
+.portal-current .dportal__ring--b { inset: 18%; background: conic-gradient(from 90deg, transparent, hsl(var(--f-cyan) / .9), transparent 30%, hsl(var(--f-purple) / .9) 60%, transparent 80%); -webkit-mask: radial-gradient(circle, transparent 50%, #000 52%, #000 66%, transparent 70%); mask: radial-gradient(circle, transparent 50%, #000 52%, #000 66%, transparent 70%); animation: current-dp-spin 5s linear infinite reverse; }
+.portal-current .dportal__core { position: absolute; inset: 26%; border-radius: 50%; background: radial-gradient(circle at 50% 50%, hsl(230 60% 4%) 0 30%, transparent 31%), conic-gradient(from 0deg, hsl(var(--f-purple) / .9), hsl(230 60% 6%), hsl(var(--f-cyan) / .8), hsl(230 60% 6%), hsl(var(--f-purple) / .9)); animation: current-dp-spin 3.4s linear infinite; filter: blur(1px); }
+.portal-current .dportal__eye { position: absolute; inset: 38%; border-radius: 50%; background: radial-gradient(circle, hsl(var(--f-ink) / .9), hsl(var(--f-cyan) / .6) 30%, transparent 70%); animation: current-dp-breathe 3s ease-in-out infinite; }
+.portal-current .dportal__spark { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: hsl(var(--f-cyan)); top: 50%; left: 50%; animation: current-dp-orbit 6s linear infinite; }
+.portal-current .dportal__spark:nth-child(odd) { background: hsl(var(--f-purple)); animation-duration: 8s; }
+@keyframes current-dp-spin { to { transform: rotate(360deg); } }
+@keyframes current-dp-breathe { 50% { transform: scale(1.15); opacity: .7; } }
+@keyframes current-dp-orbit { from { transform: rotate(var(--a, 0deg)) translateX(var(--r, 40%)) rotate(0); } to { transform: rotate(calc(var(--a, 0deg) + 360deg)) translateX(var(--r, 40%)); } }
+@media (prefers-reduced-motion: reduce) { .portal-current .dportal * { animation:none!important; } }

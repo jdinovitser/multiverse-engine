@@ -15,6 +15,7 @@ import { DimensionalPortal } from '@/components/facility/dimensional-portal';
 import { WorldExpedition } from '@/components/facility/world-expedition';
 import { reducedMotion } from '@/components/facility/share';
 import '@/components/facility/facility.css';
+import '@/components/facility/portal-chamber.css';
 
 const EXAMPLES = PORTAL_EXAMPLES;
 const RANDOM_QUESTIONS = [
@@ -68,31 +69,33 @@ export default function WhatIfPage() {
   if (!ex.session) {
     const submit = (e: FormEvent) => { e.preventDefault(); launch(ex.draftText); };
     return (
-      <div className="facility facility-portal min-h-[100dvh]">
-        <section className="mx-auto max-w-7xl px-5 pt-10 md:pt-16 pb-16 grid md:grid-cols-[1.2fr_1fr] gap-10 items-center">
-          <div className="f-reveal">
-            <p className="f-tag f-hot" data-testid="label-portal-room">Portal Chamber · What If?</p>
-            <h1 className="f-title mt-4 text-5xl md:text-7xl">Ask one question. <span className="italic text-[hsl(var(--f-cyan))]">Step through.</span></h1>
-            <p className="mt-5 text-lg f-muted max-w-xl">Change one thing about reality. The portal opens onto three alternate worlds, each with its own rules, people and secrets you can explore.</p>
+      <div className="facility facility-portal chamber min-h-[100dvh]">
+        <section className="ch-foyer mx-auto max-w-7xl px-5 pt-8 md:pt-16 pb-16 grid md:grid-cols-[1.15fr_1fr] gap-8 md:gap-12 items-center">
+          <div className="ch-enter order-1">
+            <p className="ch-eyebrow" data-testid="label-portal-room">Portal Chamber · What If?</p>
+            <h1 className="f-title mt-4 text-[2.9rem] leading-[.95] md:text-7xl">Ask one question <span className="ch-glow-word">at the threshold.</span></h1>
+            <p className="mt-4 text-base md:text-lg f-muted max-w-xl">Change one thing about reality. The gate parts onto three alternate worlds, each with its own rules, people and secrets you can explore.</p>
             {ex.loadError && <p role="alert" className="mt-5 f-alert" data-testid="text-load-error">{ex.loadError}</p>}
             {(ex.loading || ex.status !== 'unsaved') && <div className="mt-4"><SaveState ex={ex} /></div>}
-            <form onSubmit={submit} className="mt-8 f-panel p-5" noValidate>
-              <label htmlFor="whatif-q" className="text-sm font-semibold">Your What If question</label>
-              <input id="whatif-q" className="f-input mt-2" maxLength={500} placeholder="What if gravity took weekends off?" value={ex.draftText} onChange={(e) => { ex.setDraftText(e.target.value); setFormError(null); }} disabled={ex.loading || activating} aria-invalid={!!formError} aria-describedby={formError ? 'whatif-err' : undefined} data-testid="input-what-if" />
+            <form onSubmit={submit} className="mt-6 f-panel ch-altar ch-enter ch-enter-2" noValidate>
+              <label htmlFor="whatif-q" className="ch-eyebrow">Your What If question</label>
+              <input id="whatif-q" className="ch-inscribe mt-3" maxLength={500} placeholder="What if gravity took weekends off?" value={ex.draftText} onChange={(e) => { ex.setDraftText(e.target.value); setFormError(null); }} disabled={ex.loading || activating} aria-invalid={!!formError} aria-describedby={formError ? 'whatif-err' : undefined} data-testid="input-what-if" />
+              <div className="ch-inscribe-line" aria-hidden />
               {formError && <p id="whatif-err" role="alert" className="mt-3 f-alert" data-testid="text-form-error">{formError}</p>}
               <div className="mt-4 flex flex-wrap gap-2">
                 <button type="submit" className="f-btn f-btn--hot" disabled={ex.loading || activating} data-testid="button-open-portal"><DoorOpen size={16} /> {activating ? 'Opening…' : 'Open the portal'}</button>
                 <button type="button" className="f-btn" disabled={ex.loading || activating} onClick={() => { ex.setDraftText(asQuestion(surprise())); setFormError(null); }} data-testid="button-surprise-me"><Sparkles size={16} /> Surprise Me</button>
                 <button type="button" className="f-btn f-btn--purple" disabled={ex.loading || activating} onClick={() => { const q = asQuestion(surprise()); ex.setDraftText(q); launch(q); }} data-testid="button-random-reality"><Shuffle size={16} /> Explore a random reality</button>
               </div>
-              <div className="mt-4 flex flex-wrap gap-1.5" aria-label="Example questions">
+              <p className="mt-5 text-[.65rem] uppercase tracking-[.28em] f-muted font-mono">Or choose a question</p>
+              <div className="mt-2 flex flex-wrap gap-1.5" aria-label="Example questions">
                 {EXAMPLES.map((q) => <button key={q} type="button" className="f-chip" disabled={ex.loading || activating} onClick={() => ex.setDraftText(q)} data-testid={`button-example-${EXAMPLES.indexOf(q)}`}>{q}</button>)}
               </div>
             </form>
             <p className="mt-4 text-xs f-muted">Worlds are written on your device by a built-in local generator. They are imaginative fiction, not predictions.</p>
             <p className="mt-2 text-sm"><Link href="/lab" className="underline text-[hsl(var(--f-green))]" data-testid="link-to-lab"><FlaskConical size={14} className="inline mr-1" />Visit the Mad Scientist Lab next door</Link></p>
           </div>
-          <div className="w-full max-w-[26rem] mx-auto" role="img" aria-label={activating ? 'The portal is opening' : 'A swirling dimensional portal'}>
+          <div className="ch-gateway w-full max-w-[15rem] md:max-w-[28rem] mx-auto order-2 ch-enter ch-enter-3" role="img" aria-label={activating ? 'The portal is opening' : 'A carved stone gate with a starlit vortex inside'}>
             <DimensionalPortal active={activating} />
             <p className="sr-only" role="status">{activating ? 'Opening the portal…' : ''}</p>
           </div>
@@ -128,32 +131,34 @@ export default function WhatIfPage() {
   };
 
   return (
-    <div className="facility facility-portal min-h-[100dvh]">
-      <div className="mx-auto max-w-7xl px-5 pt-8 pb-16">
-        <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b pb-6" style={{ borderColor: 'hsl(var(--f-steel))' }}>
-          <div className="min-w-0">
-            <p className="f-tag f-hot">Portal Chamber · your question</p>
-            <h1 className="mt-3 text-3xl md:text-5xl italic font-display leading-tight" data-testid="text-premise">"{s.input.text}"</h1>
+    <div className="facility facility-portal chamber min-h-[100dvh]">
+      <div className="mx-auto max-w-7xl px-5 pt-6 md:pt-8 pb-16">
+        <header className="ch-lintel ch-enter flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="ch-lintel__art" aria-hidden><DimensionalPortal still /></div>
+          <div className="min-w-0 relative">
+            <p className="ch-eyebrow">The gate answered</p>
+            <h1 className="mt-3 text-3xl md:text-5xl italic font-display leading-tight max-w-4xl" data-testid="text-premise"><span className="ch-quote-mark">"</span>{s.input.text}<span className="ch-quote-mark">"</span></h1>
             <div className="mt-3"><SaveState ex={ex} /></div>
             {ex.error && <p role="alert" className="mt-3 f-alert" data-testid="text-world-error">{ex.error}</p>}
             {notice && <p role="status" className="mt-3 text-sm text-[hsl(var(--f-cyan))]" data-testid="text-world-notice">{notice}</p>}
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="relative flex flex-wrap gap-2">
             <button type="button" className="f-btn" onClick={() => { setNotice(null); ex.reset(); }} data-testid="button-new-premise"><RotateCcw size={15} /> New What If</button>
           </div>
         </header>
 
-        <section aria-label="Three possible worlds" className="mt-8">
-          <h2 className="text-2xl font-display">{sel ? 'Other worlds through this portal' : 'Choose a world to step into'}</h2>
+        <section aria-label="Three possible worlds" className="mt-10 ch-enter ch-enter-2">
+          <div className="ch-seam mb-6" aria-hidden />
+          <h2 className="text-3xl md:text-4xl font-display">{sel ? 'Other worlds through this portal' : 'Choose a world to step into'}</h2>
           <p className="text-sm f-muted mt-1">Your worlds and discoveries stay together. Check the save indicator before leaving.</p>
-          <div className="mt-5 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 grid gap-8 md:grid-cols-3">
             {ex.roots.map((p, i) => (
-              <PossibilityCard key={p.id} p={p} index={i} variant="cinematic" active={p.id === ex.selectedId} favorite={s.favorites.includes(p.id)} onOpen={() => open(p.id)} onFavorite={() => ex.toggleFavorite(p.id)} />
+              <div key={p.id} className="ch-world-slot" data-numeral={['I','II','III','IV','V'][i] ?? String(i + 1)}><PossibilityCard p={p} index={i} variant="cinematic" active={p.id === ex.selectedId} favorite={s.favorites.includes(p.id)} onOpen={() => open(p.id)} onFavorite={() => ex.toggleFavorite(p.id)} /></div>
             ))}
           </div>
           {s.possibilities.some(p => p.portalWorld?.lineage) && (
             <div className="mt-6 f-panel p-5" data-testid="section-changed-worlds">
-              <h3 className="font-semibold">Worlds you changed</h3>
+              <h3 className="font-display text-2xl">Worlds you changed</h3>
               <p className="mt-1 text-sm f-muted">Revisit a rule-change branch. The original worlds above remain intact.</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {s.possibilities.filter(p => p.portalWorld?.lineage).map(p => <button key={p.id} type="button" className="f-btn text-left whitespace-normal" aria-pressed={p.id === ex.selectedId} onClick={() => open(p.id)} data-testid={`button-revisit-world-${p.id}`}>{p.title}</button>)}
@@ -182,10 +187,11 @@ export default function WhatIfPage() {
               </details>
             </>
           ) : (
-            <div className="mt-12 grid md:grid-cols-[220px_1fr] gap-8 items-center f-panel p-8">
-              <div className="w-48 mx-auto" aria-hidden><DimensionalPortal /></div>
+            <div className="mt-12 grid md:grid-cols-[220px_1fr] gap-8 items-center f-panel p-8 ch-enter ch-enter-3">
+              <div className="w-36 md:w-48 mx-auto" aria-hidden><DimensionalPortal /></div>
               <div>
-                <p className="font-display italic text-3xl">The portal is open.</p>
+                <p className="ch-eyebrow">Threshold held open</p>
+                <p className="mt-3 font-display italic text-3xl md:text-4xl">The gate is open. <span className="ch-glow-word">Choose your world.</span></p>
                 <p className="mt-2 f-muted">Choose one of the worlds above to step inside. Everything you discover is saved with it.</p>
               </div>
             </div>

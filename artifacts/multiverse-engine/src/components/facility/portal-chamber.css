@@ -1,0 +1,124 @@
+/* "Eclipse Threshold" — obsidian plum night, gilded rune-gold, moonlit lilac, a thin vermilion seam. Scoped to .chamber only. */
+.facility.chamber {
+  --f-midnight: 262 38% 6%;
+  --f-charcoal: 262 26% 10%;
+  --f-steel: 266 18% 22%;
+  --f-ink: 38 46% 91%;
+  --f-dim: 262 14% 70%;
+  --f-purple: 258 70% 78%;   /* moon lilac */
+  --f-cyan: 40 82% 64%;      /* rune gold (re-mapped so shared expedition UI follows) */
+  --f-hot: 40 82% 64%;
+  --f-seam: 8 82% 60%;       /* vermilion seam */
+  --ring: 40 82% 64%;
+  position: relative; isolation: isolate; overflow-x: clip;
+  background:
+    radial-gradient(1200px 700px at 50% -12%, hsl(258 60% 30% / .38), transparent 70%),
+    radial-gradient(700px 500px at 0% 100%, hsl(8 70% 30% / .16), transparent 70%),
+    hsl(var(--f-midnight));
+}
+.chamber::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .55;
+  background-image:
+    radial-gradient(1px 1px at 9% 14%, hsl(40 80% 90% / .8), transparent),
+    radial-gradient(1px 1px at 31% 8%, hsl(258 80% 90% / .6), transparent),
+    radial-gradient(1.4px 1.4px at 66% 22%, hsl(40 80% 90% / .7), transparent),
+    radial-gradient(1px 1px at 84% 9%, hsl(40 80% 90% / .5), transparent),
+    radial-gradient(1px 1px at 92% 40%, hsl(258 80% 90% / .5), transparent),
+    radial-gradient(1px 1px at 4% 52%, hsl(40 80% 90% / .5), transparent),
+    radial-gradient(1px 1px at 48% 46%, hsl(40 80% 90% / .3), transparent);
+  background-size: 520px 520px; }
+.chamber::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg at 50% -10%, hsl(40 80% 64% / .025) 0 2deg, transparent 2deg 9deg);
+  mask: radial-gradient(80% 60% at 50% 0%, #000, transparent); -webkit-mask: radial-gradient(80% 60% at 50% 0%, #000, transparent); }
+
+.chamber .f-title { font-family: var(--app-font-serif); font-weight: 400; letter-spacing: -0.025em; line-height: .9; }
+.chamber .f-panel { background: linear-gradient(180deg, hsl(262 34% 9% / .82), hsl(262 38% 6% / .9)); border: 1px solid hsl(var(--f-cyan) / .22); border-radius: 1.5rem; box-shadow: inset 0 1px 0 hsl(var(--f-cyan) / .08), 0 30px 80px -40px hsl(258 70% 4%); }
+.chamber .f-tag::before { width: 7px; height: 7px; border-radius: 0; transform: rotate(45deg); box-shadow: 0 0 0 3px hsl(var(--f-hot) / .16); }
+.chamber .f-btn { border-radius: 999px; border-width: 1px; border-color: hsl(var(--f-cyan) / .28); background: hsl(262 30% 11%); }
+.chamber .f-btn:hover:not(:disabled) { border-color: hsl(var(--f-cyan)); background: hsl(262 30% 14%); }
+.chamber .f-btn--hot { background: linear-gradient(180deg, hsl(42 88% 70%), hsl(36 78% 56%)); color: hsl(262 50% 7%); border-color: hsl(42 88% 70%); box-shadow: inset 0 -2px 0 hsl(28 70% 40% / .5); }
+.chamber .f-btn--hot:hover:not(:disabled) { background: linear-gradient(180deg, hsl(44 92% 76%), hsl(38 82% 60%)); }
+.chamber .f-btn--purple { background: hsl(var(--f-purple) / .14); color: hsl(var(--f-ink)); border-color: hsl(var(--f-purple) / .6); }
+.chamber .f-btn--purple:hover:not(:disabled) { border-color: hsl(var(--f-purple)); background: hsl(var(--f-purple) / .22); }
+.chamber .f-chip { border-color: hsl(var(--f-purple) / .3); font-family: var(--app-font-serif); font-style: italic; font-size: .95rem; padding: .3rem .85rem; transition: color .2s, border-color .2s, transform .2s; }
+.chamber .f-chip:hover:not(:disabled) { transform: translateY(-1px); border-color: hsl(var(--f-cyan)); }
+.chamber .world-rule::before { color: hsl(var(--f-cyan)); border-color: hsl(var(--f-cyan) / .45); border-radius: 0; }
+
+/* Inscription input */
+.ch-altar { position: relative; padding: 1.25rem; border-radius: 1.5rem; }
+.ch-altar::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; padding: 1px;
+  background: linear-gradient(120deg, hsl(var(--f-cyan) / .7), transparent 35%, transparent 65%, hsl(var(--f-purple) / .6));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.ch-inscribe { width: 100%; background: transparent; color: hsl(var(--f-ink)); border: 0; border-bottom: 1px solid hsl(var(--f-cyan) / .35);
+  font-family: var(--app-font-serif); font-style: italic; font-size: clamp(1.35rem, 3.4vw, 1.9rem); padding: .4rem .1rem .55rem; transition: border-color .25s; }
+.ch-inscribe::placeholder { color: hsl(var(--f-dim) / .55); }
+.ch-inscribe:focus { outline: none; border-bottom-color: hsl(var(--f-cyan)); }
+.ch-inscribe-line { height: 1px; margin-top: -1px; background: linear-gradient(90deg, transparent, hsl(var(--f-cyan)), transparent); transform: scaleX(0); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.ch-altar:focus-within .ch-inscribe-line { transform: scaleX(1); }
+
+.ch-eyebrow { font-family: var(--app-font-mono); font-size: .66rem; letter-spacing: .32em; text-transform: uppercase; color: hsl(var(--f-cyan)); display: inline-flex; gap: .75rem; align-items: center; }
+.ch-eyebrow::before, .ch-eyebrow::after { content: ''; width: 28px; height: 1px; background: hsl(var(--f-cyan) / .6); }
+.ch-glow-word { color: hsl(var(--f-cyan)); font-style: italic; }
+.ch-seam { height: 1px; background: linear-gradient(90deg, transparent, hsl(var(--f-seam) / .7), hsl(var(--f-cyan) / .6), transparent); }
+
+/* Session header "lintel" */
+.ch-lintel { position: relative; padding: 1.75rem 1.5rem; border-radius: 1.75rem 1.75rem .5rem .5rem; border: 1px solid hsl(var(--f-cyan) / .22);
+  background: radial-gradient(120% 140% at 100% 0%, hsl(258 60% 30% / .35), transparent 60%), hsl(262 34% 8% / .8); overflow: hidden; }
+.ch-lintel__art { position: absolute; right: -40px; top: 50%; width: 220px; transform: translateY(-50%); opacity: .55; pointer-events: none; }
+@media (max-width: 767px) { .ch-lintel__art { width: 140px; right: -50px; opacity: .3; } }
+.ch-quote-mark { color: hsl(var(--f-cyan)); }
+
+.ch-world-slot { position: relative; }
+.ch-world-slot::before { content: attr(data-numeral); position: absolute; top: -.9rem; left: 1rem; z-index: 3; font-family: var(--app-font-serif); font-style: italic; font-size: 1rem;
+  color: hsl(var(--f-cyan)); background: hsl(var(--f-midnight)); padding: 0 .5rem; border: 1px solid hsl(var(--f-cyan) / .35); border-radius: 99px; }
+
+.ch-enter { animation: ch-enter .45s cubic-bezier(.2,.8,.2,1) both; }
+.ch-enter-2 { animation-delay: .1s; } .ch-enter-3 { animation-delay: .2s; } .ch-enter-4 { animation-delay: .3s; }
+@keyframes ch-enter { from { opacity: .9; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* The gateway stays visible on phones without pushing the question below it. */
+@media (max-width: 767px) {
+  .ch-foyer { position: relative; }
+  .ch-foyer > .ch-enter:first-child { position: relative; z-index: 1; }
+  .ch-foyer .ch-gateway { position: absolute; top: .5rem; right: -2rem; width: 15rem; max-width: none; pointer-events: none; }
+  .ch-foyer .ch-gateway .gate { opacity: .46; mask-image: linear-gradient(90deg, transparent, #000 25%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%); }
+}
+
+/* ---------- The Gate (DimensionalPortal) ---------- */
+.gate { position: relative; width: 100%; aspect-ratio: 5 / 6; isolation: isolate; }
+.gate svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.gate .g-rot { transform-box: view-box; transform-origin: 200px 220px; }
+.gate .g-ring-a { animation: g-spin 90s linear infinite; }
+.gate .g-ring-b { animation: g-spin 140s linear infinite reverse; }
+.gate .g-vortex { animation: g-spin 40s linear infinite; }
+.gate .g-vortex-2 { animation: g-spin 64s linear infinite reverse; }
+.gate .g-breathe { transform-box: view-box; transform-origin: 200px 220px; animation: g-breathe 7s ease-in-out infinite; }
+.gate .g-rune { opacity: .35; animation: g-rune 6s ease-in-out infinite; }
+.gate .g-mote { animation: g-mote 9s linear infinite; opacity: 0; }
+.gate .g-door { transform-box: fill-box; transition: transform 1s cubic-bezier(.7,0,.2,1); }
+.gate .g-door--l { transform-origin: left center; }
+.gate .g-door--r { transform-origin: right center; }
+.gate .g-door--l { transform: scaleX(.12); }
+.gate .g-door--r { transform: scaleX(.12); }
+.gate .g-light { opacity: .55; transition: opacity .8s ease; }
+.gate.is-active .g-door { transform: scaleX(0); }
+.gate.is-active .g-light { opacity: 1; }
+.gate.is-active .g-ring-a { animation-duration: 6s; }
+.gate.is-active .g-ring-b { animation-duration: 9s; }
+.gate.is-active .g-vortex { animation-duration: 4s; }
+.gate.is-active .g-rune { opacity: 1; animation: none; }
+.gate.is-active .g-breathe { animation: g-surge 1.1s cubic-bezier(.2,.8,.2,1) both; }
+.gate--still .g-door { transform: scaleX(0); }
+.gate--still * { animation: none !important; }
+.gate:hover .g-rune { opacity: .8; }
+@keyframes g-spin { to { transform: rotate(360deg); } }
+@keyframes g-breathe { 50% { transform: scale(1.04); } }
+@keyframes g-surge { from { transform: scale(1); } to { transform: scale(1.12); } }
+@keyframes g-rune { 50% { opacity: .75; } }
+@keyframes g-mote { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: .9; } 100% { opacity: 0; transform: translateY(-120px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gate *, .ch-enter, .ch-inscribe-line, .chamber .f-chip { animation: none !important; transition: none !important; }
+  .gate .g-door { transform: scaleX(0) !important; }
+}
+html.calm .gate *, html.calm .ch-enter, html.calm .ch-inscribe-line, html.calm .chamber .f-chip { animation: none !important; transition: none !important; }
+html.calm .gate .g-door { transform: scaleX(0) !important; }
