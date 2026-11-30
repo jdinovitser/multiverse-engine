@@ -3,6 +3,8 @@ import { ArrowRight, Compass, FlaskConical } from 'lucide-react';
 import { usePageMeta } from '@/lib/engine';
 import { StaticPlate } from '@/components/world-art';
 import { WeirdObject } from '@/components/weird-objects';
+import { DimensionalPortal } from '@/components/facility/dimensional-portal';
+import '@/components/facility/portal-chamber.css';
 
 export default function Home() {
   usePageMeta('Three Creative Apps. Choose Your Universe.', 'Explore hypothetical worlds with What If?, invent unusual objects with Make It Weird, or create a character and story universe in Comic Lab.');
@@ -18,19 +20,20 @@ export default function Home() {
         <p className="mx-auto max-w-7xl px-4 pt-3 text-muted-foreground">Explore a hypothetical world, reinvent an everyday object, or build a cast of original characters. Each app has its own creative space.</p>
         <div className="mx-auto max-w-7xl px-4 pt-3 pb-8 grid md:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-5">
           {/* EXPLORE */}
-          <Link href="/explore" className="app-door app-door--explore group relative block overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem] border-2 border-[#254c78] bg-[#cfe3f8] min-h-[310px] md:min-h-[600px] reveal" data-testid="link-hero-explore" aria-label="App 1 — Explore: The What If? Experience">
-            <div className="absolute inset-0" aria-hidden><StaticPlate k="forest" className="h-full w-full" imgClassName="app-door__art" showLabel={false} /></div>
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgb(207 227 248 / .76), rgb(207 227 248 / .88) 40%, #cfe3f8 72%)' }} aria-hidden />
-            <div className="relative z-[2] flex h-full min-h-[inherit] flex-col p-5 md:p-9 text-[#163756]">
+          <Link href="/explore" className="app-door app-door--explore group relative block overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem] border-2 border-[#caa65d] bg-[#160d26] min-h-[410px] md:min-h-[600px] reveal" data-testid="link-hero-explore" aria-label="App 1 — Explore: The What If? Experience">
+            <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at 65% 25%, #593780 0%, #211331 45%, #100b1b 85%)' }} aria-hidden />
+            <div className="absolute top-8 right-[-1rem] w-[230px] md:w-[310px] opacity-90 pointer-events-none" aria-hidden><DimensionalPortal still /></div>
+            <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(180deg, transparent 20%, rgb(16 11 27 / .25) 38%, #100b1b 64%)' }} aria-hidden />
+            <div className="relative z-[2] flex h-full min-h-[inherit] flex-col p-5 md:p-9 text-[#f6eddd]">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 rounded-lg bg-[#254c78] px-3 py-2 font-mono text-xs md:text-sm font-bold tracking-[0.12em] text-white" data-testid="label-app-explore"><Compass size={16} /> APP 1 — EXPLORE</span>
-                <span className="kicker !text-[0.58rem] opacity-75 hidden sm:inline">Cinematic · branching</span>
+                <span className="inline-flex items-center gap-2 rounded-lg bg-[#e4bc70] px-3 py-2 font-mono text-xs md:text-sm font-bold tracking-[0.12em] text-[#21122f]" data-testid="label-app-explore"><Compass size={16} /> APP 1 — EXPLORE</span>
+                <span className="kicker !text-[0.58rem] opacity-75 hidden sm:inline">Portals · alternate worlds</span>
               </div>
               <div className="mt-auto">
                 <p className="font-display italic text-[3.1rem] leading-[0.9] md:text-[5.6rem] tracking-tight">What If?</p>
-                <p className="mt-2 text-sm md:text-lg opacity-90 max-w-md">Imagine a hypothetical world, then walk its branching consequences door by door.</p>
-                <p className="mt-3 md:mt-5 font-mono text-[0.72rem] md:text-sm border-l-2 border-[#254c78] pl-3 opacity-95"><span className="opacity-70">You type: </span>"What if humans never needed sleep?"</p>
-                <span className="mt-4 md:mt-7 inline-flex items-center gap-2 rounded-full bg-[#254c78] px-5 py-3 font-mono text-xs tracking-[0.12em] text-white transition-transform group-hover:translate-x-1">OPEN WHAT IF? <ArrowRight size={15} /></span>
+                <p className="mt-2 text-sm md:text-lg opacity-90 max-w-md">Ask a What If question. Open a portal to alternate worlds and uncover their secrets.</p>
+                <p className="mt-3 md:mt-5 font-mono text-[0.72rem] md:text-sm border-l-2 border-[#e4bc70] pl-3 opacity-95"><span className="opacity-70">You type: </span>"What if humans never needed sleep?"</p>
+                <span className="mt-4 md:mt-7 inline-flex items-center gap-2 rounded-full bg-[#e4bc70] px-5 py-3 font-mono text-xs tracking-[0.12em] text-[#21122f] transition-transform group-hover:translate-x-1">OPEN WHAT IF? <ArrowRight size={15} /></span>
               </div>
             </div>
           </Link>
