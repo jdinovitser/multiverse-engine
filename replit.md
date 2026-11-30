@@ -9,6 +9,7 @@ Multiverse Engine contains three distinct creative applications. Explore and Cre
 My Multiverse, History and The Storyteller are shared Explore/Create capabilities, not additional competing applications. Comic Lab has independent navigation and browser-only saved content. Protect the existing two apps; do not rebuild them or mix their internal state with Comic Lab.
 
 The homepage is the shared home for all three apps, not the What If? dashboard. Show distinct app entrances, not world projects, world activity, “Doors left ajar,” rumored worlds, or the two-app architecture diagram. Keep saved projects and activity inside their relevant apps. Navigation must use the full app names (What If?, Make It Weird, Comic Lab), distinguish “All apps” from each app’s home, and separate app switching from in-app tools.
+Below the three app entrances, showcase Multiverse Engine as an animated magical machine connecting all three apps. Keep the architecture honest: Comic Lab has its own local engine; Kiro has prepared specifications but no verified implementation, and is not a runtime dependency. The showcase uses a pre-made GIF, never visitor-triggered image generation.
 All app entrances need clearly bounded boxes in different colors and prominent numbered app labels. What If? must not visually blend into the page background. Comic Lab has a midnight/burnt-orange identity, distinct from both other apps.
 
 ## Run

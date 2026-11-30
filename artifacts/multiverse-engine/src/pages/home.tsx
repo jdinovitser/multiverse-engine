@@ -5,6 +5,7 @@ import { StaticPlate } from '@/components/world-art';
 import { WeirdObject } from '@/components/weird-objects';
 import { DimensionalPortal } from '@/components/facility/dimensional-portal';
 import '@/components/facility/portal-chamber.css';
+import { EngineShowcase } from '@/components/engine-showcase/EngineShowcase';
 
 export default function Home() {
   usePageMeta('Three Creative Apps. Choose Your Universe.', 'Explore hypothetical worlds with What If?, invent unusual objects with Make It Weird, or create a character and story universe in Comic Lab.');
@@ -63,18 +64,16 @@ export default function Home() {
             <div className="absolute inset-0 opacity-30" aria-hidden style={{ backgroundImage: 'radial-gradient(#bb865b 1px, transparent 1px)', backgroundSize: '12px 12px' }} />
             <div className="relative flex h-full min-h-[inherit] flex-col p-5 md:p-9">
               <span className="self-start rounded-lg bg-[#da8051] px-3 py-2 font-mono text-xs md:text-sm font-bold tracking-[0.12em] text-[#211622]" data-testid="label-app-comic-lab">APP 3 — COMIC LAB</span>
-              <svg viewBox="0 0 280 190" role="img" aria-label="Original illustrated character specimens: a masked hero and a small horned monster" className="mx-auto my-5 w-full max-w-[270px] h-[130px] md:h-[190px]">
-                <path d="M30 178Q18 112 60 55L94 75 120 36 159 96 156 178Z" fill="#50406c" stroke="#ac93c4" strokeWidth="2" />
-                <path d="M40 65 26 26 69 53M97 54 123 22 116 77" fill="#da8051" stroke="#f3b078" strokeWidth="2" />
-                <ellipse cx="76" cy="101" rx="47" ry="49" fill="#a0ac89" />
-                <ellipse cx="62" cy="99" rx="7" ry="10" fill="#211622" /><ellipse cx="91" cy="99" rx="7" ry="10" fill="#211622" />
-                <path d="M56 125Q76 139 98 123" fill="none" stroke="#211622" strokeWidth="3" strokeLinecap="round" />
-                <path d="M152 178 153 113Q149 77 195 62L232 103 245 178" fill="#a15e49" stroke="#e1a27e" strokeWidth="2" />
-                <path d="M163 67Q162 20 199 24T234 72L224 111Q196 141 172 109Z" fill="#ddc4a0" stroke="#f1d9b6" strokeWidth="2" />
-                <path d="m164 65 33 12 38-13-12 34-24-8-26 9Z" fill="#38344b" />
-                <path d="m178 78 11 3m19 0 11-3M188 110l18-1" stroke="#ffcb83" strokeWidth="3" />
-                <path d="m144 162 19-28 9 44m44-39 16 39" fill="#38344b" stroke="#d4936c" strokeWidth="2" />
-              </svg>
+              <img
+                src={`${import.meta.env.BASE_URL}images/comic-lab-studio.webp`}
+                alt="Illustrative studio artwork: an open graphic novel with detailed character panels and concept sketches beside a drawing pen."
+                width={720}
+                height={720}
+                loading="lazy"
+                decoding="async"
+                className="my-5 w-full h-[190px] md:h-[220px] rounded-xl border border-[#da8051]/40 object-cover object-[50%_55%]"
+                data-testid="img-home-comic-lab"
+              />
               <div className="mt-auto">
                 <p className="font-display text-[3.1rem] md:text-[4.7rem] leading-[0.95] tracking-tight">Comic <span className="text-[#efa874]">Lab</span></p>
                 <p className="mt-3 text-sm md:text-lg text-[#dbcdde]">Create original characters. Turn their stories into illustrated comic books you can read and keep.</p>
@@ -85,6 +84,7 @@ export default function Home() {
           </a>
         </div>
       </section>
+      <EngineShowcase />
     </div>
   );
 }
