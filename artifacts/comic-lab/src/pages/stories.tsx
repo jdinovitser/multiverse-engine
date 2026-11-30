@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { Feather, Save, Trash2, X, BookOpenCheck } from 'lucide-react';
 import { useLab } from '@/hooks/use-lab';
@@ -6,6 +6,7 @@ import { STORY_TYPES, type Story, type StoryInput } from '@/lib/models';
 import { generateStory } from '@/lib/engine';
 import { upsertItem } from '@/lib/storage';
 import { useSeo, PageHeader, Field, TextInput, TextArea, Select, Notice, EmptyState, NavLinkBtn, errMsg, fmtDate, useUnsavedWarning } from '@/components/kit';
+import { CreationBar } from '@/components/creation-bar';
 
 const PROMPTS = ['What happens next?', 'Introduce a new enemy.', 'Write the story of how these two characters first met.', 'Reveal a secret from their past.', 'Create an unexpected redemption arc.', 'Write the first chapter of their adventure.', 'Introduce a mysterious new character.', 'What happens when these two teams collide?', 'Create a new challenge for this character.', 'Write an alternate version of their origin.', 'Give this character a surprising new ally.'];
 
@@ -18,26 +19,30 @@ export default function Stories() {
     characterIds: qs.get('character') ? [qs.get('character')!] : [], teamIds: qs.get('team') ? [qs.get('team')!] : [] }));
   const [preview, setPreview] = useState<Story | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const previewRef = useRef<HTMLElement>(null);
   useUnsavedWarning(!!preview);
   const tog = (k: 'characterIds' | 'teamIds', id: string) => setInput((p) => ({ ...p, [k]: p[k].includes(id) ? p[k].filter((x) => x !== id) : [...p[k], id] }));
   const generate = () => {
     if (!input.title.trim()) return setErr('Give the story a title.');
     const teamHasMembers = data.teams.some((t) => input.teamIds.includes(t.id) && t.members.length > 0);
     if (!input.characterIds.length && !teamHasMembers) return setErr('Choose at least one character, or a team that has members.');
-    try { setPreview(generateStory(input, data.characters, data.teams, data.universe.relationships, Date.now())); setErr(null); } catch (e) { setErr(errMsg(e)); }
+    try {
+      setPreview(generateStory(input, data.characters, data.teams, data.universe.relationships, Date.now())); setErr(null);
+      requestAnimationFrame(() => previewRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' }));
+    } catch (e) { setErr(errMsg(e)); }
   };
   const save = () => { if (!preview) return; const s = preview; if (commit((d) => ({ ...d, stories: upsertItem(d.stories, s) }))) { setPreview(null); navigate(`/stories/${s.id}`); } else setErr('Saving failed. The draft is still here.'); };
   const del = (s: Story) => { if (!window.confirm(`Delete "${s.title}" and all its chapters? Characters, teams and other stories are not affected.`)) return; if (!commit((d) => ({ ...d, stories: d.stories.filter((x) => x.id !== s.id) }))) setErr('Delete failed. The story is still saved.'); };
 
   return (
-    <div>
+    <div className="creation-workspace">
       <PageHeader eyebrow="Story studio" title="Continue the adventure.">Choose who is involved, set the tone, and get a first chapter. Come back any time to write the next. Chapters are assembled from curated templates using your cast's dossiers. Special instructions are only matched against recognised keywords; they are not read the way a person would read them.</PageHeader>
       {data.characters.length === 0 ? (
         <EmptyState title="Stories need a cast" action={<NavLinkBtn href="/create" primary>Create a character</NavLinkBtn>}>Save a character first, then return here to write their story.</EmptyState>
       ) : (
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div>
-            <form className="panel space-y-5 p-5 md:p-6" onSubmit={(e) => { e.preventDefault(); generate(); }} aria-label="New story">
+            <form id="story-form" className="panel space-y-5 p-5 md:p-6" onSubmit={(e) => { e.preventDefault(); generate(); }} aria-label="New story">
               <Field label="Story title (required)" id="s-title"><TextInput id="s-title" value={input.title} onChange={(e) => setInput({ ...input, title: e.target.value })} data-testid="input-story-title" /></Field>
               <div className="grid gap-4 sm:grid-cols-3">
                 <Field label="Story type" id="s-type"><Select id="s-type" value={input.type} onChange={(e) => setInput({ ...input, type: e.target.value })} data-testid="select-story-type">{STORY_TYPES.map((t) => <option key={t}>{t}</option>)}</Select></Field>
@@ -52,10 +57,10 @@ export default function Stories() {
               <Field label="Special instructions" id="s-ins"><TextArea id="s-ins" rows={3} value={input.instructions} onChange={(e) => setInput({ ...input, instructions: e.target.value })} data-testid="input-instructions" /></Field>
               <div><p className="field-label">Need a prompt?</p><div className="flex flex-wrap gap-1.5">{PROMPTS.map((p) => <button type="button" key={p} className="chip cursor-pointer hover:bg-[hsl(268_50%_30%/.4)]" onClick={() => setInput({ ...input, instructions: p })}>{p}</button>)}</div></div>
               {err && <Notice>{err}</Notice>}
-              <button type="submit" className="btn btn-primary" data-testid="button-generate-story"><Feather className="h-4 w-4" />{preview ? 'Write a different first chapter' : 'Write chapter one'}</button>
+              <button type="submit" className="btn btn-primary" data-testid="button-generate-story"><Feather className="h-4 w-4" />{preview ? 'Recreate story preview' : 'Create story'}</button>
             </form>
             {preview && (
-              <article className="panel panel-ink rise mt-8 p-6 md:p-8" aria-live="polite">
+              <article ref={previewRef} className="panel panel-ink rise mt-8 scroll-mt-28 p-6 md:p-8" aria-live="polite">
                 <p className="eyebrow">Unsaved draft · {preview.type}</p>
                 <h2 className="display mt-2 text-3xl font-extrabold">{preview.title}</h2>
                 {preview.chapters.map((ch) => <div key={ch.id} className="mt-6"><h3 className="display text-xl font-bold">{ch.title}</h3><p className="prose-lab mt-3">{ch.body}</p></div>)}
@@ -76,6 +81,7 @@ export default function Stories() {
           </aside>
         </div>
       )}
+      {data.characters.length > 0 && <CreationBar form="story-form" label={preview ? 'Recreate story preview' : 'Create story'} error={err} />}
     </div>
   );
 }

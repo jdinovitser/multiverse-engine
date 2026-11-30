@@ -399,6 +399,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn-primary{background:hsl(var(--orange));color:hsl(var(--ink));border-color:hsl(22 90% 40%);box-shadow:3px 3px 0 hsl(22 80% 22%)}
 .btn-primary:hover:not(:disabled){border-color:hsl(22 90% 40%);background:hsl(24 92% 62%)}
+.creation-workspace{padding-bottom:9rem}
+.creation-bar{position:fixed;inset:auto 0 0;z-index:45;border-top:1px solid hsl(var(--orange)/.5);background:hsl(262 28% 8%/.97);padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 28px #0004}
+.creation-bar__inner{max-width:76rem;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+@media(max-width:639px){.creation-bar__inner{flex-direction:column;align-items:stretch;gap:.45rem}.creation-bar__inner p{text-align:center}.creation-bar__inner .btn{width:100%}}
 .btn-violet{background:hsl(268 50% 30%);border-color:hsl(268 60% 50%);color:hsl(268 100% 94%)}
 .btn-ghost{background:transparent;border-color:transparent}
 .btn-ghost:hover:not(:disabled){background:hsl(262 20% 16%)}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useLocation } from 'wouter';
 import { Swords, Save, BookOpen, Trash2, X } from 'lucide-react';
 import { useLab } from '@/hooks/use-lab';
@@ -6,6 +6,7 @@ import { SCENARIOS, MATCHUP_SECTIONS, type Matchup, type MatchupInput } from '@/
 import { generateMatchup, matchupToStory } from '@/lib/engine';
 import { upsertItem } from '@/lib/storage';
 import { useSeo, PageHeader, Field, TextInput, Select, Notice, EmptyState, NavLinkBtn, errMsg, fmtDate } from '@/components/kit';
+import { CreationBar } from '@/components/creation-bar';
 
 const LABELS: Record<(typeof MATCHUP_SECTIONS)[number], string> = {
   setup: 'The setup', personalities: 'The personalities', advantages: 'The advantages', vulnerabilities: 'The vulnerabilities',
@@ -39,12 +40,16 @@ export default function Matchups() {
   const [viewing, setViewing] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
   const pool = input.participantType === 'characters' ? data.characters : data.teams;
   const enough = pool.length >= 2;
 
   const generate = () => {
     if (!input.leftId || !input.rightId || input.leftId === input.rightId) return setErr('Choose two different participants.');
-    try { setPreview(generateMatchup(input, data.characters, data.teams, data.universe.relationships)); setErr(null); setViewing(null); setOk(null); }
+    try {
+      setPreview(generateMatchup(input, data.characters, data.teams, data.universe.relationships)); setErr(null); setViewing(null); setOk(null);
+      requestAnimationFrame(() => previewRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' }));
+    }
     catch (e) { setErr(errMsg(e)); }
   };
   const saveReport = () => { if (!preview) return; if (commit((d) => ({ ...d, matchups: upsertItem(d.matchups, preview) }))) setOk('Matchup report saved.'); else setErr('Saving failed. The report is still on screen.'); };
@@ -60,13 +65,13 @@ export default function Matchups() {
   const isSaved = !!shown && data.matchups.some((m) => m.id === shown.id);
 
   return (
-    <div>
+    <div className="creation-workspace">
       <PageHeader eyebrow="Who would win?" title="Two sides. One encounter.">
         Not a fighting game. Pick two characters or two teams, a scenario and a place, and the lab writes what happens, from first glance to verdict.
       </PageHeader>
       <div className="grid gap-8 lg:grid-cols-[340px_minmax(0,1fr)]">
         <aside className="space-y-6">
-          <form className="panel space-y-4 p-5" onSubmit={(e) => { e.preventDefault(); generate(); }} aria-label="Matchup setup">
+          <form id="encounter-form" className="panel space-y-4 p-5" onSubmit={(e) => { e.preventDefault(); generate(); }} aria-label="Matchup setup">
             <div role="radiogroup" aria-label="Participant type" className="grid grid-cols-2 gap-1 rounded-lg border border-border p-1">
               {(['characters', 'teams'] as const).map((t) => (
                 <button type="button" role="radio" aria-checked={input.participantType === t} key={t} onClick={() => { setInput({ ...input, participantType: t, leftId: '', rightId: '' }); setErr(null); }}
@@ -81,7 +86,7 @@ export default function Matchups() {
               <Field label="Scenario" id="m-scen"><Select id="m-scen" value={input.scenario} onChange={(e) => setInput({ ...input, scenario: e.target.value })} data-testid="select-scenario">{SCENARIOS.map((s) => <option key={s}>{s}</option>)}</Select></Field>
               <Field label="Environment (optional)" id="m-env"><TextInput id="m-env" value={input.environment} onChange={(e) => setInput({ ...input, environment: e.target.value })} placeholder="A flooded library at midnight" /></Field>
               {err && <Notice>{err}</Notice>}
-              <button type="submit" className="btn btn-primary w-full" data-testid="button-generate-matchup"><Swords className="h-4 w-4" />{preview ? 'Write a new encounter' : 'Write the encounter'}</button>
+              <button type="submit" className="btn btn-primary w-full" data-testid="button-generate-matchup"><Swords className="h-4 w-4" />{preview ? 'Recreate encounter preview' : 'Create encounter'}</button>
             </>)}
             {!enough && <NavLinkBtn href={input.participantType === 'characters' ? '/create' : '/teams'}>{input.participantType === 'characters' ? 'Create a character' : 'Go to Team Builder'}</NavLinkBtn>}
           </form>
@@ -92,7 +97,7 @@ export default function Matchups() {
                 <p className="font-semibold">{m.leftName} vs {m.rightName}</p><p className="text-xs text-muted-foreground">{m.scenario} · {fmtDate(m.createdAt)}</p></button></li>))}</ul>
           </section>
         </aside>
-        <div aria-live="polite">
+        <div ref={previewRef} className="scroll-mt-28" aria-live="polite">
           {ok && <div className="mb-4"><Notice kind="ok">{ok}</Notice></div>}
           {shown ? (
             <div className="rise">
@@ -113,6 +118,7 @@ export default function Matchups() {
           )}
         </div>
       </div>
+      {enough && <CreationBar form="encounter-form" label={preview ? 'Recreate encounter preview' : 'Create encounter'} error={err} />}
     </div>
   );
 }

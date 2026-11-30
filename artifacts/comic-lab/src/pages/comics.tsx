@@ -14,6 +14,7 @@ import { sampleBook, samplePanels } from '@/components/comic-sample';
 import { PageStepper } from '@/components/comic-page-stepper';
 import { ComicCastPicker } from '@/components/comic-cast-picker';
 import { initialComicCastSelection, selectedComicCastIds } from '@/lib/comic-selection';
+import { CreationBar } from '@/components/creation-bar';
 
 export function StylePicker({ value, onChange }: { value: ArtStyle; onChange: (s: ArtStyle) => void }) {
   return (
@@ -82,13 +83,13 @@ export default function Comics() {
   const tooMany = !story && selectedCount > 8;
 
   return (
-    <div>
+    <div className="creation-workspace">
       <PageHeader eyebrow="Comic Studio" title={story ? <>Turn <span style={{ color: 'hsl(var(--orange))' }}>{story.title}</span> into a comic</> : <>Make a comic <span style={{ color: 'hsl(var(--orange))' }}>tonight</span>.</>}>
         One odd idea in, a drawn and lettered comic book out: cover, pages, panels, speech balloons. Artwork is drawn locally in your browser—no AI image requests, paid image services, or per-redraw image charges.
       </PageHeader>
       {missingStory && <div className="mb-6"><Notice kind="info">That story is no longer saved. You can still start a fresh comic below.</Notice></div>}
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,.65fr)]">
-        <form className="panel panel-ink space-y-6 p-5 md:p-7" onSubmit={e => { e.preventDefault(); generate(); }} data-testid="form-create-comic">
+        <form id="comic-form" className="panel panel-ink space-y-6 p-5 md:p-7" onSubmit={e => { e.preventDefault(); generate(); }} data-testid="form-create-comic">
           {story ? (
             <div className="rounded-lg border border-border p-4 text-sm"><p className="eyebrow">Source story</p><p className="mt-1 font-semibold">{story.title}</p><p className="text-muted-foreground">{story.chapters.length} chapter{story.chapters.length === 1 ? '' : 's'}. Your story stays exactly as it is; the comic is a separate book.</p><p className="mt-2">Cast: {story.cast.map(c => c.name).join(', ')}.</p><p className="mt-1 text-muted-foreground">This adaptation keeps the story's original cast. <Link href="/comics" className="underline">Start a new comic</Link> to choose different characters or teams.</p></div>
           ) : (<>
@@ -115,7 +116,7 @@ export default function Comics() {
           )}
           {noCast && <Notice kind="info">Pick at least one saved character or team, or keep the starter cast on.</Notice>}
           {err && <Notice>{err}</Notice>}
-          <button type="submit" className="btn btn-primary !min-h-12 w-full text-base sm:w-auto sm:!px-8" disabled={noCast || tooMany} data-testid="button-generate-comic"><Wand2 className="h-5 w-5" />{preview ? 'Draw it again' : 'Draw my comic'}</button>
+          <button type="submit" className="btn btn-primary !min-h-12 w-full text-base sm:w-auto sm:!px-8" disabled={noCast || tooMany} data-testid="button-generate-comic"><Wand2 className="h-5 w-5" />{preview ? 'Recreate comic preview' : 'Create comic book'}</button>
         </form>
         <aside aria-label="Saved comics" data-testid="list-comics">
           <h2 className="eyebrow mb-3">{library.length} saved comic{library.length === 1 ? '' : 's'}</h2>
@@ -155,8 +156,10 @@ export default function Comics() {
         </section>
       )}
       {!preview && library.length === 0 && !story && (
-        <div className="mt-12"><EmptyState title="Not sure what to make?" action={<Link href="/inspiration" className="btn" data-testid="link-ideas">Browse starting points</Link>}>Try: a retired villain opens a bakery, and the heroes keep ordering. Type it in, choose a style, press draw.</EmptyState></div>
+        <div className="mt-12"><EmptyState title="Not sure what to make?" action={<Link href="/inspiration" className="btn" data-testid="link-ideas">Browse starting points</Link>}>Try: a retired villain opens a bakery, and the heroes keep ordering. Type it in, choose a style, press Create comic book.</EmptyState></div>
       )}
+      <CreationBar form="comic-form" label={preview ? 'Recreate comic preview' : 'Create comic book'} disabled={noCast || tooMany} error={err}
+        hint={noCast ? 'Choose a character or team, or turn on the starter cast.' : tooMany ? 'Choose up to eight characters, including team members.' : undefined} />
     </div>
   );
 }

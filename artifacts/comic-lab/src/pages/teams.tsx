@@ -7,6 +7,7 @@ import { generateTeam } from '@/lib/engine';
 import { upsertItem, removeTeam } from '@/lib/storage';
 import { useSeo, PageHeader, Field, TextInput, TextArea, Select, Notice, EmptyState, NavLinkBtn, errMsg, fmtDate, useUnsavedWarning } from '@/components/kit';
 import { Sigil } from '@/components/sigil';
+import { CreationBar } from '@/components/creation-bar';
 
 const PROFILE: [keyof Team, string][] = [['origin', 'Team origin'], ['strengths', 'Strengths'], ['weaknesses', 'Weaknesses'], ['chemistry', 'Chemistry'], ['conflicts', 'Conflicts']];
 
@@ -53,7 +54,7 @@ export default function Teams() {
   };
 
   return (
-    <div>
+    <div className={draft ? 'creation-workspace' : undefined}>
       <PageHeader eyebrow="Team builder" title="Assemble your team." actions={<button className="btn btn-primary" disabled={!data.characters.length} onClick={startNew} data-testid="button-new-team"><Plus className="h-4 w-4" />New team</button>}>
         Pick members from your library, crown a leader, give everyone a role. The lab works out the history, chemistry and inevitable arguments.
       </PageHeader>
@@ -74,7 +75,7 @@ export default function Teams() {
           <div>
             {draft ? (
               <div className="space-y-6">
-                <section className="panel rise space-y-4 p-5 md:p-6">
+                <form id="team-form" className="panel rise space-y-4 p-5 md:p-6" onSubmit={(e) => { e.preventDefault(); generate(); }}>
                   <h2 className="display text-2xl font-bold">{draft.base ? `Edit ${draft.base.name}` : 'New team'}</h2>
                   <Field label="Team name (required)" id="t-name"><TextInput id="t-name" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} data-testid="input-team-name" /></Field>
                   <Field label="Description" id="t-desc"><TextArea id="t-desc" rows={3} value={draft.description} onChange={(e) => setDraft({ ...draft, description: e.target.value })} /></Field>
@@ -92,12 +93,12 @@ export default function Teams() {
                   </fieldset>
                   {err && <Notice>{err}</Notice>}
                   <div className="flex flex-wrap gap-2 border-t border-border/60 pt-4">
-                    <button className="btn btn-violet" onClick={generate} data-testid="button-generate-team"><Wand2 className="h-4 w-4" />{gen ? 'Regenerate profile' : 'Generate team profile'}</button>
-                    <button className="btn btn-primary" disabled={!gen} onClick={save} data-testid="button-save-team"><Save className="h-4 w-4" />Save team</button>
-                    <button className="btn btn-ghost" onClick={() => { setDraft(null); setGen(null); }}><X className="h-4 w-4" />Cancel</button>
+                    <button type="submit" className="btn btn-primary" data-testid="button-generate-team"><Wand2 className="h-4 w-4" />{gen ? 'Recreate team profile' : 'Create team profile'}</button>
+                    <button type="button" className="btn" disabled={!gen} onClick={save} data-testid="button-save-team"><Save className="h-4 w-4" />Save team</button>
+                    <button type="button" className="btn btn-ghost" onClick={() => { setDraft(null); setGen(null); }}><X className="h-4 w-4" />Cancel</button>
                   </div>
-                  {!gen && <p className="text-xs text-muted-foreground">Generate a profile first, then edit any part of it before saving.</p>}
-                </section>
+                  {!gen && <p className="text-xs text-muted-foreground">Create a team profile first, then edit any part of it before saving.</p>}
+                </form>
                 {gen && (
                   <section className="panel rise space-y-4 p-5 md:p-6" aria-label="Editable team profile">
                     <h2 className="display text-2xl font-bold">Team profile <span className="text-sm font-normal text-muted-foreground">(editable)</span></h2>
@@ -138,6 +139,7 @@ export default function Teams() {
           </div>
         </div>
       )}
+      {draft && data.characters.length > 0 && <CreationBar form="team-form" label={gen ? 'Recreate team profile' : 'Create team profile'} error={err} />}
     </div>
   );
 }

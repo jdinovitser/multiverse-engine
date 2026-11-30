@@ -19,7 +19,9 @@ describe('Real comic rendering and portable exports', () => {
   it('keeps every comic interaction local, with no image API, network client or integration credentials', () => {
     const root = fileURLToPath(new URL('../', import.meta.url));
     const roots = ['lib/comic-engine.ts', 'lib/comic-export.ts', 'components/comic-book.tsx', 'pages/comics.tsx', 'pages/comic-reader.tsx'];
-    const allowed = new Set(['react', 'react-dom/server', 'wouter', 'lucide-react', 'zod', 'clsx', 'tailwind-merge']);
+    // react-dom is the already-installed browser renderer; createPortal mounts
+    // the local Create control outside route transforms. It adds no provider or network client.
+    const allowed = new Set(['react', 'react-dom', 'react-dom/server', 'wouter', 'lucide-react', 'zod', 'clsx', 'tailwind-merge']);
     const seen = new Set<string>();
     const audit = (path: string) => {
       if (seen.has(path)) return;

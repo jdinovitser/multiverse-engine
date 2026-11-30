@@ -8,6 +8,7 @@ import { putCharacter } from '@/lib/storage';
 import { useSeo, PageHeader, Field, TextInput, TextArea, Select, Notice, CategoryChip, errMsg, useUnsavedWarning } from '@/components/kit';
 import { DossierSections } from '@/components/dossier';
 import { Sigil } from '@/components/sigil';
+import { CreationBar } from '@/components/creation-bar';
 
 const OPTIONAL: [keyof CharacterInput, string, string][] = [
   ['species', 'Species or type', 'e.g. moth-folk, retired comet'], ['personality', 'Personality', 'e.g. polite, chronically suspicious'],
@@ -69,13 +70,13 @@ export default function Create() {
   };
 
   return (
-    <div>
+    <div className="creation-workspace">
       <PageHeader eyebrow="Character studio" title="Bring someone strange to life.">
-        Start with a short concept. Preview and edit the dossier, then save your character. Built-in templates use keywords—not AI or open-ended language understanding.
+        Enter a concept, press Create character, then review and save the result. Optional details are not required. Built-in templates use keywords—not AI or open-ended language understanding.
       </PageHeader>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <form className="panel space-y-5 p-5 md:p-7" onSubmit={(e) => { e.preventDefault(); generate(); }} aria-label="Character inputs">
+        <form id="character-form" className="panel space-y-5 p-5 md:p-7" onSubmit={(e) => { e.preventDefault(); generate(); }} aria-label="Character inputs">
           {note && <Notice kind="info">{note}</Notice>}
           <div className="grid gap-5 md:grid-cols-2">
             <Field label="Character name (optional)" id="name"><TextInput id="name" value={input.name} onChange={(e) => set('name', e.target.value)} placeholder="Leave blank and the lab will name them" data-testid="input-name" /></Field>
@@ -108,7 +109,7 @@ export default function Create() {
           </div>
           {error && <Notice>{error}</Notice>}
           <div className="flex flex-wrap gap-3 border-t border-border/60 pt-5">
-            <button type="submit" className="btn btn-primary" data-testid="button-generate"><Wand2 className="h-4 w-4" />{preview ? 'Generate a new dossier' : 'Generate dossier'}</button>
+            <button type="submit" className="btn btn-primary" data-testid="button-generate"><Wand2 className="h-4 w-4" />{preview ? 'Recreate character preview' : 'Create character'}</button>
             <button type="button" className="btn" onClick={surprise} data-testid="button-surprise"><Shuffle className="h-4 w-4" />Surprise me</button>
             <button type="button" className="btn btn-ghost" onClick={() => { if (window.confirm('Clear every field and the unsaved dossier?')) { setInput(emptyInput()); setPreview(null); setGenInput(null); setCustomCat(false); setError(null); } }} data-testid="button-reset"><RotateCcw className="h-4 w-4" />Start over</button>
           </div>
@@ -131,13 +132,14 @@ export default function Create() {
               <p className="mt-1 text-muted-foreground">{preview.alias}</p>
               {preview.quote && <p className="prose-lab mt-3 italic">"{preview.quote}"</p>}
             </div>
-            <button className="btn btn-primary !min-h-12" disabled={stale} onClick={save} data-testid="button-save-character"><Save className="h-4 w-4" />Create character</button>
+            <button className="btn btn-primary !min-h-12" disabled={stale} onClick={save} data-testid="button-save-character"><Save className="h-4 w-4" />Save character</button>
           </div>
-          {stale && <div className="mb-4"><Notice kind="info">Inputs changed since this dossier was written. Generate again to apply them. Create character is paused so an out-of-date dossier is not saved.</Notice></div>}
+          {stale && <div className="mb-4"><Notice kind="info">Your form changed. Press Recreate character preview to use the latest entries before saving.</Notice></div>}
           <DossierSections character={preview} onSave={onSave} onRegenerate={onRegen} />
-          <div className="mt-6 flex justify-end"><button className="btn btn-primary" disabled={stale} onClick={save}><Save className="h-4 w-4" />Create character</button></div>
+          <div className="mt-6 flex justify-end"><button className="btn btn-primary" disabled={stale} onClick={save}><Save className="h-4 w-4" />Save character</button></div>
         </div>
       )}
+      <CreationBar form="character-form" label={preview ? 'Recreate character preview' : 'Create character'} error={error} />
     </div>
   );
 }

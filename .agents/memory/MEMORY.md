@@ -1,3 +1,4 @@
 - [App Storage SDK compatibility](storage-sdk-compatibility.md) — preserve the template's compatible SDK family; newer storage/auth majors broke the sidecar client.
 - [Atomic session actions](atomic-session-actions.md) — add content and reset its input in one update; a stale second snapshot can silently erase the new content.
 - [Bundle splitting tradeoffs](bundle-splitting.md) — prefer demand-based feature boundaries over forced vendor groups; compare startup dependency closures, not just entry files.
+- [Fixed controls and page motion](fixed-controls-and-page-motion.md) — mount viewport controls outside animated route containers; verify the first phone viewport.
