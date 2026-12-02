@@ -28,19 +28,43 @@ selects the built-in strategy, validates three complete results, and scores them
 Session operations add branching, mutation, comparison and checkpoints.
 Fixed seeds reproduce generation; session identifiers/timestamps are not fixed.
 
-Both real applications already use this implementation, but its current mode
-selection is closed. Adding an unrelated strategy currently requires core changes.
-This is a documented limitation, not an unrestricted plugin system.
+The legacy `GenerationStrategy` contract above still exists and is wrapped by the
+strategy runner described below.
 
-## Remaining Kiro implementation
+## Extension contract (`@workspace/possibility-engine/core`)
 
-The approved design is an additive, typed, browser-independent core/strategy
-entry, with existing APIs and saved mode values kept compatible. A runnable
-writing-warmup CLI consumer must prove unrelated strategy reuse without importing
-either app, requiring services, or pretending to use a built-in mode.
+The browser-independent entry. It imports nothing but `random.ts`.
 
-These features must not be described as delivered until their implementation
-and tests exist. See root `.kiro/specs/skeleton-foundation/`.
+| The engine provides | You provide |
+| --- | --- |
+| `runStrategy`: parse, seed, generate, validate, finalize | `id`, `parseInput`, `generate` |
+| Seeded context: `rng`, `pick`, `hash`, `seed` | Your input and output types |
+| Seed from an explicit option, `deriveSeed`, or a stable hash of the input | Optional `deriveSeed`, `validateOutput`, `finalize` |
+| `StrategyError` with a `code` | Strategy-specific messages |
+| `createStrategyRegistry` | Which strategies to register |
+
+```ts
+import { defineStrategy, runStrategy, valid, invalid } from '@workspace/possibility-engine/core';
+
+const coinFlips = defineStrategy<{ flips: number }, boolean[]>({
+  id: 'coin-flips',
+  parseInput: raw => Number.isInteger((raw as any)?.flips) ? valid({ flips: (raw as any).flips }) : invalid('flips must be a whole number.'),
+  generate: ({ flips }, context) => Array.from({ length: flips }, () => context.rng() < 0.5),
+});
+runStrategy(coinFlips, { flips: 5 }, { seed: 1 }).output; // same seed, same flips
+```
+
+Failure codes: `invalid-strategy`, `unknown-strategy`, `invalid-input`, `invalid-output`,
+`generation-failed`. A complete example with a CLI is in `examples/engine-starter`.
+
+The two shipped strategies are available as `builtInStrategies['what-if']` and
+`builtInStrategies['make-it-weird']` (ids equal the persisted `Mode`), or together in
+`createBuiltInRegistry()`. `generatePossibilities` runs them through `runStrategy` and
+returns exactly what it did before; `skeleton-baseline.test.ts` pins this with hashes.
+
+Limits: branching, mutation, combination and sessions still work on `Possibility`
+records. The optional Mad Scientist Lab generator does not use the runner yet.
+Consumer strategies are not persisted modes and are not saved as sessions.
 
 Browser storage is optional behavior in `storage.ts`. The legacy barrel still
 re-exports it; the future core entry must not transitively import that adapter.

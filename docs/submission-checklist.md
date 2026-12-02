@@ -14,8 +14,8 @@ Deadline rechecked December 2: **December 4, 2026 at 5:00 p.m. Eastern**.
 
 ## Required before declaring Skeleton Crew ready
 
-- [ ] Generic strategy interface and working unrelated starter are implemented/tested.
-- [ ] Meaningful actual Kiro implementation is verified and attributed honestly.
+- [x] Generic strategy interface and working unrelated starter are implemented and tested offline (engine, core, starter). Clean-install run, builds and browser checks still need Replit.
+- [ ] Meaningful actual Kiro implementation is verified and attributed honestly. Implemented and recorded in `development-provenance.md`; review and merge pending.
 - [ ] Creation history and any pre-period material are disclosed accurately.
 - [ ] All preservation checks pass; actual results are recorded.
 - [x] Redacted review of reachable Git history/current text found no credential-pattern matches.

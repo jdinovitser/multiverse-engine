@@ -35,6 +35,7 @@ for (const [name, other] of [['what-if', 'make-it-weird'], ['make-it-weird', 'wh
     assert.ok(!files.has(resolve(root, 'src/main.tsx')));
     assert.ok(![...files].some(file => file.startsWith(resolve(root, 'apps', other) + sep)));
     assert.ok(files.has(resolve(root, '../../packages/possibility-engine/index.ts')));
+    assert.ok(files.has(resolve(root, '../../packages/possibility-engine/core.ts')), 'The shared strategy core must be part of this application\'s graph.');
   });
   test(`${name} owns its HTML and bootstrap and is emitted by the same build`, () => {
     const html = readFileSync(resolve(root, 'apps', name, 'index.html'), 'utf8');

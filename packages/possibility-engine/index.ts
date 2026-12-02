@@ -2,10 +2,13 @@ export * from './types';
 export { whatIfStrategy, makeItWeirdStrategy } from './strategies';
 export { categories } from './knowledge';
 export * from './storage';
-import type { BranchRequest, CombineRequest, ComparisonResult, EngineContext, EngineInput, ExplorationSession, MutationRequest, Possibility, PossibilitySet } from './types';
+export { defineStrategy, runStrategy, createStrategyRegistry, StrategyError } from './core';
+export type { StrategyDefinition, StrategyContext, StrategyRegistry, StrategyRun, StrategyErrorCode, RunOptions, Validation } from './core';
+import type { BranchRequest, CombineRequest, ComparisonResult, EngineContext, EngineInput, ExplorationSession, GenerationStrategy, MutationRequest, Possibility, PossibilitySet } from './types';
 import { creativeDomains, worlds } from './knowledge';
 import { hash, pick, random } from './random';
 import { whatIfStrategy, makeItWeirdStrategy } from './strategies';
+import { createStrategyRegistry, defineStrategy, invalid, runStrategy, valid, type StrategyDefinition, type StrategyRegistry } from './core';
 import { combineWeirdIdeas, hasObjectIdeas, varyWeirdIdea } from './weird-ideas';
 
 export function normalizeInput(text:string):string { return text.normalize('NFKC').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim(); }
@@ -42,20 +45,59 @@ export function calculateSurprise(value:Possibility|Possibility[]):number {
 export function validateResult(p:Possibility):boolean {
   return ['id','title','description','changed','dailyLife','society','twist'].every(k=>typeof p[k as keyof Possibility]==='string'&&String(p[k as keyof Possibility]).length>0)&&p.features.length>=3;
 }
+const UNMAPPED_NOTICE:Record<EngineInput['mode'],string>={
+  'make-it-weird':'These ideas use simple object-based templates, not AI. For more specific results, try an umbrella, a mug, a houseplant or a printer.',
+  'what-if':'This topic is outside the curated knowledge library. These are broad speculative frameworks based on your premise, not a detailed simulation or factual prediction.'
+};
+/**
+ * Adapts a legacy mode strategy to the generic core contract. Normalization,
+ * validation order, error messages, seed derivation and result shape are the
+ * ones generatePossibilities always had, so fixed-seed output is unchanged.
+ */
+function builtInStrategy(mode:EngineInput['mode'],strategy:GenerationStrategy):StrategyDefinition<EngineInput,PossibilitySet> {
+  return defineStrategy<EngineInput,PossibilitySet>({
+    id:mode,
+    parseInput(raw) {
+      const candidate=(raw&&typeof raw==='object'?raw:{}) as Partial<EngineInput>;
+      const input={...candidate,text:normalizeInput(typeof candidate.text==='string'?candidate.text:'')} as EngineInput;
+      const validation=validateInput(input.text,input.mode);
+      if(!validation.valid)return invalid(validation.error!);
+      if(input.mode!==mode)return invalid('Choose an experience before generating.');
+      if(input.weirdness!==undefined&&![1,2,3].includes(input.weirdness))return invalid('Choose one of the three weirdness levels.');
+      return valid(input);
+    },
+    deriveSeed(input) {
+      const {constraints}=processContext(input);
+      return Number.isFinite(input.seed)?input.seed!>>>0:hash(`${input.text.toLowerCase()}:${input.mode}:${input.weirdness??2}:${constraints.join('|')}`);
+    },
+    generate(input,{seed}) {
+      const context=processContext(input);
+      return {possibilities:strategy.generate(input,context,seed),seed,diversity:0,surprise:0,classification:context.classification,keywords:context.keywords};
+    },
+    validateOutput:set=>set.possibilities.length===3&&set.possibilities.every(validateResult)?null:'The engine could not construct a complete possibility set. Try a more specific premise.',
+    finalize({possibilities,seed,classification,keywords},_context,input) {
+      const diversity=calculateDiversity(possibilities);
+      possibilities.forEach(p=>p.score.diversity=diversity);
+      return {possibilities,seed,diversity,surprise:calculateSurprise(possibilities),classification,keywords,...(classification==='unmapped'?{notice:UNMAPPED_NOTICE[input.mode]}:{})};
+    }
+  });
+}
+/** The two shipped strategies, keyed by their persisted mode value. */
+export const builtInStrategies:Readonly<Record<EngineInput['mode'],StrategyDefinition<EngineInput,PossibilitySet>>>=Object.freeze({
+  'what-if':builtInStrategy('what-if',whatIfStrategy),
+  'make-it-weird':builtInStrategy('make-it-weird',makeItWeirdStrategy)
+});
+/** A registry holding the two shipped strategies. Applications may register more. */
+export function createBuiltInRegistry():StrategyRegistry {
+  return createStrategyRegistry([builtInStrategies['what-if'],builtInStrategies['make-it-weird']]);
+}
 export function generatePossibilities(raw:EngineInput):PossibilitySet {
-  const input={...raw,text:normalizeInput(raw.text)};
-  const validation=validateInput(input.text,input.mode);
-  if(!validation.valid)throw new Error(validation.error);
-  if(input.mode!=='what-if'&&input.mode!=='make-it-weird')throw new Error('Choose an experience before generating.');
-  if(input.weirdness!==undefined&&![1,2,3].includes(input.weirdness))throw new Error('Choose one of the three weirdness levels.');
-  const context=processContext(input);
-  const seed=Number.isFinite(input.seed)?input.seed!>>>0:hash(`${input.text.toLowerCase()}:${input.mode}:${input.weirdness??2}:${context.constraints.join('|')}`);
-  const strategy=input.mode==='what-if'?whatIfStrategy:makeItWeirdStrategy;
-  const possibilities=strategy.generate(input,context,seed);
-  if(possibilities.length!==3||!possibilities.every(validateResult))throw new Error('The engine could not construct a complete possibility set. Try a more specific premise.');
-  const diversity=calculateDiversity(possibilities);
-  possibilities.forEach(p=>p.score.diversity=diversity);
-  return {possibilities,seed,diversity,surprise:calculateSurprise(possibilities),classification:context.classification,keywords:context.keywords,...(context.classification==='unmapped'?{notice:input.mode==='make-it-weird'?'These ideas use simple object-based templates, not AI. For more specific results, try an umbrella, a mug, a houseplant or a printer.':'This topic is outside the curated knowledge library. These are broad speculative frameworks based on your premise, not a detailed simulation or factual prediction.'}:{})};
+  const strategy=raw?.mode==='what-if'?builtInStrategies['what-if']:raw?.mode==='make-it-weird'?builtInStrategies['make-it-weird']:undefined;
+  if(!strategy){
+    const validation=validateInput(normalizeInput(typeof raw?.text==='string'?raw.text:''),raw?.mode);
+    throw new Error(validation.valid?'Choose an experience before generating.':validation.error);
+  }
+  return runStrategy(strategy,raw).output;
 }
 const categoryFields:Record<string,keyof Possibility>={'everyday life':'dailyLife','daily life':'dailyLife',dailylife:'dailyLife',society:'society',politics:'society',technology:'technology',science:'technology',culture:'culture',economy:'economy',relationships:'relationships',environment:'environment',twist:'twist',unexpected:'twist','unexpected consequences':'twist'};
 export function branchFromPossibility({possibility:p,category,decision,seed:requested}:BranchRequest):Possibility {

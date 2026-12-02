@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Engine contract guard",
+      "trigger": "PostFileSave",
+      "matcher": "packages/possibility-engine/(core|index|strategies|random|types)\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "pnpm --filter @workspace/scripts exec tsx --tsconfig tsconfig.tests.json --test ../packages/possibility-engine/core.test.ts ../packages/possibility-engine/skeleton-baseline.test.ts"
+      }
+    }
+  ]
+}

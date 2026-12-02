@@ -6,7 +6,7 @@ Replit Agent implemented the new TypeScript engine, application experiences, sha
 
 ## Kiro status
 
-**Kiro has not been run or verified for this project.** The requirements and steering files under `.kiro` are genuine preparation for subsequent Kiro-assisted work, not evidence of Kiro implementation or contest eligibility.
+**Kiro implemented the Skeleton Foundation stage on 2026-12-02 (see "Kiro implementation" below); earlier work remains Replit-authored.** The requirements and steering files under `.kiro` are genuine preparation for subsequent Kiro-assisted work, not evidence of Kiro implementation or contest eligibility.
 
 To satisfy a requirement for meaningful Kiro usage, open the project in Kiro, have it implement or substantively refine an actual feature, run applicable checks, and record the real contribution and evidence here. Do not fabricate an activity log or describe Replit-generated specifications as Kiro work.
 
@@ -49,3 +49,54 @@ the prior scope notice verbatim into THIRD_PARTY_NOTICES.md and prepared an
 honest readiness report and judge check sheet. No actual Kiro contribution,
 public access or completed demo video was verified. No visibility change,
 publishing, remote push or destructive history operation was performed.
+
+## Kiro implementation, 2026-12-02 (branch `kiro/skeleton-foundation`)
+
+Kiro (the Kiro Web agent) read the specs, steering and code, then implemented the
+`skeleton-foundation` spec. Existing features, saved data, API contracts, Comic Lab
+and all UI code were not changed.
+
+**New source**
+- `packages/possibility-engine/core.ts`: strategy contract, runner, errors, registry.
+- `examples/engine-starter/`: `writing-warmup` strategy, CLI, README, tests.
+- `.kiro/hooks/engine-contract-guard.json`: runs the core and baseline tests when an engine contract file is saved. It has not been triggered in a Kiro session yet.
+
+**Changed source**
+- `packages/possibility-engine/index.ts`: `generatePossibilities` runs through `runStrategy`; added `builtInStrategies`, `createBuiltInRegistry` and re-exports. Behavior and fixed-seed output unchanged. One small difference: input whose `text` is not a string now gets the normal short-input message instead of a `TypeError`.
+- `packages/possibility-engine/package.json`: `exports` map with `.` and `./core`.
+- `pnpm-workspace.yaml`, `pnpm-lock.yaml` (hand-written importer using versions already locked), root and scripts `package.json`: workspace entry, `test:starter`, typecheck filter, `core.test.ts` added to `test:local`.
+- `artifacts/multiverse-engine/tests/application-boundaries.test.mjs`: both app entry graphs must include `core.ts`.
+
+**New tests:** `core.test.ts` (18) and `examples/engine-starter/src/*.test.ts` (11).
+
+**Specs and steering updated:** `skeleton-foundation` requirements, design and tasks; `steering/architecture.md`.
+
+### Checks actually executed
+
+The sandbox had no npm registry access (`pnpm install` failed), so dependencies were
+not installed and `tsx`, `vitest`, `vite`, `zod` and the app toolchain were
+unavailable. Checks used the global TypeScript compiler (types checked, or
+transpile-only for running) and Node 22 with type stripping and a temporary resolver.
+
+| Check | Result |
+| --- | --- |
+| Engine package typecheck (`index.ts`, `core.ts`) | Passed |
+| `core.test.ts` typecheck with Node typings | Passed |
+| Starter typecheck with path mapping to the package | Passed |
+| `engine.test.ts` | 12 of 12 passed |
+| `weird-ideas.test.ts` | 7 of 7 passed |
+| `skeleton-baseline.test.ts` (fixed-seed hashes, unchanged) | 3 of 3 passed |
+| `core.test.ts` | 18 of 18 passed |
+| Starter `warmup.test.ts` and `cli.test.ts`, including a real CLI process | 11 of 11 passed |
+| App entry-graph boundary test (both apps, now including `core.ts`) | 2 of 2 passed |
+| CLI run: `--theme lighthouse --seed 42` twice | Identical output; invalid theme exits 1 |
+
+### Not run
+
+`pnpm install` and a clean-install run of the starter; `test:local` through `tsx`;
+`facility.test.ts`, `storyteller.test.ts` and `api.test.ts` (need other packages or a
+running service; `facility.test.ts` failed to load in the offline harness for that
+reason, not from an assertion); Comic Lab tests; vitest navigation suites; root
+`pnpm run typecheck`; the Vite build; `test:bundle`; the rest of `test:applications`
+(output-document checks need a build); any browser check. Run these in Replit before
+merging. The Kiro hook was written but never fired.
