@@ -22,6 +22,13 @@ All app entrances need clearly bounded boxes in different colors and prominent n
 - `pnpm --filter @workspace/comic-lab typecheck`.
 - `PORT=18107 BASE_PATH=/comic-lab/ pnpm --filter @workspace/comic-lab build`.
 
+## Navigation regression checks
+
+- `pnpm test:navigation` runs the focused launcher and navigation component suites for both frontends; no running API, build, `PORT`, or `BASE_PATH` is required.
+- Each frontend also supports `pnpm --filter @workspace/multiverse-engine test:navigation` or `pnpm --filter @workspace/comic-lab test:navigation`.
+- These checks render the real homepage and shells with Wouter memory routing. They cover the three entrances, full app names, canonical destinations, native cross-artifact links, separate workspace tools, current-route aliases, All apps returns, keyboard-operated mobile menus, and skip links. They do not test save safety or delayed Storyteller loading.
+- The component environment does not apply responsive styles or verify server-side deep-link fallbacks; it checks menu state, accessible names, keyboard activation, and navigation behavior rather than browser layout.
+
 ## Product constraints
 
 - Build all functionality as new work; no old Open Door app code or Qloo integrations.
