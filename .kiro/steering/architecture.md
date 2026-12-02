@@ -28,3 +28,6 @@ inclusion: always
 - TypeScript: strict types, no `any` in public contracts (the registry's internal storage is the one exception), pnpm only, dependencies through the workspace catalog.
 - Replit: keep ports, artifact manifests, `BASE_PATH` handling and `scripts/post-merge.sh` (`pnpm install --frozen-lockfile`) working. Any new workspace package needs its lockfile importer.
 - Comic Lab stays a separate artifact with its own engine and browser-only storage. Do not import the Possibility Engine into it or move it under the engine.
+- Reusable engine modules (`core`, `graph`, `pipeline`, `persistence`, `session-graph`) may import only the local files listed in `foundation-boundaries.test.ts`. They never touch browser storage, React, the API or an application. Adapters for storage live with the app that owns the data.
+- Graph and pipeline state must be JSON-serializable so it can be saved and replayed. Existing sessions are read, never rewritten, to build graphs.
+- Specs for the platform phases are in `.kiro/specs/`: engine-evolution, what-if-causal-multiverse, weird-mutation-lab, comic-story-continuity, my-multiverse-persistence, platform-integration-demo. Update a spec's tasks only after the work was done and checked.

@@ -72,3 +72,14 @@ Do not expand persisted `Mode` values to implement consumer extensibility.
 
 Generation uses local templates and keyword knowledge, not model inference.
 Scores are heuristics; unknown inputs may receive broad/repeated frameworks.
+
+## Graph, pipeline and persistence (Phase 1)
+
+Public entries `@workspace/possibility-engine/graph`, `/pipeline` and `/persistence`; all are also exported from the barrel.
+
+- `graph`: `createGraph`, `addGraphNode`, `addGraphEdge` (rejects cycles, duplicates, self-loops and unknown nodes), `parentsOf`, `childrenOf`, `ancestorsOf`, `descendantsOf`, `pathBetween`, `lineageOf`, `siblingsOf`, `depthOf`, `validateGraph`, `parseGraph`. Edge kinds: `derives`, `causes`, `alternative`, `combines`.
+- `session-graph`: `sessionToGraph(session)` reads an existing session's `parentIds` and `operation` into a graph and lists lineage it could not link. It does not change the session.
+- `pipeline`: `runPipeline(definition, initial, { seed, stages? })` gives each stage its own seed and returns a trace. `replayTrace` checks a saved trace still reproduces. `forkPipeline` starts a new run from one recorded stage. Call `runPipeline` inside a strategy's `generate` with `context.seed`.
+- `persistence`: `CreativeRecord`, the `RecordStore` interface (revisioned `put` and `remove`), `createMemoryStore`, and `checkRecordStoreContract(factory)` to test any adapter. The contract check needs a store whose clock advances between writes.
+
+No application uses these yet. See `.kiro/specs/engine-evolution`.
