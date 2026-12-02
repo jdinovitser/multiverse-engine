@@ -4,7 +4,7 @@ Source of truth for scope: the six specs in `.kiro/specs/`. This page only order
 
 | Spec | Capabilities that exist | Partial | To build | Depends on | Phase | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| `engine-evolution` | Strategy runner, registry, branch/mutate/combine/compare, sessions | Lineage in `parentIds` | Graph, pipeline, store interface | `skeleton-foundation` | 1 | Implemented, verified offline only |
+| `engine-evolution` | Strategy runner, registry, branch/mutate/combine/compare, sessions; graph, pipeline, store interface | Original-browser saved-content verification | No application integration in this phase | `skeleton-foundation` | 1 | Replit checks passed; historical-browser check pending |
 | `what-if-causal-multiverse` | Origins, decisions, combine, portal worlds, rules | Lineage, compare | Graph view, causes, inherited facts, domain events | Phase 1 | 2 | Not started |
 | `weird-mutation-lab` | Object templates, levels, lab experiments | Session history | Eight stages, trace UI, replay, fork | Phase 1 | 3 | Not started |
 | `comic-story-continuity` | Dossiers, frozen cast, per-book continuity, validation | Continuity data unchecked | Story bible, audit, bible views | None (independent) | 4 | Not started |
@@ -12,6 +12,10 @@ Source of truth for scope: the six specs in `.kiro/specs/`. This page only order
 | `platform-integration-demo` | `/engine` page, starter, docs | None | `test:all`, walkthrough, evidence map | All | 6 | Not started |
 
 Phases 2, 3 and 4 do not depend on each other and can be built in any order after Phase 1. Phase 5 is most useful after at least one of them adds saved data worth listing.
+
+See [Phase 1 validation](phase-1-validation.md) for the actual Replit results,
+isolated stabilization fixes, saved-data caveat and local-only synchronization status.
+Do not interpret a green automated suite as completed historical-browser verification.
 
 ## Decisions needed before Phase 5
 1. Read Comic Lab storage from the main app (read-only previews, a documented shared key) or link only.

@@ -166,3 +166,31 @@ install dependencies. This must be confirmed in Replit.
 ### Not run
 `pnpm install`, `test:local` through `tsx`, root typecheck, builds, the bundle-size test (the barrel now exports more), Comic Lab and navigation suites, the starter tests (not touched, last run in the previous entry), browser checks. The hook was updated but has not fired. Run these in Replit before treating Phase 1 as validated.
 
+## Phase 1 Replit validation and stabilization, 2026-12-02
+
+Replit validated Kiro's `be9e77a` implementation in the actual workspace. An empty
+local deployment checkpoint was preserved with a merge on the Kiro branch, not
+`main`; the resulting validation tree exactly matched the incoming Kiro tree.
+
+The original 165-test local suite passed. Additional regressions then exposed graph
+decoder exception handling, pipeline trace/stage-list validation, lossy JSON snapshots
+and persistence payloads, uncoded store errors, and import forms missed by the boundary
+guard. Replit made isolated fixes in `eecab5a`; these fixes and eight added regression
+tests are Replit work, not additional Kiro-authored implementation. No original
+assertions, generation behavior or established baseline hashes were changed.
+
+Actual checks: frozen install, root typecheck/build (three Vite apps and the API),
+engine typecheck, 173 local tests, 11 starter tests, 46 navigation tests, six application
+boundary tests, four bundle tests and two existing API tests passed. The engine has no
+standalone build script; its TypeScript exports were checked and built through consumers.
+
+The fresh-browser three-app generation/save/reload journey passed. The prior test
+browser's context was reset, so pre-upgrade browser-owned collections were not verified
+through that context. A read-only development query confirmed both earlier server test
+projects still exist with their previous revisions, content counts and timestamps.
+Full sign-off retains that historical-browser caveat. See `docs/phase-1-validation.md`.
+
+No later roadmap phase, application integration, migration, public-release change,
+push or deployment was performed. The stabilization remains local until synchronization
+is approved. This entry does not claim that the Kiro hook fired.
+

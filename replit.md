@@ -9,7 +9,7 @@ Multiverse Engine contains three distinct creative applications. Explore and Cre
 My Multiverse, History and The Storyteller are shared Explore/Create capabilities, not additional competing applications. Comic Lab has independent navigation and browser-only saved content. Protect the existing two apps; do not rebuild them or mix their internal state with Comic Lab.
 
 The homepage is the shared home for all three apps, not the What If? dashboard. Show distinct app entrances, not world projects, world activity, “Doors left ajar,” rumored worlds, or the two-app architecture diagram. Keep saved projects and activity inside their relevant apps. Navigation must use the full app names (What If?, Make It Weird, Comic Lab), distinguish “All apps” from each app’s home, and separate app switching from in-app tools.
-Below the three app entrances, showcase Multiverse Engine as an animated magical machine connecting all three apps. Keep the architecture honest: Comic Lab has its own local engine; Kiro has prepared specifications but no verified implementation, and is not a runtime dependency. The showcase uses a pre-made GIF, never visitor-triggered image generation.
+Below the three app entrances, showcase Multiverse Engine as an animated magical machine connecting all three apps. Keep the architecture honest: Comic Lab has its own local engine; attribute Kiro's actual development contributions using `docs/development-provenance.md`, never as a runtime dependency. The showcase uses a pre-made GIF, never visitor-triggered image generation.
 All app entrances need clearly bounded boxes in different colors and prominent numbered app labels. What If? must not visually blend into the page background. Comic Lab has a midnight/burnt-orange identity, distinct from both other apps.
 
 ## Run
@@ -67,14 +67,16 @@ All app entrances need clearly bounded boxes in different colors and prominent n
 - `packages/possibility-engine`: pure TypeScript generation plus a separate browser-storage adapter.
 - `packages/door-experience`: shared React/SVG door.
 - `docs`: architecture, usage, engine, asset disclosure, and provenance.
-- `.kiro`: preparatory steering/specifications, not proof of Kiro execution.
-- `.kiro/specs/skeleton-foundation` is the real handoff for the generic strategy
-  interface and working starter consumer. The user reserved this stage for Kiro;
-  do not implement it in Replit or mark it verified without their approval.
+- `.kiro`: steering/specifications; actual Kiro contributions and Replit validation
+  are documented separately in `docs/development-provenance.md`.
+- The strategy foundation, starter and Phase 1 graph/pipeline/store interfaces are
+  implemented. See `docs/phase-1-validation.md` for passed checks, isolated Replit
+  fixes and the pending original-browser saved-content check. New interfaces are
+  not yet integrated into app workflows; do not start later phases without approval.
 
 ## Boundaries and tradeoffs
 
-- Both experiences are routes in one web app backed by the shared API.
+- What If and Make It Weird have separate app roots and browser entries while sharing one frontend artifact and API. Preserve their compatibility routes and independent entries.
 - Comic Lab is a separate frontend artifact under `/comic-lab/`; plain anchors cross between artifacts. Its routes are base-prefixed and it never calls the project API.
 - Generator scores are local heuristics, not validated measures. Keyword-based content has explicit knowledge limits.
 - Anonymous identity is tied to this browser's cookie. Clearing it loses access; no account recovery or cross-device synchronization is promised.
