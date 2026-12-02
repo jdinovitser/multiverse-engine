@@ -195,7 +195,12 @@ export function parseGraph<Data = unknown>(raw: unknown, parseData?: (data: unkn
   for (const node of candidate.nodes as Partial<GraphNode<unknown>>[]) {
     if (!node || typeof node !== 'object' || typeof node.id !== 'string' || !node.id) return invalid('Every node needs a string id.');
     if (node.origin !== undefined && typeof node.origin !== 'string') return invalid(`Node "${node.id}" has an invalid origin.`);
-    const data = parseData ? parseData(node.data) : (valid(node.data) as Validation<Data>);
+    let data: Validation<Data>;
+    try {
+      data = parseData ? parseData(node.data) : (valid(node.data) as Validation<Data>);
+    } catch (error) {
+      return invalid(`Node "${node.id}": ${error instanceof Error ? error.message : 'The data decoder failed.'}`);
+    }
     if (!data.ok) return invalid(`Node "${node.id}": ${data.error}`);
     nodes.push({ id: node.id, data: data.value, ...(node.origin !== undefined ? { origin: node.origin } : {}) });
   }

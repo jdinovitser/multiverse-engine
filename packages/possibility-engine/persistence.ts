@@ -80,7 +80,15 @@ export function validateRecord(raw: unknown): Validation<CreativeRecord> {
   if (!isoDate(r.createdAt) || !isoDate(r.updatedAt)) return invalid('A record needs valid createdAt and updatedAt dates.');
   if (!Array.isArray(r.links) || !r.links.every(l => l && typeof l.targetId === 'string' && RELATIONS.includes(l.relation))) return invalid('A record has an invalid link.');
   if (r.payload === undefined) return invalid('A record needs a payload.');
-  try { JSON.stringify(r.payload); } catch { return invalid('A record payload must be JSON-serializable.'); }
+  try {
+    JSON.stringify(r.payload, (_key, item: unknown) => {
+      if (typeof item === 'undefined' || typeof item === 'function' || typeof item === 'symbol'
+        || (typeof item === 'number' && !Number.isFinite(item))) {
+        throw new TypeError('A payload contains a value that JSON would discard or coerce.');
+      }
+      return item;
+    });
+  } catch { return invalid('A record payload must be JSON-serializable.'); }
   return valid(r as CreativeRecord);
 }
 
@@ -109,11 +117,12 @@ export function createMemoryStore(options: { now?: () => string } = {}): RecordS
       if (expectedRevision === null && current) throw new StoreError('conflict', `"${draft.id}" already exists. Nothing was changed.`);
       if (expectedRevision !== null && !current) throw new StoreError('not-found', `"${draft.id}" does not exist. Nothing was changed.`);
       if (current && current.revision !== expectedRevision) throw new StoreError('conflict', `"${draft.id}" changed elsewhere (revision ${current.revision}, expected ${expectedRevision}). Nothing was changed.`);
-      const candidate = { ...clone(draft), revision: (current?.revision ?? 0) + 1, updatedAt: now() };
+      const candidate = { ...draft, revision: (current?.revision ?? 0) + 1, updatedAt: now() };
       const checked = validateRecord(candidate);
-      if (!checked.ok) throw new StoreError('invalid-record', checked.error);
-      records.set(candidate.id, candidate);
-      return clone(candidate);
+      if (!checked.ok) throw new StoreError('invalid-record', `${checked.error} Nothing was changed.`);
+      const saved = clone(candidate);
+      records.set(saved.id, saved);
+      return clone(saved);
     },
     async remove(id, expectedRevision) {
       const current = records.get(id);

@@ -50,6 +50,33 @@ describe('record store', () => {
     }
   });
 
+  it('rejects payloads that JSON would silently discard or coerce', () => {
+    const circular: Record<string, unknown> = {};
+    circular.self = circular;
+    for (const payload of [() => 1, Symbol('value'), NaN, Infinity, { value: undefined }, [undefined], { value: () => 1 }, circular, 10n]) {
+      assert.equal(validateRecord(record({ payload })).ok, false);
+    }
+    assert.equal(validateRecord(record({ payload: null })).ok, true);
+  });
+
+  it('returns coded invalid-record errors without changing existing data for non-JSON writes', async () => {
+    const store = createMemoryStore();
+    const { revision: _r, updatedAt: _u, ...draft } = record();
+    const original = await store.put(draft, null);
+    const circular: Record<string, unknown> = {};
+    circular.self = circular;
+    for (const payload of [circular, 10n, () => 1, { value: NaN }, { value: undefined }]) {
+      await assert.rejects(store.put({ ...draft, payload }, 1), (e: unknown) => e instanceof StoreError && e.code === 'invalid-record');
+      assert.deepEqual(await store.get(draft.id), original);
+      await assert.rejects(store.put({ ...draft, id: 'invalid-new-record', payload }, null), (e: unknown) => e instanceof StoreError && e.code === 'invalid-record');
+      assert.equal(await store.get('invalid-new-record'), undefined);
+    }
+    const mutable = { ...draft, payload: { note: 'original' } };
+    const saved = await store.put(mutable, 1);
+    mutable.payload.note = 'tampered';
+    assert.deepEqual(await store.get(draft.id), saved);
+  });
+
   it('queries by app, kind, favorite and title, newest first, with a limit', () => {
     const list = [
       record({ id: 'a', app: 'what-if', updatedAt: '2026-01-01T00:00:00.000Z' }),

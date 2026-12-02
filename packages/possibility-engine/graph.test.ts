@@ -84,6 +84,12 @@ describe('possibility graph', () => {
     assert.equal(codeOf(() => assertValidGraph(damaged)), 'cycle');
   });
 
+  it('returns a validation error when a node data decoder throws', () => {
+    const result = parseGraph(build(), () => { throw new SyntaxError('invalid payload'); });
+    assert.equal(result.ok, false);
+    if (!result.ok) assert.match(result.error, /Node "root".*invalid payload/);
+  });
+
   it('parses untrusted JSON without throwing and runs a data validator', () => {
     const round = parseGraph<string>(JSON.parse(JSON.stringify(build())));
     assert.ok(round.ok);

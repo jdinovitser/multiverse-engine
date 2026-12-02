@@ -52,6 +52,33 @@ describe('pipeline', () => {
     assert.equal(codeOf(() => runPipeline(lab, start, { seed: 7, stages: [] })), 'invalid-pipeline');
   });
 
+  it('does not let earlier RNG consumption change a later stage seed or result', () => {
+    const definition = (draws: number): PipelineDefinition<number> => ({
+      id: 'independent-stages',
+      stages: [
+        { id: 'consume', apply: (value, context) => { for (let i = 0; i < draws; i++) context.rng(); return value; } },
+        { id: 'sample', apply: (_value, context) => context.rng() },
+      ],
+    });
+    assert.deepEqual(runPipeline(definition(1), 0, { seed: 42 }), runPipeline(definition(1000), 0, { seed: 42 }));
+  });
+
+  it('rejects repeated stage ids in a selected stage list', () => {
+    assert.equal(codeOf(() => runPipeline(lab, start, { seed: 7, stages: ['reverse', 'reverse'] })), 'invalid-pipeline');
+  });
+
+  it('rejects initial states and stage outputs that JSON would silently discard or coerce', () => {
+    const identity: PipelineDefinition<unknown> = { id: 'json-only', stages: [{ id: 'identity', apply: state => state }] };
+    const circular: Record<string, unknown> = {};
+    circular.self = circular;
+    for (const bad of [undefined, () => 1, Symbol('value'), NaN, Infinity, { value: undefined }, [undefined], { value: () => 1 }, circular, 10n]) {
+      assert.equal(codeOf(() => runPipeline(identity, bad, { seed: 1 })), 'invalid-stage-output');
+      const badOutput = { ...identity, stages: [{ id: 'bad-output', apply: () => bad }] };
+      assert.equal(codeOf(() => runPipeline(badOutput, {}, { seed: 1 })), 'invalid-stage-output');
+    }
+    assert.equal(runPipeline(identity, null, { seed: 1 }).final, null);
+  });
+
   it('reports invalid pipelines, seeds, stage failures and unusable output', () => {
     assert.equal(codeOf(() => assertPipeline({ id: 'Bad', stages: lab.stages })), 'invalid-pipeline');
     assert.equal(codeOf(() => assertPipeline({ id: 'empty', stages: [] })), 'invalid-pipeline');
@@ -84,6 +111,22 @@ describe('pipeline', () => {
     assert.equal(result.matches, false);
     assert.equal(result.divergedAt, 'reverse');
     assert.equal(codeOf(() => replayTrace({ ...lab, id: 'other-lab' }, stored)), 'invalid-trace');
+  });
+
+  it('rejects foreign and malformed traces before replay or fork', () => {
+    const parent = runPipeline(lab, start, { seed: 5 });
+    const invalid = [
+      null,
+      { ...parent, version: 2 },
+      { ...parent, pipelineId: 'another-pipeline' },
+      { ...parent, records: [] },
+      { ...parent, records: [null] },
+      { ...parent, records: [{ ...parent.records[0], index: 99 }, ...parent.records.slice(1)] },
+    ];
+    for (const trace of invalid) {
+      assert.equal(codeOf(() => replayTrace(lab, trace as never)), 'invalid-trace');
+      assert.equal(codeOf(() => forkPipeline(lab, trace as never, 'exaggerate', { seed: 1 })), 'invalid-trace');
+    }
   });
 
   it('forks from a recorded stage without changing the parent trace', () => {

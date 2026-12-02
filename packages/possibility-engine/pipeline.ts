@@ -73,7 +73,15 @@ export class PipelineError extends Error {
 
 const STAGE_ID = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 const snapshot = <T>(value: T): T => {
-  try { return JSON.parse(JSON.stringify(value)) as T; }
+  try {
+    return JSON.parse(JSON.stringify(value, (_key, item: unknown) => {
+      if (typeof item === 'undefined' || typeof item === 'function' || typeof item === 'symbol'
+        || (typeof item === 'number' && !Number.isFinite(item))) {
+        throw new TypeError('Pipeline state contains a value that JSON would discard or coerce.');
+      }
+      return item;
+    })) as T;
+  }
   catch (error) { throw new PipelineError('invalid-stage-output', 'Pipeline state must be JSON-serializable.', undefined, { cause: error }); }
 };
 
@@ -97,6 +105,7 @@ export const stageSeed = (baseSeed: number, pipelineId: string, stageId: string,
 function selectStages<State>(definition: PipelineDefinition<State>, ids?: readonly string[]): PipelineStage<State>[] {
   if (!ids) return [...definition.stages];
   if (!ids.length) throw new PipelineError('invalid-pipeline', 'Choose at least one stage to run.');
+  if (new Set(ids).size !== ids.length) throw new PipelineError('invalid-pipeline', 'A stage may appear only once in a run.');
   return ids.map(id => {
     const stage = definition.stages.find(candidate => candidate.id === id);
     if (!stage) throw new PipelineError('unknown-stage', `Pipeline ${definition.id} has no stage "${id}".`, id);
@@ -141,15 +150,22 @@ export function runPipeline<State>(definition: PipelineDefinition<State>, initia
 
 export interface ReplayResult { matches: boolean; divergedAt?: string; reason?: string; trace: PipelineTrace<unknown> }
 
+function assertTrace<State>(definition: PipelineDefinition<State>, trace: PipelineTrace<State>): void {
+  if (!trace || trace.version !== 1 || trace.pipelineId !== definition.id
+    || typeof trace.id !== 'string' || !trace.id
+    || !Array.isArray(trace.records) || !trace.records.length
+    || trace.records.some((record, index) => !record || typeof record.stageId !== 'string' || record.index !== index)) {
+    throw new PipelineError('invalid-trace', `A valid recorded trace from pipeline ${definition.id} is required.`);
+  }
+}
+
 /**
  * Re-run a stored trace from its initial state, seed and stage ids and compare every
  * stage output. Use it to confirm a saved experiment is intact and still reproducible.
  */
 export function replayTrace<State>(definition: PipelineDefinition<State>, stored: PipelineTrace<State>): ReplayResult {
   assertPipeline(definition);
-  if (!stored || stored.version !== 1 || stored.pipelineId !== definition.id || !Array.isArray(stored.records)) {
-    throw new PipelineError('invalid-trace', `This trace does not belong to pipeline ${definition.id}.`);
-  }
+  assertTrace(definition, stored);
   const fresh = execute(definition, stored.initial, selectStages(definition, stored.records.map(r => r.stageId)), stored.seed, stored.forkedFrom);
   for (const [index, record] of fresh.records.entries()) {
     const saved = stored.records[index];
@@ -167,6 +183,7 @@ export function replayTrace<State>(definition: PipelineDefinition<State>, stored
  */
 export function forkPipeline<State>(definition: PipelineDefinition<State>, parent: PipelineTrace<State>, fromStageId: string, options: PipelineRunOptions): PipelineTrace<State> {
   assertPipeline(definition);
+  assertTrace(definition, parent);
   const record = parent.records.find(candidate => candidate.stageId === fromStageId);
   if (!record) throw new PipelineError('unknown-stage', `The trace has no stage "${fromStageId}" to fork from.`, fromStageId);
   const remaining = options.stages ?? parent.records.slice(record.index + 1).map(r => r.stageId);
