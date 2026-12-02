@@ -100,3 +100,35 @@ reason, not from an assertion); Comic Lab tests; vitest navigation suites; root
 `pnpm run typecheck`; the Vite build; `test:bundle`; the rest of `test:applications`
 (output-document checks need a build); any browser check. Run these in Replit before
 merging. The Kiro hook was written but never fired.
+
+## Root build fix, 2026-12-02 (after Replit validation of `fcc76d5`)
+
+**Cause.** Root `pnpm run build` runs `pnpm -r --if-present run build`, which executes
+each package's `build` script in the root shell. The three Vite configs
+(`mockup-sandbox`, `multiverse-engine`, `comic-lab`) throw when `PORT` or `BASE_PATH`
+is unset. Those values exist only in each artifact's `.replit-artifact/artifact.toml`
+under `[services.env]`, which Replit applies per service, not to a root command. One
+root-level value cannot fix it because the base paths differ (`/`, `/comic-lab/`,
+`/__mockup`).
+
+**Change.** Only the `build` script in three `package.json` files now supplies the
+artifact's own `PORT` and `BASE_PATH` as defaults, using the same values as its
+`artifact.toml`. Explicit values still win, so the documented commands and the
+Replit production build behave as before. Vite configs, `dev` scripts, UI, the engine
+and its tests are untouched.
+
+| Package | Default `PORT` | Default `BASE_PATH` |
+| --- | --- | --- |
+| `multiverse-engine` | 19149 | `/` |
+| `comic-lab` | 18107 | `/comic-lab/` |
+| `mockup-sandbox` | 8081 | `/__mockup` |
+
+If an `artifact.toml` value changes, update the matching `build` script.
+
+**Checked in the Kiro sandbox.** The shell expansion of each script gives the defaults
+when the variables are unset and the explicit values when they are set. The engine,
+core, weird-ideas and baseline tests still pass (12, 18, 7, 3). No artifact grep or test
+refers to the old script text.
+
+**Not run.** `pnpm run build` itself and the Vite builds, because the sandbox cannot
+install dependencies. This must be confirmed in Replit.
