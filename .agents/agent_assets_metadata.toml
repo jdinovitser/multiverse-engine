@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "gNands5F_0oS73wOcsKzJ"
+uri = "file://docs/release-readiness.md"
+type = "text"
+title = "Public-release readiness review"
+description = "Verified access, licensing, credential-history and competition blockers. Everything remains private."
+logical_id = "66f5e4d7-c647-4664-b8c5-c1f9d6bb627d"
+content_hash = "sha256:dc8627ce32b8e73a2a7df9cf2cc388e6d52d6adeee89cad3f8ff69e8925f466f"
+size = 10183
+mtime_ms = 1796243747859
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:d613108c-1122-4612-acf3-e23ddb02171a/66f5e4d7-c647-4664-b8c5-c1f9d6bb627d/49c4f086-eafa-44f4-8229-d2f0af474c5e"
+storage_version_token = "1796243853481860"
+content_type = "text/markdown"

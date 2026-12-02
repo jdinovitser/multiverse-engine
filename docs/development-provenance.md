@@ -36,4 +36,16 @@ The Replit Skeleton preparation's executed checks and browser preservation scope
 are recorded in [its verification report](skeleton-verification.md), including
 the browser interception limitation and isolated failure-path tests.
 
-Type checking and production build results are recorded in the final delivery message. First-build browser automation was not run. Do not claim end-to-end user journeys passed until executed. A visual preview check does not verify interactive behavior.
+Earlier first-build work did not include browser automation. The later Replit
+preservation journey is explicitly recorded in the verification report; it is
+not evidence of Kiro execution or public production access.
+
+## Public-release review on 2026-12-02
+
+Replit Agent reviewed rules, private repository/deployment metadata, reachable
+Git history credential patterns, dependency/security scans and license/asset
+gaps. It normalized the existing MIT license without changing its grant, moved
+the prior scope notice verbatim into THIRD_PARTY_NOTICES.md and prepared an
+honest readiness report and judge check sheet. No actual Kiro contribution,
+public access or completed demo video was verified. No visibility change,
+publishing, remote push or destructive history operation was performed.

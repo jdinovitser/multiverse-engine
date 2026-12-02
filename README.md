@@ -13,6 +13,9 @@ See [foundation status and checks](docs/skeleton-foundation.md),
 [actual provenance](docs/development-provenance.md) and
 [submission gates](docs/submission-checklist.md).
 The next stage is documented in the [Kiro handoff brief](docs/kiro-handoff.md).
+Before any public release, review the [release-readiness report](docs/release-readiness.md)
+and [third-party notices](THIRD_PARTY_NOTICES.md). The repository and deployment
+remain private; the report is not permission to publish.
 
 **One engine. Infinite possibilities.**
 
