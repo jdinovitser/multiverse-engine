@@ -51,12 +51,19 @@ All app entrances need clearly bounded boxes in different colors and prominent n
 ## Structure
 
 - `artifacts/multiverse-engine`: Home, Explore, Create, My Multiverse, History and engine insights.
+- `artifacts/multiverse-engine/apps/what-if` and `apps/make-it-weird` contain the
+  real application roots and dedicated HTML/browser bootstraps. Existing route
+  pages are compatibility exports. Keep the standalone entries independent of
+  the collection router and of each other's UI; retain the same service/output.
 - `artifacts/comic-lab`: independent frontend, local character/narrative engines, validated browser storage and related regression tests.
 - `artifacts/api-server`: owner-scoped persistence and read-only artwork serving.
 - `packages/possibility-engine`: pure TypeScript generation plus a separate browser-storage adapter.
 - `packages/door-experience`: shared React/SVG door.
 - `docs`: architecture, usage, engine, asset disclosure, and provenance.
 - `.kiro`: preparatory steering/specifications, not proof of Kiro execution.
+- `.kiro/specs/skeleton-foundation` is the real handoff for the generic strategy
+  interface and working starter consumer. The user reserved this stage for Kiro;
+  do not implement it in Replit or mark it verified without their approval.
 
 ## Boundaries and tradeoffs
 
@@ -66,3 +73,5 @@ All app entrances need clearly bounded boxes in different colors and prominent n
 - Anonymous identity is tied to this browser's cookie. Clearing it loses access; no account recovery or cross-device synchronization is promised.
 - Backend saves are authoritative. Local browser recovery is not a successful server save.
 - Runtime image generation is absent. Dormant workspace credentials are not consumed by application code.
+- Local regressions: `pnpm --filter @workspace/scripts test:local`. Its test
+  configuration includes source trees outside scripts so JSX uses the test runtime.

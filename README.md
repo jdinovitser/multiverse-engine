@@ -1,5 +1,19 @@
 # Possibility Engine
 
+## Skeleton Crew preparation status
+
+What If? and Make It Weird have separate real application folders and dedicated
+browser entry points under `artifacts/multiverse-engine/apps/`. Their existing
+URLs and shared Replit service remain intact. Comic Lab remains the third,
+independently bundled experience with its own engine and browser-only collection.
+
+The generic strategy extension and unrelated starter consumer are the remaining
+substantive Kiro stage, not delivered features or verified Kiro contributions.
+See [foundation status and checks](docs/skeleton-foundation.md),
+[actual provenance](docs/development-provenance.md) and
+[submission gates](docs/submission-checklist.md).
+The next stage is documented in the [Kiro handoff brief](docs/kiro-handoff.md).
+
 **One engine. Infinite possibilities.**
 
 One reusable possibility-generation platform, demonstrated through two distinct creative applications in the Multiverse experience:

@@ -63,6 +63,14 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, 'dist/public'),
     emptyOutDir: true,
+    manifest: true,
+    rollupOptions: {
+      input: {
+        collection: path.resolve(import.meta.dirname, 'index.html'),
+        whatIf: path.resolve(import.meta.dirname, 'apps/what-if/index.html'),
+        makeItWeird: path.resolve(import.meta.dirname, 'apps/make-it-weird/index.html'),
+      },
+    },
   },
   server: {
     port,

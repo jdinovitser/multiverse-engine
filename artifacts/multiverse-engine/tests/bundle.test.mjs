@@ -19,10 +19,12 @@ function staticClosure(key, seen = new Set()) {
 
 test('creative screens and Storyteller are separate dynamic entries, not startup dependencies', () => {
   const startup = staticClosure('index.html');
+  // Shared providers may own deferred imports after a multi-entry build.
+  const deferred = new Set([...startup].flatMap(key => manifest[key].dynamicImports ?? []));
   const files = new Set();
   for (const key of [...pages, player]) {
     assert.equal(manifest[key]?.isDynamicEntry, true, `${key} must stay lazy`);
-    assert.ok(manifest['index.html'].dynamicImports.includes(key));
+    assert.ok(deferred.has(key), `${key} must remain reachable as a deferred feature`);
     assert.ok(!startup.has(key), `${key} leaked into startup`);
     files.add(manifest[key].file);
   }

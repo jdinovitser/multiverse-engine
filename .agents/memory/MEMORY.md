@@ -3,3 +3,4 @@
 - [Bundle splitting tradeoffs](bundle-splitting.md) — prefer demand-based feature boundaries over forced vendor groups; compare startup dependency closures, not just entry files.
 - [Fixed controls and page motion](fixed-controls-and-page-motion.md) — mount viewport controls outside animated route containers; verify the first phone viewport.
 - [Development workflow](development-workflow.md) — Replit stays primary; GitHub provides access for Kiro-assisted work on this existing project.
+- [JSX test configuration](jsx-test-configuration.md) — custom TSX test configs must include dependency source trees outside their own directory.
