@@ -5,7 +5,7 @@ import { PlatformArchitecture } from '@/components/platform-architecture';
 import { ProceduralWorld, StaticPlate } from '@/components/world-art';
 
 const STEPS = [
-  ['Normalize', 'Your words are trimmed, cleaned, and checked. Nothing is sent anywhere.'],
+  ['Normalize', 'Your words are trimmed, cleaned, and checked locally. Generation makes no network request; saving is separate.'],
   ['Classify', 'Keywords are matched against a small built-in knowledge base of domains. Unknown topics get an honest notice and a generic treatment.'],
   ['Seed', 'A number fixes every random choice. Same input and seed, same worlds, every time.'],
   ['Compose', 'Hand-written templates and strategies assemble each world across seven dimensions.'],
@@ -13,7 +13,7 @@ const STEPS = [
 ];
 
 export default function EnginePage() {
-  usePageMeta('Platform and architecture', 'How the local, deterministic Possibility Engine powers Explore and Create. Generation is local; your worlds are kept on our server for this browser.');
+  usePageMeta('Platform and architecture', 'How What If? and Make It Weird share a local generator and server saves, while separately bundled Comic Lab uses its own local engines and browser-only collections.');
   const [text, setText] = useState('What if libraries were open only at night?');
   const [mode, setMode] = useState<Mode>('what-if');
   const [seed, setSeed] = useState(1729);
@@ -27,18 +27,22 @@ export default function EnginePage() {
     <div className="mx-auto max-w-6xl px-5 pt-14">
       <p className="kicker text-primary">Possibility Engine · platform and architecture</p>
       <h1 className="mt-3 text-5xl md:text-7xl leading-[0.95]">There is no oracle. <em className="text-primary">Only a very particular machine.</em></h1>
-      <p className="mt-6 max-w-2xl text-lg text-muted-foreground">Worlds are generated in your browser. The engine does not call an AI model, does not learn from you, and cannot know things it was not written to know. It is a deterministic generator: structured templates, a domain dictionary, and seeded randomness. What changed is memory: what you make is now kept for you.</p>
+      <p className="mt-6 max-w-2xl text-lg text-muted-foreground">Three creative apps, with local generation and different places to save. What If? and Make It Weird share Possibility Engine: structured templates, a domain dictionary, and seeded randomness. Comic Lab is a separately bundled writing studio with its own local character and narrative engines. None calls an AI model or learns from you.</p>
 
       <section className="mt-16 grid lg:grid-cols-[1fr_1.2fr] gap-10 items-start" aria-labelledby="arch-h">
         <div>
-          <h2 id="arch-h" className="text-3xl md:text-4xl">One engine, two applications</h2>
-          <p className="mt-4 text-muted-foreground">Possibility Engine separates its underlying possibility-generation capabilities from the applications that use them. Explore and Create demonstrate how one shared foundation can support different user experiences, creative workflows, and outcomes.</p>
-          <p className="mt-4 text-sm text-muted-foreground">To be precise: both apps run the same deterministic, seeded generator in your browser. What differs is the generation strategy each app plugs in (consequences for Explore, transformation for Create) and the interface built around it. They share one deployment, one server for saving, and no language model.</p>
+          <h2 id="arch-h" className="text-3xl md:text-4xl">Three apps, two foundations</h2>
+          <p className="mt-4 text-muted-foreground">What If? follows hypothetical ideas into consequences and branching realities. Make It Weird transforms ordinary things through mutations, combinations, and variations. They use different strategies within the same deterministic, seeded browser generator.</p>
+          <p className="mt-4 text-sm text-muted-foreground">These two apps are routes in one frontend. They share server-backed saves in My Multiverse, an activity History, and The Storyteller for listening. Those are supporting tools, not additional apps.</p>
+          <p className="mt-4 text-sm text-muted-foreground">Comic Lab opens at /comic-lab/ as a separate frontend bundle. It creates character dossiers, relationships, teams, encounters, and continuing stories using its own local rules. Its collection stays in this browser, separate from My Multiverse and the shared save server.</p>
         </div>
         <PlatformArchitecture />
       </section>
 
-      <ol className="mt-16 grid md:grid-cols-5 gap-px bg-border rounded-2xl overflow-hidden border">
+      <section className="mt-16" aria-labelledby="pipeline-h">
+      <h2 id="pipeline-h" className="text-2xl">Inside the What If? and Make It Weird generator</h2>
+      <p className="mt-2 text-sm text-muted-foreground">This pipeline and the live demo below describe Possibility Engine, not Comic Lab’s separate engines.</p>
+      <ol className="mt-6 grid md:grid-cols-5 gap-px bg-border rounded-2xl overflow-hidden border">
         {STEPS.map(([t, d], i) => (
           <li key={t} className="bg-card p-5">
             <span className="font-mono text-xs text-primary">0{i + 1}</span>
@@ -47,16 +51,28 @@ export default function EnginePage() {
           </li>
         ))}
       </ol>
+      </section>
 
-      <section className="mt-20 grid md:grid-cols-2 gap-6" aria-label="Memory and pictures">
+      <section className="mt-20 grid md:grid-cols-2 xl:grid-cols-3 gap-6" aria-label="Saving in each app and world pictures">
         <div className="rounded-2xl border bg-card/50 p-7">
-          <p className="kicker text-[hsl(var(--jade))]">Where your worlds live</p>
+          <p className="kicker text-[hsl(var(--jade))]">What If? + Make It Weird saves</p>
           <h2 className="mt-2 text-3xl">Kept on our server, recognised by a cookie</h2>
           <ul className="mt-4 space-y-2 text-sm text-muted-foreground list-disc pl-5">
             <li>Each save becomes a numbered revision. Restoring an old one adds a new revision; nothing newer is erased.</li>
             <li>No account. A private, signed cookie identifies this browser. Clear cookies or switch browsers and we cannot find your worlds again.</li>
             <li>If two tabs edit the same world, the second save is refused rather than overwriting. You choose what to keep.</li>
             <li>Older browser-only saves stay in this browser until you import them from My Multiverse.</li>
+            <li>Server saves require a connection. A local recovery draft is not a confirmed server save; check the save status.</li>
+          </ul>
+        </div>
+        <div className="rounded-2xl border bg-card/50 p-7">
+          <p className="kicker text-[hsl(var(--ember))]">Comic Lab collections</p>
+          <h2 className="mt-2 text-3xl">Saved only in this browser</h2>
+          <ul className="mt-4 space-y-2 text-sm text-muted-foreground list-disc pl-5">
+            <li>Characters, relationships, teams, and stories use Comic Lab’s own browser storage, not the shared save server.</li>
+            <li>Clearing browser data loses the collection. Another browser or device will not have it; there is no account or automatic cross-device sync.</li>
+            <li>Export work you want to keep outside this browser. Storage can be full or unavailable; a save error means the change was not saved.</li>
+            <li>Comic Lab collections do not appear in My Multiverse or the shared History, and do not use The Storyteller.</li>
           </ul>
         </div>
         <div className="rounded-2xl border bg-card/50 overflow-hidden">
@@ -65,7 +81,7 @@ export default function EnginePage() {
             <ProceduralWorld seed="engine-sample" className="h-full w-full" />
           </div>
           <div className="p-7">
-            <p className="kicker text-[hsl(var(--brass))]">Where the pictures come from</p>
+            <p className="kicker text-[hsl(var(--brass))]">What If? + Make It Weird artwork</p>
             <h2 className="mt-2 text-3xl">Painted plates and seeded landscapes</h2>
             <p className="mt-3 text-sm text-muted-foreground">Four original paintings are static artwork, the same for everyone, and labelled as such. Every world also gets a procedural illustration drawn from its seed and title: palette, terrain and a small lit doorway. Nothing you do triggers paid image generation.</p>
           </div>
@@ -75,12 +91,12 @@ export default function EnginePage() {
       <section className="mt-20 grid lg:grid-cols-[1fr_1.2fr] gap-10" aria-labelledby="lab-h">
         <div>
           <h2 id="lab-h" className="text-3xl">Watch it think</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Change the input or the seed. Results update live and repeat exactly.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Try Possibility Engine’s two strategies. Change the input or the seed. Results update live and repeat exactly. This demo does not save your input or results.</p>
           <label className="block mt-6 kicker text-muted-foreground" htmlFor="eng-in">Input</label>
           <textarea id="eng-in" value={text} onChange={(e) => setText(e.target.value)} rows={3} className="mt-2 w-full rounded-xl border bg-card/60 p-3 font-display italic text-lg" data-testid="input-engine" />
           <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Mode">
             {(['what-if', 'make-it-weird'] as const).map((m) => (
-              <button key={m} role="radio" aria-checked={mode === m} onClick={() => setMode(m)} className={`px-4 py-2 rounded-full text-sm border ${mode === m ? 'bg-primary text-primary-foreground border-primary' : ''}`} data-testid={`button-mode-${m}`}>{m === 'what-if' ? 'Explore strategy' : 'Create strategy'}</button>
+              <button key={m} role="radio" aria-checked={mode === m} onClick={() => setMode(m)} className={`px-4 py-2 rounded-full text-sm border ${mode === m ? 'bg-primary text-primary-foreground border-primary' : ''}`} data-testid={`button-mode-${m}`}>{m === 'what-if' ? 'What If? strategy' : 'Make It Weird strategy'}</button>
             ))}
           </div>
           <div className="mt-4 flex items-center gap-3">
@@ -114,7 +130,7 @@ export default function EnginePage() {
       </section>
 
       <section className="mt-20 grid md:grid-cols-2 gap-8">
-        <div><h2 className="text-2xl">What it is good at</h2><p className="mt-2 text-muted-foreground">Fast, private, repeatable prompts for imagination. Exploring consequences in structured categories. Remembering every branch you took.</p></div>
+        <div><h2 className="text-2xl">What it is good at</h2><p className="mt-2 text-muted-foreground">Fast, local, repeatable prompts for imagination. Exploring consequences in structured categories. Keeping branches in your saved What If? and Make It Weird projects.</p></div>
         <div><h2 className="text-2xl">What it cannot do</h2><p className="mt-2 text-muted-foreground">Understand nuance like a language model. Know facts outside its dictionary. Some phrasing will repeat across inputs, because it is written, not learned.</p></div>
       </section>
     </div>
