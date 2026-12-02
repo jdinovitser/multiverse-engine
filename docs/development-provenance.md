@@ -132,3 +132,37 @@ refers to the old script text.
 
 **Not run.** `pnpm run build` itself and the Vite builds, because the sandbox cannot
 install dependencies. This must be confirmed in Replit.
+
+## Platform directive, Phase 1, 2026-12-02 (branch `kiro/skeleton-foundation`)
+
+**Specs written by Kiro** (requirements, design and tasks each): `engine-evolution`, `what-if-causal-multiverse`, `weird-mutation-lab`, `comic-story-continuity`, `my-multiverse-persistence`, `platform-integration-demo`, plus `docs/roadmap.md`. Only `engine-evolution` has implemented tasks; the other five are plans with no tasks started.
+
+**Implemented (Phase 1, shared foundation)**
+- `graph.ts`: typed possibility graph, integrity validation, traversal, safe parsing.
+- `pipeline.ts`: seeded staged execution with traces, replay and fork.
+- `persistence.ts`: `CreativeRecord`, `RecordStore`, memory store, contract checker.
+- `session-graph.ts`: builds a graph from an existing session without changing it.
+- Public subpath exports, barrel exports, updated engine contract hook, `test:local` list, steering (architecture rules and a correction of stale statements in `product.md`).
+- No application, UI, API, database or Comic Lab file changed, and no existing generation behavior changed.
+
+**New tests:** `graph.test.ts` (6), `pipeline.test.ts` (8), `persistence.test.ts` (6), `session-graph.test.ts` (3, using real generated sessions), `foundation-boundaries.test.ts` (6). A deliberate forbidden import in `graph.ts` made the boundary test fail, then the change was reverted.
+
+### Checks actually executed (Kiro sandbox, no registry access, same method as before)
+
+| Check | Result |
+| --- | --- |
+| Engine package typecheck (original command) | Passed |
+| Strict typecheck of all new modules and their tests with Node typings | Passed |
+| `engine.test.ts` | 12 of 12 |
+| `core.test.ts` | 18 of 18 |
+| `graph.test.ts` | 6 of 6 |
+| `pipeline.test.ts` | 8 of 8 |
+| `persistence.test.ts` | 6 of 6 |
+| `session-graph.test.ts` | 3 of 3 |
+| `foundation-boundaries.test.ts` | 6 of 6 |
+| `weird-ideas.test.ts` | 7 of 7 |
+| `skeleton-baseline.test.ts` (hashes unchanged) | 3 of 3 |
+
+### Not run
+`pnpm install`, `test:local` through `tsx`, root typecheck, builds, the bundle-size test (the barrel now exports more), Comic Lab and navigation suites, the starter tests (not touched, last run in the previous entry), browser checks. The hook was updated but has not fired. Run these in Replit before treating Phase 1 as validated.
+

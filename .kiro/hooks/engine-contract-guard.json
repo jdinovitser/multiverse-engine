@@ -4,10 +4,10 @@
     {
       "name": "Engine contract guard",
       "trigger": "PostFileSave",
-      "matcher": "packages/possibility-engine/(core|index|strategies|random|types)\\.ts$",
+      "matcher": "packages/possibility-engine/(core|graph|pipeline|persistence|session-graph|index|strategies|random|types)\\.ts$",
       "action": {
         "type": "command",
-        "command": "pnpm --filter @workspace/scripts exec tsx --tsconfig tsconfig.tests.json --test ../packages/possibility-engine/core.test.ts ../packages/possibility-engine/skeleton-baseline.test.ts"
+        "command": "pnpm --filter @workspace/scripts exec tsx --tsconfig tsconfig.tests.json --test ../packages/possibility-engine/core.test.ts ../packages/possibility-engine/graph.test.ts ../packages/possibility-engine/pipeline.test.ts ../packages/possibility-engine/persistence.test.ts ../packages/possibility-engine/session-graph.test.ts ../packages/possibility-engine/foundation-boundaries.test.ts ../packages/possibility-engine/skeleton-baseline.test.ts"
       }
     }
   ]
