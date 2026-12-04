@@ -31,3 +31,6 @@ inclusion: always
 - Reusable engine modules (`core`, `graph`, `pipeline`, `persistence`, `session-graph`) may import only the local files listed in `foundation-boundaries.test.ts`. They never touch browser storage, React, the API or an application. Adapters for storage live with the app that owns the data.
 - Graph and pipeline state must be JSON-serializable so it can be saved and replayed. Existing sessions are read, never rewritten, to build graphs.
 - Specs for the platform phases are in `.kiro/specs/`: engine-evolution, what-if-causal-multiverse, weird-mutation-lab, comic-story-continuity, my-multiverse-persistence, platform-integration-demo. Update a spec's tasks only after the work was done and checked.
+- What If? causal branches go through `causalBranchStrategy` (`packages/possibility-engine/causal.ts`). Do not add branch logic to UI components. Never change a parent world when branching; repeat choices return to the existing branch.
+- Causal explanations show only the user's choice, text copied from the parent, and generated consequences labeled as story. Older branches without `cause` are reconstructed from saved data and say so.
+- The What If? map uses `sessionToGraph` and `graph.ts` traversal; do not reimplement lineage in the app.

@@ -194,3 +194,34 @@ No later roadmap phase, application integration, migration, public-release chang
 push or deployment was performed. The stabilization remains local until synchronization
 is approved. This entry does not claim that the Kiro hook fired.
 
+## Phase 2: What If? causal multiverse, 2026-12-02 (Kiro, branch `kiro/skeleton-foundation`, from `ec3f316`)
+
+Kiro implemented the `what-if-causal-multiverse` spec on top of the Replit-validated Phase 1 baseline. The Phase 1 stabilization changes were kept as they were.
+
+**New engine code:** `packages/possibility-engine/causal.ts`, a domain-aware causal branch strategy (`causalBranchStrategy`, run through `runStrategy`), a two-stage consequence pipeline (`runPipeline`), explanations, continuity facts and world comparison. `types.ts` gains the optional `BranchCause` and `Possibility.cause`. A `./causal` export was added. Legacy generation, `branchFromPossibility`, `continueExploration`, the barrel and the baseline hashes were not changed.
+
+**New What If? code:** `lineage-layout.ts` (map layout over `sessionToGraph`), `MultiverseMap.tsx`, `CausalPanel.tsx`, `BranchCompare.tsx`, `multiverse-map.css`, a `causal.ts` re-export, and `App.tsx` wiring. No changes to Make It Weird, Comic Lab, My Multiverse, the API server, the database schema or storage identifiers.
+
+**Tests written:** `causal.test.ts` (26), `causal-persistence.test.ts` (2, runs sessions through the real save-validation schema), `apps/what-if/lineage-layout.test.ts` (6), `apps/what-if/multiverse-map.test.tsx` (4 vitest component and journey tests, **not run**). They were added to `test:local` and the vitest config.
+
+**Kiro artifacts:** spec requirements, design and tasks updated; steering rules added; hook `.kiro/hooks/what-if-causal-guard.json` written (not triggered).
+
+### Checks actually executed (Kiro sandbox, no npm registry)
+
+Same method as earlier entries: the global TypeScript compiler, then Node's test runner. Suites marked † loaded zod 3.25 from the sandbox toolchain instead of the repository's pinned zod 4.6.7, so their results are indicative.
+
+| Suite | Result |
+| --- | --- |
+| Engine package typecheck; strict typecheck of new engine, layout and test files | Passed |
+| `engine` 12, `core` 18, `graph` 7, `pipeline` 12, `persistence` 8, `session-graph` 3, `foundation-boundaries` 7 | All passed |
+| `weird-ideas` 7, `skeleton-baseline` 3 (hashes unchanged), `storyteller` 12 | All passed |
+| `causal` 26, `lineage-layout` 6, `application-entrypoints` 7 | All passed |
+| `causal-persistence` 2 †, `facility` 16 † (run as ESM with type stripping) | All passed |
+| `application-boundaries`: entry graphs, compatibility exports, storage identifiers (4 of 6) | Passed |
+| New TSX components typechecked against minimal React stubs | Passed (not a real React typecheck) |
+
+Total offline: 150 passed, 0 failed.
+
+### Not run
+`pnpm install`, `test:local` through tsx, the vitest suites (navigation and the new What If? suite), Comic Lab and starter tests (code untouched), `api.test.ts`, root typecheck and `pnpm run build`, `test:bundle`, the two output-document checks in `test:applications`, and any browser check. The new hook has not fired.
+

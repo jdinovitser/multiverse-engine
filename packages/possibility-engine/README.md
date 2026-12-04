@@ -82,4 +82,13 @@ Public entries `@workspace/possibility-engine/graph`, `/pipeline` and `/persiste
 - `pipeline`: `runPipeline(definition, initial, { seed, stages? })` gives each stage its own seed and returns a trace. `replayTrace` checks a saved trace still reproduces. `forkPipeline` starts a new run from one recorded stage. Call `runPipeline` inside a strategy's `generate` with `context.seed`.
 - `persistence`: `CreativeRecord`, the `RecordStore` interface (revisioned `put` and `remove`), `createMemoryStore`, and `checkRecordStoreContract(factory)` to test any adapter. The contract check needs a store whose clock advances between writes.
 
-No application uses these yet. See `.kiro/specs/engine-evolution`.
+What If? uses `graph` and `session-graph` for its multiverse map and `pipeline` for branch consequences (Phase 2). See `.kiro/specs/engine-evolution`.
+
+## What If? causal branches (`@workspace/possibility-engine/causal`)
+
+Not exported from the barrel, so other apps do not load it.
+
+- `causalBranchStrategy`: a `StrategyDefinition` (id `what-if-causal-branch`). Input `{ possibility, category, decision? }`, output a new `Possibility` with `cause`.
+- `CONSEQUENCE_PIPELINE`: two stages, `diverge` (immediate) and `ripple` (longer-term).
+- `branchWithCause`, `continueCausally` (returns to an existing identical branch), `explainPossibility`, `compareWorlds`, `factsOf`, `domainOf`, `readCause`.
+- `Possibility.cause` (`BranchCause`) is optional. Sessions without it load unchanged.

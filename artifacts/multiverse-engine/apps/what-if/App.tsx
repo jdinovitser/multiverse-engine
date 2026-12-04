@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { Link } from 'wouter';
 import { CornerDownRight, DoorOpen, FlaskConical, GitBranch, RotateCcw, Shuffle, Sparkles } from 'lucide-react';
-import { CATEGORIES, usePageMeta, continueExploration, branchFromPossibility, type CategoryKey, type Possibility, type ExplorationSession } from '@/lib/engine';
+import { CATEGORIES, usePageMeta, branchFromPossibility, type CategoryKey, type Possibility, type ExplorationSession } from '@/lib/engine';
 import { createPortalSession, getPortalWorld, recordWorldDiscovery, changePortalRule, PORTAL_EXAMPLES, type PortalWorld, type DiscoveryKind } from '@/lib/facility';
 import { useExploration } from '@/hooks/use-exploration';
 import { WorldPlate } from '@/components/world-plate';
@@ -16,6 +16,10 @@ import { WorldExpedition } from '@/components/facility/world-expedition';
 import { reducedMotion } from '@/components/facility/share';
 import '@/components/facility/facility.css';
 import '@/components/facility/portal-chamber.css';
+import { continueCausally, type CausalContinuation } from './causal';
+import { MultiverseMap } from './MultiverseMap';
+import { CausalPanel } from './CausalPanel';
+import { BranchCompare } from './BranchCompare';
 
 const EXAMPLES = PORTAL_EXAMPLES;
 const RANDOM_QUESTIONS = [
@@ -49,6 +53,11 @@ export default function WhatIfPage() {
     (document.getElementById('world-name') as HTMLElement | null)?.focus({ preventScroll: true });
   });
   const open = (id: string) => { ex.setSelectedId(id); focusWorld(); };
+  const showMap = () => requestAnimationFrame(() => {
+    const map = document.getElementById('your-multiverse');
+    map?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    map?.focus({ preventScroll: true });
+  });
 
   const launch = (text: string) => {
     setFormError(null);
@@ -129,6 +138,14 @@ export default function WhatIfPage() {
       focusWorld();
     } catch (e) { ex.setError(e instanceof Error ? e.message : 'That rule could not be changed.'); }
   };
+  // Every new branch records its cause and uses the world's domain. The parent is never changed.
+  const branchFrom = (parentId: string, category: string, decision?: string, seed?: number) => {
+    const outcome: { result?: CausalContinuation } = {};
+    ex.update((cur) => { outcome.result = continueCausally(cur, parentId, category, decision, seed); return outcome.result.session; });
+    if (!outcome.result) return;
+    setNotice(outcome.result.existing ? 'You already opened this branch, so it is selected again. Nothing was duplicated.' : 'A new branch opened. The world it came from is unchanged and still in your map.');
+    focusWorld();
+  };
 
   return (
     <div className="facility facility-portal chamber min-h-[100dvh]">
@@ -156,6 +173,7 @@ export default function WhatIfPage() {
               <div key={p.id} className="ch-world-slot" data-numeral={['I','II','III','IV','V'][i] ?? String(i + 1)}><PossibilityCard p={p} index={i} variant="cinematic" active={p.id === ex.selectedId} favorite={s.favorites.includes(p.id)} onOpen={() => open(p.id)} onFavorite={() => ex.toggleFavorite(p.id)} /></div>
             ))}
           </div>
+          <div className="mt-10"><MultiverseMap session={s} selectedId={ex.selectedId} onSelect={open} /></div>
           {s.possibilities.some(p => p.portalWorld?.lineage) && (
             <div className="mt-6 f-panel p-5" data-testid="section-changed-worlds">
               <h3 className="font-display text-2xl">Worlds you changed</h3>
@@ -179,11 +197,13 @@ export default function WhatIfPage() {
               ) : (
                 <p role="alert" className="mt-10 f-alert">This world's details could not be read. The classic view below still works.</p>
               )}
+              <CausalPanel session={s} world={sel} onSelect={open} onShowMap={showMap} onBranch={(category, decision) => branchFrom(sel.id, category, decision)} />
+              <BranchCompare session={s} selectedId={ex.selectedId} onSelect={open} />
               <details className="mt-10 f-panel p-5" data-testid="details-classic-tools">
                 <summary className="cursor-pointer font-semibold">Classic tools: rooms, decisions, listen and branch</summary>
                 <WorldDetail key={sel.id} p={sel} projectId={projectId} onSave={ex.save} saved={ex.status === 'saved'} cat={activeCat} setCat={(c) => setUi({ activeCategory: c })} favorite={s.favorites.includes(sel.id)} onFavorite={() => ex.toggleFavorite(sel.id)}
-                  onFollow={(cat, decision) => { ex.update((cur) => continueExploration(cur, sel.id, cat, decision)); focusWorld(); }}
-                  onBranch={(cat) => { const next = branchFromPossibility({ possibility: sel, category: cat, seed: Date.now() }); ex.add(next, `branched: ${cat}`); }} />
+                  onFollow={(cat, decision) => branchFrom(sel.id, cat, decision)}
+                  onBranch={(cat) => branchFrom(sel.id, cat, undefined, Date.now())} />
               </details>
             </>
           ) : (
