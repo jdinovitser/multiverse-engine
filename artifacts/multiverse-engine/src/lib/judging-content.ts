@@ -1,0 +1,61 @@
+import { architectureSnapshot } from './architecture-evidence';
+
+/** Shared presentation claims. Architecture and judging UI consume these;
+ * the future demo script identifies this same contract before recording. */
+export const submissionStory = {
+  position: 'Not three apps. A reusable foundation.',
+  promise: 'One foundation. Infinite possibilities.',
+  foundationPitch: 'Two distinct creative applications. One reusable TypeScript foundation. An extensible architecture made possible through Kiro-assisted engineering.',
+  opening: 'The Multiverse Engine began with existing creative experiences. Through specification-driven development with Kiro, we developed a reusable TypeScript foundation that allows different applications to share execution infrastructure while retaining their own creative rules.',
+  skeletonDistinction: "The Skeleton Crew demonstration is not simply that several applications exist in one repository. It is that distinct applications consume a common, reusable execution foundation, while a separate starter proves that new strategies can be added without importing either application's interface.",
+  attribution: architectureSnapshot.attribution,
+  demo: { available: false, status: 'The revised demo is scripted, not yet recorded or published. No approved video link is available.' },
+};
+
+export const judgingApplications = [
+  {
+    id: 'what-if', name: 'What If?', href: '/explore', consumesCore: true,
+    premise: 'What if the ocean floated above the clouds?',
+    summary: 'Turn a question into alternate worlds, then explore places, people and secrets.',
+    features: ['Scenario generation', 'World exploration and discoveries', 'Saved experiences'],
+    steps: ['Enter “What if the ocean floated above the clouds?” and choose “Open the portal”.', 'Open “The Hanging Sea” and look for the traveling market following a whale’s shade.', 'Choose “Explore this world” to reveal a place. Notice the character and secret discovery options.', 'If saving, wait for confirmation. Browser identity controls access to saved projects.'],
+    lookFor: 'One question becomes a specific world worth exploring. World-specific rules use the shared execution foundation.',
+    boundary: 'Causal timelines and outcome comparisons belong to the unverified Phase 2 work, not this completed-feature list.',
+  },
+  {
+    id: 'make-it-weird', name: 'Make It Weird', href: '/create', consumesCore: true,
+    premise: 'An ordinary umbrella becomes something extraordinary.',
+    summary: 'Turn everyday objects into three inventions, choose a favorite and develop a variation.',
+    features: ['Three generated invention concepts', 'Selection and creative variations', 'Original ideas preserved'],
+    steps: ['Enter “an umbrella”, choose “Very weird”, then select “Create 3 ideas”.', 'Choose “The Walking Umbrella”: its description gives the umbrella legs so it follows you home.', 'Choose “Make it stranger” to create a new fictional version.', 'Find both versions in “Your ideas” and reopen the original. It has not been rewritten.'],
+    lookFor: 'Different creative rules and a different interface, using the same runner. Variations preserve their original idea.',
+    boundary: 'Walking and rewinding describe fictional inventions, not physical or time-reversal capabilities of the software.',
+  },
+  {
+    id: 'comic-lab', name: 'Comic Lab', href: '/comic-lab/', consumesCore: false,
+    premise: 'Turn saved characters into illustrated stories.',
+    summary: 'Build a cast, select saved characters or teams and create a comic you can read.',
+    features: ['Saved character and team selection', 'Comic creation with local SVG illustrations', 'Illustrated preview and book reader'],
+    steps: ['Create and save an original character in Comic Lab, or use one already in your browser collection.', 'Open Comics, start a comic book and select saved characters or teams from the cast picker.', 'Enter a title and concept, then choose “Create comic book” to inspect the illustrated preview.', 'Choose “Save and read” and turn a page in the reader.'],
+    lookFor: 'A saved character becomes part of an illustrated book. This third experience has its own local creative engine.',
+    boundary: 'Not a Possibility Engine consumer. Browser-only saves and a finite original SVG vocabulary; no cloud sync or paid image generation.',
+  },
+] as const;
+
+export const kiroEngineeringSteps = [
+  { title: 'Requirements', detail: 'Kiro worked from structured, Replit-authored requirements defining the reusable foundation.' },
+  { title: 'Architecture', detail: 'Project steering separated application-specific rules from reusable execution behavior.' },
+  { title: 'Implementation', detail: 'Kiro implemented the generic contract, runner, registry, validation, seeded execution support and explicit failures.' },
+  { title: 'Integration', detail: 'Kiro adapted the existing What If? and Make It Weird generation paths to the shared core. Separate application-entry preparation was earlier Replit work.' },
+  { title: 'Extensibility', detail: 'Kiro added a writing warm-up starter that imports only the public core, not either application interface.' },
+  { title: 'Testing', detail: 'Kiro added foundation, starter and baseline-protection tests. Replit subsequently stabilized and independently checked the workspace.' },
+] as const;
+
+/** Labels supplied by the judging brief, not self-assigned scores. */
+export const judgingCriteria = [
+  { title: 'Potential impact', why: 'Help creators get past the blank page and give developers a working foundation for another creative application.', evidence: 'Try the three creative experiences and inspect the independent writing starter.', href: '#applications' },
+  { title: 'Technological implementation', why: 'Generic TypeScript contracts, one runner, registry dispatch, validation, seeded repeatability and explicit failures are integrated into two real generation paths.', evidence: 'Inspect actual core, adapter and test excerpts, then the recorded validation.', href: '#proof' },
+  { title: 'Design', why: 'Distinct visual identities and interaction models support different creative jobs within a recognizable ecosystem.', evidence: 'Compare the working portal explorer, invention creator and comic studio.', href: '#applications' },
+  { title: 'Innovation / Idea', why: 'The reuse is behavioral, not just visual: different creative strategies share execution, and an unrelated starter can use the core independently.', evidence: 'Select consumers in the diagram and inspect the starter. Phase 2 is an unverified next extension.', href: '#foundation' },
+  { title: 'Presentation', why: 'An engine-first story connects the creator journeys, Kiro’s engineering contribution and evidence a judge can inspect.', evidence: 'Use this guide and the Architecture page. The revised video and public repository are not available yet.', href: '#submission-status' },
+] as const;

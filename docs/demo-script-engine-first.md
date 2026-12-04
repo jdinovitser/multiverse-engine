@@ -10,6 +10,32 @@
 
 **Opening promise:** “Give it an idea—and see what else it can become.”
 
+## Shared submission facts
+
+Architecture (`/architecture`), the official judging walkthrough
+(`/judge-guide.html`, with `/judges-guide` preserved), and any future approved
+recording use `artifacts/multiverse-engine/src/lib/judging-content.ts` for the
+verified feature list and `src/lib/architecture-evidence.ts` in that same
+frontend for attribution, architecture, starter output and dated test results.
+Do not introduce separate feature claims for the video.
+
+- **Position:** Not three apps. A reusable foundation.
+- **Consumers:** What If? and Make It Weird consume the core; the writing warm-up
+  is an independent starter. Comic Lab has its own local engine.
+- **Attribution:** Kiro was used to engineer the reusable foundation, guided by project specifications and architecture steering. The original application experiences provided the starting point. Replit subsequently supported stabilization and verification of the complete project.
+- **Phase 2:** Upstream implementation · Replit validation pending.
+  Causal branching, timelines and comparison are not completed-feature claims
+  for this cut. Re-verify the branch and update the shared evidence before adding
+  such a scene; no new Phase 2 narration is approved by this document.
+- **Verification:** The 242-check foundation report is dated December 2, 2026.
+  The separate 74-check engineering-showcase record is dated December 4, 2026.
+  These are historical recorded runs, not live totals to combine, a newly rerun
+  full suite, or public-release approval. Any later guide-specific validation is
+  recorded separately in `docs/judges-guide.md`.
+- **Availability:** The repository remains private. The revised demo is a script,
+  not an approved recording or published video. Do not link the rejected cut.
+- **Closing:** One foundation. Infinite possibilities.
+
 ## 1. Exact narration and timed storyboard
 
 ### 00:00–00:20 — Meet the Possibility Engine
@@ -92,7 +118,7 @@
 
 **Shots and reveal**
 - **02:05–02:13:** Hold and crop the real starter output so the creative result, not the command syntax, is the focus:
-  - “Write a letter to a lighthouse explaining why you are leaving.”
+  - “Write a letter to lighthouse explaining why you are leaving.”
   - “Constraint: Include one smell and one sound.”
   - Label: “Working developer starter — actual output.” It is a command-line example, not a fourth finished app.
 - **02:13–02:20:** Return briefly to the accurate relationship visual, emphasizing the additional starter consumer. The visual explains reuse; it must not imply automatic content transfer among the apps.

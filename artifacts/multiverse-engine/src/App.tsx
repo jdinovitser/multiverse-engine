@@ -11,6 +11,8 @@ const MadScientistLabPage = lazy(() => import('@/pages/mad-scientist-lab'));
 const MultiversePage = lazy(() => import('@/pages/multiverse'));
 const HistoryPage = lazy(() => import('@/pages/history'));
 const EnginePage = lazy(() => import('@/pages/engine'));
+const ArchitecturePage = lazy(() => import('@/pages/architecture'));
+const JudgesGuidePage = lazy(() => import('@/pages/judges-guide'));
 
 export default function App() {
   return <ApplicationRuntime>
@@ -25,6 +27,9 @@ export default function App() {
       <Route path="/saved" component={MultiversePage} />
       <Route path="/history" component={HistoryPage} />
       <Route path="/engine" component={EnginePage} />
+      <Route path="/architecture" component={ArchitecturePage} />
+      <Route path="/judges-guide" component={JudgesGuidePage} />
+      <Route path="/judge-guide.html" component={JudgesGuidePage} />
       <Route component={NotFound} />
     </Switch>
   </ApplicationRuntime>;

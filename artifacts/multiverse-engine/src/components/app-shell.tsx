@@ -11,11 +11,16 @@ const WORKSPACE_NAV = [
   { href: '/multiverse', label: 'Saved projects', match: ['/multiverse', '/saved'] },
   { href: '/history', label: 'Activity', match: ['/history'] },
 ];
+const PLATFORM_NAV = [
+  { href: '/architecture', label: 'Architecture', match: ['/architecture'] },
+  { href: '/judges-guide', label: "Judges' Guide", match: ['/judges-guide', '/judge-guide.html'] },
+];
 const isActive = (loc: string, m: string[]) => m.some((x) => (x === '/' ? loc === '/' : loc.startsWith(x)));
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [location] = useLocation();
   const [open, setOpen] = useState(false);
+  const platform = isActive(location, ['/architecture', '/judges-guide', '/judge-guide.html']);
   const lab = location.startsWith('/make-it-weird') || location.startsWith('/create') || location.startsWith('/lab');
   return (
     <div className={`min-h-[100dvh] flex flex-col ${lab ? 'lab lab-grid' : 'starfield'}`}>
@@ -47,6 +52,12 @@ export function AppShell({ children }: { children: ReactNode }) {
             })}
             <a href="/comic-lab/" className="px-3 py-2 text-sm rounded-full text-[#da8051] hover:text-foreground" data-testid="link-nav-comic-lab"><span className="mr-2 font-mono text-xs opacity-60" aria-hidden="true">03</span>Comic Lab</a>
           </nav>
+          <nav className="hidden xl:flex items-center gap-1 border-l pl-4" aria-label="Platform">
+            {PLATFORM_NAV.map((n) => {
+              const active = isActive(location, n.match);
+              return <Link key={n.href} href={n.href} data-testid={`link-platform-${n.href.slice(1)}`} aria-current={active ? 'page' : undefined} className={`px-3 py-2 font-mono text-xs uppercase tracking-[0.14em] rounded-full transition-colors ${active ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}>{n.label}</Link>;
+            })}
+          </nav>
           <button className="xl:hidden flex items-center gap-2 p-2 -mr-2 text-sm" aria-label={open ? 'Close app menu' : 'Choose an app'} aria-expanded={open} aria-controls="app-menu" onClick={() => setOpen((o) => !o)} data-testid="button-menu">
             Apps {open ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -61,8 +72,15 @@ export function AppShell({ children }: { children: ReactNode }) {
             <a href="/comic-lab/" className="py-3 font-display text-xl italic text-[#da8051]" data-testid="link-mobile-comic-lab"><span className="mr-3 font-mono text-xs not-italic opacity-60" aria-hidden="true">03</span>Comic Lab</a>
           </nav>
         )}
+        {open && (
+          <nav className="xl:hidden border-t px-5 py-3 flex flex-wrap gap-x-6" aria-label="Platform">
+            {PLATFORM_NAV.map((n) => (
+              <Link key={n.href} href={n.href} onClick={() => setOpen(false)} aria-current={isActive(location, n.match) ? 'page' : undefined} className="py-3 kicker hover:text-primary" data-testid={`link-mobile-platform-${n.href.slice(1)}`}>{n.label}</Link>
+            ))}
+          </nav>
+        )}
       </header>
-      {location !== '/' && (
+      {location !== '/' && !platform && (
         <div className="no-print border-b bg-background/50">
           <div className="mx-auto max-w-7xl px-5 py-3 flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm font-medium">
