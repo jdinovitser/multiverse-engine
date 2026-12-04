@@ -112,3 +112,45 @@ mtime_ms = 1796404471101
 storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:d613108c-1122-4612-acf3-e23ddb02171a/c82d1469-553d-4d72-96f6-da5f99d6dc86/2d558396-8fa4-41a9-83a6-da32024a0169"
 storage_version_token = "1796404552971653"
 content_type = "text/markdown"
+
+[[outputs]]
+id = "nN-1Wperhe6YOXS6U2nWj"
+uri = "file://generated-artifacts/kiroween-final-demo-2026/multiverse-engine-kiroween-2026-final.mp4"
+type = "video"
+title = "Final Kiroween demo — narrated 2:50"
+description = "1920×1080 MP4 with AI narration, original quiet music and captions. Fresh real footage; each flagship gets 30 seconds. Includes authentic Kiro evidence. Fully decoded and browser-playback checked with audio."
+logical_id = "2d1ac5e6-348a-4760-87be-f4bd99d34442"
+content_hash = "sha256:ac8a62e06447c7a7245a184079dd99f4ae913d82b32aeb7c5282c65abec19410"
+size = 13462507
+mtime_ms = 1796406187129
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:d613108c-1122-4612-acf3-e23ddb02171a/2d1ac5e6-348a-4760-87be-f4bd99d34442/62670765-36e4-41af-8736-3740c717e29b"
+storage_version_token = "1796406726776347"
+content_type = "video/mp4"
+
+[[outputs]]
+id = "uBDLl03AOVd9H5rfFFtBH"
+uri = "file://generated-artifacts/kiroween-final-demo-2026/narration-and-shot-list.md"
+type = "text"
+title = "Complete narration and timed shot list"
+description = "All spoken copy, the seven-scene timeline, actual app interactions and recording/editing instructions."
+logical_id = "e181fa03-4739-417e-89f9-4767f432318c"
+content_hash = "sha256:287c0e41934f2421fcd28a4b7cdb4aec92ff1924ea6112d8458df4dcb7766f6a"
+size = 5327
+mtime_ms = 1796406157481
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:d613108c-1122-4612-acf3-e23ddb02171a/e181fa03-4739-417e-89f9-4767f432318c/12c2c2c7-073a-47a1-8c10-7c9d2130d808"
+storage_version_token = "1796406727172150"
+content_type = "text/markdown"
+
+[[outputs]]
+id = "2v3YzWOCJgPRjvHBfsyf8"
+uri = "file://generated-artifacts/kiroween-final-demo-2026/production-notes.md"
+type = "text"
+title = "Production evidence and verification notes"
+description = "Actual Kiro files shown, architecture and attribution disclosures, video/audio results, exact file path and remaining human-review limits."
+logical_id = "91aa88ca-b8d1-4121-9606-fe205b2d2dc9"
+content_hash = "sha256:0f70a7bbe5dc09f5f7d6db45093a1af5d326aa090cd2241a8936c39eb7eddd73"
+size = 6928
+mtime_ms = 1796406661424
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:d613108c-1122-4612-acf3-e23ddb02171a/91aa88ca-b8d1-4121-9606-fe205b2d2dc9/0986d1ec-9bf0-451a-a681-0855499fdae5"
+storage_version_token = "1796406727580943"
+content_type = "text/markdown"
