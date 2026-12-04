@@ -27,6 +27,15 @@ if (!basePath) {
   );
 }
 
+// Optional build-only selection; the managed artifact keeps its original inputs.
+const standaloneApp = process.env.STANDALONE_APP;
+if (standaloneApp && standaloneApp !== 'what-if' && standaloneApp !== 'make-it-weird') {
+  throw new Error('STANDALONE_APP must be what-if or make-it-weird.');
+}
+const standaloneRoot = standaloneApp
+  ? path.resolve(import.meta.dirname, '../../apps', standaloneApp)
+  : undefined;
+
 export default defineConfig({
   base: basePath,
   plugins: [
@@ -59,13 +68,14 @@ export default defineConfig({
     },
     dedupe: ['react', 'react-dom'],
   },
-  root: path.resolve(import.meta.dirname),
+  root: standaloneRoot ?? path.resolve(import.meta.dirname),
+  publicDir: path.resolve(import.meta.dirname, 'public'),
   build: {
-    outDir: path.resolve(import.meta.dirname, 'dist/public'),
+    outDir: standaloneRoot ? path.resolve(standaloneRoot, 'dist') : path.resolve(import.meta.dirname, 'dist/public'),
     emptyOutDir: true,
     manifest: true,
     rollupOptions: {
-      input: {
+      input: standaloneRoot ? { application: path.resolve(standaloneRoot, 'index.html') } : {
         collection: path.resolve(import.meta.dirname, 'index.html'),
         judgeGuide: path.resolve(import.meta.dirname, 'judge-guide.html'),
         whatIf: path.resolve(import.meta.dirname, 'apps/what-if/index.html'),

@@ -53,6 +53,8 @@ competition submission are separate operations; see the dated
 [final correction and validation report](docs/final-submission-validation.md)
 for the checked revision and remaining gates. Neither a passing test nor this
 README authorizes a push, deployment or visibility change.
+For the subsequent dependency/build repair, clean-checkout results and live
+save-service investigation, see [final execution evidence](docs/final-repository-repair.md).
 
 The new **2:50 narrated demo has been exported locally** for review. A public
 YouTube URL is still required before submission; no unavailable video is linked
@@ -99,15 +101,35 @@ pnpm --filter @workspace/engine-starter start --theme lighthouse --seed 42
 ## Checks and builds
 
 ```sh
-pnpm --filter @workspace/scripts exec tsx --test ../packages/possibility-engine/engine.test.ts
+pnpm run build
+pnpm --filter @workspace/scripts test:local
+pnpm run test:starter
+pnpm run test:navigation
+pnpm --filter @workspace/multiverse-engine test:applications
+pnpm --filter @workspace/multiverse-engine test:bundle
+# Independent canonical application builds (do not replace managed outputs):
+pnpm --filter @workspace/what-if build:app
+pnpm --filter @workspace/make-it-weird build:app
+pnpm --filter @workspace/comic-lab build
+pnpm --filter @workspace/multiverse-engine test:standalone-builds
+# Integration checks: running configured development API/proxy required.
 pnpm --filter @workspace/scripts exec tsx --test ../packages/possibility-engine/api.test.ts
-pnpm --filter @workspace/scripts exec tsx --test ../packages/possibility-engine/storyteller.test.ts
-pnpm --filter @workspace/api-server typecheck
-pnpm --filter @workspace/multiverse-engine typecheck
-PORT=19149 BASE_PATH=/ pnpm --filter @workspace/multiverse-engine build
 ```
 
-The frontend output is `artifacts/multiverse-engine/dist/public/`. Serve it with SPA fallback and the accompanying `/api` server. API integration tests require the running preview proxy. Publishing to another origin does not transfer the anonymous cookie or old localStorage saves.
+The managed frontend output remains `artifacts/multiverse-engine/dist/public/`.
+The two build-only standalone commands use each canonical application's own
+`index.html` and emit to `apps/what-if/dist/` and `apps/make-it-weird/dist/`;
+they do not overwrite the managed collection build. Comic Lab's existing build
+still emits to `artifacts/comic-lab/dist/public/`. Shared Vite tooling is reused,
+not application source copied. Outputs are ignored by Git.
+
+Run the three existing managed workflows in Replit for the platform, API and
+Comic Lab. Outside Replit, hosting must provide the same-origin `/api` reverse
+proxy, the `/comic-lab/` mount and SPA fallback; the source does not bundle a
+database or secret configuration. What If?/Make It Weird require their configured
+API, while Comic Lab saves only in that browser. API integration tests require
+the running preview proxy. Publishing to another origin does not transfer the
+anonymous cookie or old localStorage saves.
 
 ## Repository map
 

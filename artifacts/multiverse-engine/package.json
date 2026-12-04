@@ -10,6 +10,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test:navigation": "vitest run --config vitest.config.ts",
     "test:bundle": "node --test tests/bundle.test.mjs",
+    "test:standalone-builds": "node --test tests/standalone-builds.test.mjs",
     "test:applications": "node --test tests/application-boundaries.test.mjs tests/source-ownership.test.mjs"
   },
   "devDependencies": {

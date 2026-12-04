@@ -8,6 +8,7 @@
     "./*": "./src/*"
   },
   "scripts": {
+    "build:app": "STANDALONE_APP=what-if PORT=${PORT:-19149} BASE_PATH=${BASE_PATH:-/} vite build --config ../../artifacts/multiverse-engine/vite.config.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
