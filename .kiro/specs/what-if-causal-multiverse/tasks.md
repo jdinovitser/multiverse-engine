@@ -1,6 +1,6 @@
 # What If? Causal Multiverse: tasks
 
-Checked items were done by Kiro and verified with the offline automated checks listed in `docs/phase-2-handoff.md`. Unchecked items have not been run.
+Checked implementation items were done by Kiro and verified with the offline automated checks listed in `docs/phase-2-handoff.md`. The separate Replit validation section records subsequent checks without attributing them to Kiro. Unchecked validation items remain incomplete or unverified.
 
 - [x] Facts and cause model with seeded tests (`causal.ts`, `causal.test.ts`)
 - [x] Domain-keyed branch events with a no-shared-sentence test across domains
@@ -12,7 +12,11 @@ Checked items were done by Kiro and verified with the offline automated checks l
 - [x] Comparison of two to four worlds (`compareWorlds`, `BranchCompare.tsx`)
 - [x] Save-validation compatibility test for new and older sessions (`causal-persistence.test.ts`)
 - [x] Hook `what-if-causal-guard` written (not yet triggered)
-- [ ] Run the vitest component suite `apps/what-if/multiverse-map.test.tsx` (needs installed dependencies)
-- [ ] Root `pnpm run build` and `test:bundle` with the new What If? code
-- [ ] Browser pass on desktop and mobile, including save and reload
+## Replit validation — 2026-12-04
+
+Actual results and limitations: `docs/phase-2-validation.md`.
+
+- [x] Run the vitest component suite `apps/what-if/multiverse-map.test.tsx` with installed dependencies
+- [x] Root `pnpm run build` and `test:bundle` with the new What If? code
+- [ ] Complete every desktop/mobile handoff browser step; the focused branching, comparison and save/reload journey passed, with remaining limits recorded in the validation report
 - [ ] Original-browser saved-content check (carried over from Phase 1)
