@@ -13,6 +13,31 @@ export interface Possibility {
   originalInput: string; seed: number; mode: Mode; weirdness: Weirdness;
   experiment?: LabExperiment;
   portalWorld?: PortalWorld;
+  /** Recorded when a What If? branch is created with `branchWithCause`. Absent on older branches. */
+  cause?: BranchCause;
+}
+/**
+ * Why a branch exists, written when the branch is created and built only from the parent's
+ * own recorded data and the user's choice. `driver` is exact text from the parent.
+ */
+export interface BranchCause {
+  version: 1;
+  parentId: string;
+  /** Domain key of the world, for example `sleep` or `sky-ocean`. */
+  domain: string;
+  /** Domain plus category, for example `sleep/society`. Distinguishes events across unrelated worlds. */
+  eventKey: string;
+  trigger: { kind: 'decision' | 'exploration'; category: string; label: string };
+  changed: string;
+  because: string;
+  driver: string;
+  /** Same text as `consequences.immediate`. Kept as a short summary field. */
+  outcome: string;
+  /** Generated story consequences. Fiction from local templates, not predictions. */
+  consequences: { immediate: string; longTerm: string };
+  /** Open questions this branch raises. They are not claims about what will happen. */
+  raises: string[];
+  facts: { inherited: string[]; added: string[]; overridden: { before: string; after: string }[] };
 }
 export interface PossibilitySet { possibilities: Possibility[]; seed: number; diversity: number; surprise: number; classification: string; keywords: string[]; notice?: string }
 export interface GenerationStrategy { mode: Mode; generate(input: EngineInput, context: EngineContext, seed: number): Possibility[] }

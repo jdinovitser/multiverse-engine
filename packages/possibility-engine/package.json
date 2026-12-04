@@ -8,7 +8,8 @@
     "./core": "./core.ts",
     "./graph": "./graph.ts",
     "./pipeline": "./pipeline.ts",
-    "./persistence": "./persistence.ts"
+    "./persistence": "./persistence.ts",
+    "./causal": "./causal.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit --target es2022 --module esnext --moduleResolution bundler --strict --lib es2022,dom index.ts"

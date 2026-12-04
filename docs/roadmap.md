@@ -5,7 +5,7 @@ Source of truth for scope: the six specs in `.kiro/specs/`. This page only order
 | Spec | Capabilities that exist | Partial | To build | Depends on | Phase | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | `engine-evolution` | Strategy runner, registry, branch/mutate/combine/compare, sessions; graph, pipeline, store interface | Original-browser saved-content verification | No application integration in this phase | `skeleton-foundation` | 1 | Replit checks passed; historical-browser check pending |
-| `what-if-causal-multiverse` | Origins, decisions, combine, portal worlds, rules | Lineage, compare | Graph view, causes, inherited facts, domain events | Phase 1 | 2 | Not started |
+| `what-if-causal-multiverse` | Origins, decisions, combine, portal worlds, rules | Lineage, compare | Graph view, causes, inherited facts, domain events | Phase 1 | 2 | Implemented; offline tests pass; Replit build and browser checks pending |
 | `weird-mutation-lab` | Object templates, levels, lab experiments | Session history | Eight stages, trace UI, replay, fork | Phase 1 | 3 | Not started |
 | `comic-story-continuity` | Dossiers, frozen cast, per-book continuity, validation | Continuity data unchecked | Story bible, audit, bible views | None (independent) | 4 | Not started |
 | `my-multiverse-persistence` | `/multiverse` tabs, server projects, activity, favorites | Comic Lab storage is separate | Combined list, read-only Comic Lab adapter | Phase 1, ideally 2 to 4 | 5 | Interface only |
