@@ -1,5 +1,8 @@
 # Multiverse Engine
 
+Developed specifically for **Kiroween 2026 — Skeleton Crew**, with Kiro as an
+active development tool for the reusable foundation and its evolution.
+
 ## Three first-class applications. One reusable foundation.
 
 What If?, Make It Weird and Comic Lab are equally important flagship applications.
@@ -12,6 +15,7 @@ The **Possibility Engine** is the reusable TypeScript foundation, not another ap
 | **COMIC LAB** | Build characters, heroes, villains, teams and comic universes. | [Open Comic Lab](https://multiverse-engine.replit.app/comic-lab/) |
 
 **Start here:** [All apps](https://multiverse-engine.replit.app/) ·
+[How Kiro Built the Foundation](#how-kiro-built-the-foundation) ·
 [Judges’ Guide](docs/judges-guide.md) ([live walkthrough](https://multiverse-engine.replit.app/judge-guide.html)) ·
 [Architecture](docs/architecture.md) ([live evidence](https://multiverse-engine.replit.app/architecture)) ·
 [Actual Kiro contribution](docs/KIRO-CONTRIBUTION.md) ·
@@ -34,10 +38,55 @@ This technical distinction is not a hierarchy of product importance.
 What If? and Make It Weird still share their existing Replit frontend/API;
 Comic Lab keeps its independent frontend. No new production services are needed.
 
-Kiro implemented the reusable strategy contract, runner, registry, adapters,
-starter and tests, then the What If? causal extension. Replit performed original
-app development, entry preparation, stabilization and independent validation;
-the source migration is Replit work, not a new Kiro contribution.
+## How Kiro Built the Foundation
+
+Kiro was used for substantive architecture and implementation work, not merely
+considered for future use. Development proceeded through the dedicated
+**`kiro/skeleton-foundation`** branch. Recorded handoffs, contribution records,
+implementation diffs and preserved Git history document the work:
+
+| Kiro contribution | Implemented result | Evidence |
+| --- | --- | --- |
+| Reusable Possibility Engine contract | `StrategyDefinition`, seeded `runStrategy`, explicit errors, strategy registry and built-in application adapters in `packages/possibility-engine/`. | [`fcc76d5`](https://github.com/jdinovitser/multiverse-engine/commit/fcc76d59009eab69036e7f3c85371ec84be34880) |
+| Extensible starter and application boundaries | Independent writing-warmup strategy, CLI and tests in `examples/engine-starter/`; checks that the What If? and Make It Weird entry graphs reach the shared core. | [`fcc76d5`](https://github.com/jdinovitser/multiverse-engine/commit/fcc76d59009eab69036e7f3c85371ec84be34880) |
+| Phase 1 shared architecture | Possibility graph, staged pipeline, persistence interfaces, session-to-graph adapter, tests and roadmap specifications. | [`be9e77a`](https://github.com/jdinovitser/multiverse-engine/commit/be9e77a550b14532358f17df095c4f9af4d4b416) |
+| Phase 2 causal exploration | What If? causal strategy, explanations, branch comparisons, lineage map/layout and associated tests. | [`422a58e`](https://github.com/jdinovitser/multiverse-engine/commit/422a58ee1f0b6fc262f00c202abb3149807fd379) |
+
+These are the shared contracts, packages and integration boundaries behind the
+three-application platform. **WHAT IF?**, **MAKE IT WEIRD** and **COMIC LAB**
+are equally important flagship products. What If? and Make It Weird directly
+reuse the shared runner; Comic Lab currently retains its independent local
+domain engine and browser saves. It is not claimed as a third runner consumer.
+
+Replit performed initial application development, entry preparation,
+stabilization and independent verification. The later move into three root
+`apps/` folders and extraction of the shared React runtime were Replit work,
+not additional Kiro authorship. No claim is made that Kiro wrote every line.
+See [How Kiro was actually used](docs/KIRO-CONTRIBUTION.md) for attribution,
+specifications, steering, executed checks and their limits. Configured Kiro
+hooks are preserved, but successful hook execution is not claimed.
+
+## Why Skeleton Crew
+
+- **A reusable foundation:** the UI-independent TypeScript engine exposes a
+  strategy contract, deterministic runner, registry and explicit failure behavior.
+- **Distinct applications demonstrating reuse:** What If? and Make It Weird
+  have real implementations and browser entries in separate `apps/` folders,
+  with different strategies and user journeys—not simply differently named routes.
+  Comic Lab is the equally prominent third flagship with its own domain engine.
+- **A working extension example:** `examples/engine-starter/` consumes only the
+  public core to implement an unrelated writing-warmup application without
+  either creative app's UI, the browser runtime or API credentials.
+- **Modular expansion:** `packages/possibility-engine/`,
+  `lib/creative-platform-react/` and the app-owned implementations separate
+  reusable contracts, shared browser behavior and product-specific logic.
+- **Recorded Kiro-assisted engineering:** the dedicated development branch,
+  implementation commits, root `.kiro/` specifications/steering/configured hooks
+  and provenance records document the foundation work and later verification.
+
+This explains the implemented submission structure; it is not a claim that
+organizers have certified eligibility or that every roadmap item is complete.
+
 See [foundation status and checks](docs/skeleton-foundation.md),
 [actual provenance](docs/development-provenance.md) and
 [submission gates](docs/submission-checklist.md).
@@ -175,7 +224,8 @@ Only installed `localService` voices are eligible. The app prefers American Engl
 
 ## Honest provenance
 
-The original experiences and app-entry preparation were Replit work. Kiro's
+Within this contest project, the initial experiences and app-entry preparation
+were Replit work. Kiro's
 documented foundation and causal-multiverse implementations are distinct later
 contributions; Replit subsequently stabilized and verified them. Configured
 Kiro hooks are not proof of hook execution. The supplied brief referred to

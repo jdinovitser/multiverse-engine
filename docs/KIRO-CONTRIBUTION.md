@@ -2,6 +2,11 @@
 
 ## Summary
 
+Multiverse Engine was developed specifically for **Kiroween 2026 — Skeleton
+Crew**. Kiro was an active engineering tool on the dedicated
+`kiro/skeleton-foundation` development branch, not a proposed future addition.
+The repository history and recorded handoffs below identify its actual work.
+
 Multiverse Engine has **three equal flagship applications**: What If?, Make It
 Weird and Comic Lab. Kiro helped engineer the reusable **Possibility Engine**
 foundation and the What If? causal extension. It did not create the original
@@ -38,7 +43,9 @@ solely on providing these requirements.
 **Replit's other work:** original applications, original creative strategies and
 artwork, foundation requirements/entry preparation, release review, integration,
 browser/build verification, presentation and the locally exported narrated demo.
-Earlier project work is disclosed, not retroactively attributed to Kiro.
+Earlier stages of this contest project are disclosed, not retroactively
+attributed to Kiro. “Earlier” refers to their position in the development
+sequence; it does not assert that the project predates the contest.
 
 ## Specifications and steering
 

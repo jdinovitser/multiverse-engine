@@ -4,11 +4,13 @@ inclusion: always
 # Engineering conventions
 
 - Keep engine contracts strongly typed and independent of React.
-- Both applications use the same engine with different strategies.
+- What If? and Make It Weird use the shared engine with different strategies.
+  Comic Lab is an equal flagship with its own local domain engine and storage.
 - Each app has an actual source root and dedicated HTML/bootstrap under the
-  existing frontend's apps folder. Keep canonical routes and standalone entries
-  on the same implementations; never import the collection router from an app entry.
-- Keep optional browser/API persistence separate from the future public pure core.
+  repository's root `apps/` directory. Preserve existing frontend service wrappers,
+  canonical routes and standalone entries on the same implementations; never
+  import the collection router from an app entry.
+- Keep optional browser/API persistence separate from the implemented public pure core.
 - Preserve stored mode values, recovery keys, cookies, API contracts and Comic Lab.
 - Skeleton Foundation is implemented (see `.kiro/specs/skeleton-foundation`); its tasks file lists what is verified and what is still open.
 - Preserve parent lineage, original premises, and decisions through continuation.

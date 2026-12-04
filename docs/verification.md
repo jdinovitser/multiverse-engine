@@ -57,4 +57,9 @@ The runtime source and dependency audit found no paid image/audio provider integ
 
 The version comparison and restore-as-separate-project UI controls were implemented but not exercised by browser automation; the duplicate-from-version API path was covered by the integration check.
 
-Both creative applications are independently addressable routes using a shared engine and deployment, not independently hosted services. No Kiro run or supplied legacy door-asset integration is claimed.
+At this November 27 first-build checkpoint, the two then-existing creative
+applications were independently addressable routes sharing an engine and
+deployment, not independently hosted services. This report predates the actual
+Kiro implementation; it does not negate the later, documented
+[foundation and causal-extension contributions](KIRO-CONTRIBUTION.md).
+Supplied legacy door-art integration is still not claimed.

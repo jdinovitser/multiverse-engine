@@ -12,11 +12,11 @@ This is a readiness report, not a security, legal or eligibility certificate.
 No application behavior, repository visibility, publishing configuration, user
 data or Git history was changed by this review.
 
-## Confirmed release blockers
+## Release blockers recorded at the historical checkpoint
 
-| Gate | Verified state | Required next action |
+| Gate | State recorded at that checkpoint | Action then, or subsequent evidence |
 | --- | --- | --- |
-| Actual Kiro work | Root specifications exist, but implementation checklist remains unchecked and provenance records no verified Kiro contribution | Complete the user-reserved Kiro handoff and record actual evidence, not invented sessions |
+| Actual Kiro work | Only preparation specifications had been reviewed at this pre-implementation checkpoint. This is not the current Kiro status. | Subsequently implemented: reusable foundation/starter, Phase 1 architecture and Phase 2 causal extension. See [verified contribution records and commits](KIRO-CONTRIBUTION.md). |
 | Code availability | GitHub repository remains private on main; remote main is behind the reviewed Replit revision | Review/synchronize the intended submission revision privately, then recheck it; public GitHub access requires separate explicit approval |
 | Judge access | Current deployment is private; all four anonymous page requests returned HTTP 307 to replit.com | Arrange unrestricted judge testing through the end of judging; do not submit a workspace-preview URL as the public demo |
 | License recognition | GitHub still reports NOASSERTION | Review/synchronize the local canonical MIT cleanup; confirm GitHub's license API and About badge actually report MIT |
@@ -36,8 +36,11 @@ Recheck again immediately before submission; the organizer determines eligibilit
   work. Visible local history begins November 27, but that is not proof of all
   source/asset origins.
 - Skeleton Crew requires a lean reusable foundation and **two distinct
-  applications in separate repository folders**. Current executable roots are
-  `artifacts/multiverse-engine/apps/what-if` and `apps/make-it-weird`.
+  applications in separate repository folders**. The current canonical roots
+  are `apps/what-if/` and `apps/make-it-weird/`; the third equal flagship is
+  `apps/comic-lab/`. The older artifact-contained locations at this historical
+  review were superseded by the separately attributed source migration.
+  See [current architecture](architecture.md).
 - Meaningful Kiro usage is mandatory; insufficient use may disqualify an entry.
   Specs written in Replit are preparation, not evidence of Kiro execution.
 - The GitHub repository must be public, contain required source/assets/run

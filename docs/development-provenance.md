@@ -2,7 +2,13 @@
 
 ## Actual development
 
-Replit Agent implemented the new TypeScript engine, application experiences, shared door, browser persistence, and documentation. Local generation does not call an LLM.
+Multiverse Engine was developed specifically for the Kiroween 2026 Skeleton
+Crew submission. Replit Agent implemented the initial app-specific generators,
+application experiences, shared door, browser persistence and documentation.
+Kiro subsequently implemented the reusable foundation and its Phase 1/2
+extensions, as attributed below. These are stages of the same contest project,
+not a claim that the project existed before the contest.
+Local generation does not call an LLM.
 
 ## Kiro status
 
@@ -57,9 +63,13 @@ Replit Agent reviewed rules, private repository/deployment metadata, reachable
 Git history credential patterns, dependency/security scans and license/asset
 gaps. It normalized the existing MIT license without changing its grant, moved
 the prior scope notice verbatim into THIRD_PARTY_NOTICES.md and prepared an
-honest readiness report and judge check sheet. No actual Kiro contribution,
-public access or completed demo video was verified. No visibility change,
-publishing, remote push or destructive history operation was performed.
+honest readiness report and judge check sheet. **At that pre-implementation
+checkpoint**, Kiro implementation, public access and a completed demo video had
+not yet been verified. The subsequent Kiro implementation and verification are
+recorded in the sections below and the current contribution write-up; this
+historical checkpoint is not the project's current Kiro status. No visibility
+change, publishing, remote push or destructive history operation was performed
+as part of that review.
 
 ## Kiro implementation, 2026-12-02 (branch `kiro/skeleton-foundation`)
 
