@@ -4,3 +4,4 @@
 - [Fixed controls and page motion](fixed-controls-and-page-motion.md) — mount viewport controls outside animated route containers; verify the first phone viewport.
 - [Development workflow](development-workflow.md) — Replit stays primary; GitHub provides access for Kiro-assisted work on this existing project.
 - [JSX test configuration](jsx-test-configuration.md) — custom TSX test configs must include dependency source trees outside their own directory.
+- [Demo creative direction](demo-creative-direction.md) — lead with Possibility Engine, product outcomes and Kiro's role; prioritize wow moments over technical explanation.
