@@ -1,5 +1,2 @@
-import App from './App';
-import { ApplicationRuntime } from '../../src/application-runtime';
-import { mountApplication } from '../../src/bootstrap';
-
-mountApplication(<ApplicationRuntime application="what-if"><App /></ApplicationRuntime>);
+// Legacy document entrance; the only application bootstrap lives in apps/what-if.
+import '../../../../apps/what-if/src/main';

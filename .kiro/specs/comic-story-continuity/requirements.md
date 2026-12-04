@@ -31,7 +31,7 @@ Status: planned (Phase 4). Independent of the Possibility Engine. Comic Lab keep
 Fixture-based audit tests, schema tests for old and new books, a regression test that panel redraws do not alter other panels, a browser pass on the reader.
 
 ## Steering and hooks
-Preserve Comic Lab; backward compatibility; accessibility; no network or AI. A hook that runs the Comic Lab library tests when files under `artifacts/comic-lab/src/lib` are saved.
+Preserve Comic Lab; backward compatibility; accessibility; no network or AI. A hook that runs the Comic Lab library tests when files under `apps/comic-lab/src/lib` are saved.
 
 ## Risks
 - `ComicBook` is stored in user browsers. Mitigation: optional fields only; never rewrite saved books silently.

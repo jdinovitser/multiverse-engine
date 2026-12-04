@@ -1,11 +1,11 @@
 import { Link } from 'wouter';
 import { ArrowRight, Compass, FlaskConical } from 'lucide-react';
-import { usePageMeta } from '@/lib/engine';
-import { StaticPlate } from '@/components/world-art';
-import { WeirdObject } from '@/components/weird-objects';
-import { DimensionalPortal } from '@/components/facility/dimensional-portal';
-import '@/components/facility/portal-chamber.css';
-import { EngineShowcase } from '@/components/engine-showcase/EngineShowcase';
+import { usePageMeta } from '@workspace/creative-platform-react/lib/engine';
+import { StaticPlate } from '@workspace/creative-platform-react/components/world-art';
+import { WeirdObject } from '../../../../apps/make-it-weird/src/components/weird-objects';
+import { DimensionalPortal } from '../../../../apps/what-if/src/components/dimensional-portal';
+import '../../../../apps/what-if/src/styles/portal-chamber.css';
+import { EngineShowcase } from '../components/engine-showcase/EngineShowcase';
 
 export default function Home() {
   usePageMeta('Three Creative Apps. Choose Your Universe.', 'Explore hypothetical worlds with What If?, invent unusual objects with Make It Weird, or create a character and story universe in Comic Lab.');

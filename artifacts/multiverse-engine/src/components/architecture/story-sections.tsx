@@ -1,5 +1,5 @@
 import { CheckCircle2, CircleDashed, GitBranch, Lock } from 'lucide-react';
-import { architectureSnapshot, guideVerification, phase1Verification, showcaseVerification, starterEvidence } from '@/lib/architecture-evidence';
+import { architectureSnapshot, guideVerification, phase1Verification, showcaseVerification, starterEvidence } from '../../lib/architecture-evidence';
 import { CodeBlock } from './code-block';
 
 const STAGES = [
@@ -55,7 +55,7 @@ export function Phase2Status() {
         <div><dt className="arx-kicker !text-[0.6rem]">Upstream handoff</dt><dd className="arx-mono mt-1">{p.upstreamRevision}</dd></div>
         <div><dt className="arx-kicker !text-[0.6rem]">This page reflects</dt><dd className="arx-mono mt-1">{architectureSnapshot.sourceRevision} (current checkout)</dd></div>
       </dl>
-      <p className="mt-5 text-xs arx-dim">Source: {p.source}. If validated and merged, Phase 2 extends What If? through the same strategy contract rather than forming a separate project.</p>
+      <p className="mt-5 text-xs arx-dim">Source: {p.source}. Phase 2 extends What If? through the same strategy contract, not a separate project. Local migration work has not been pushed.</p>
     </div>
   );
 }
@@ -134,7 +134,7 @@ export function RepoNotice() {
   return (
     <p className="flex items-start gap-2 text-sm arx-dim" data-testid="text-repo-private">
       <Lock size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
-      The GitHub repository is currently private and a public link is not yet authorized. Source excerpts on this page are loaded directly from the repository files at build time.
+      <span>Public repository: <a className="underline" href={architectureSnapshot.repositoryUrl}>jdinovitser/multiverse-engine</a>. Local migration changes have not been pushed. Source excerpts here come directly from this checkout at build time.</span>
     </p>
   );
 }

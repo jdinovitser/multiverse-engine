@@ -1,30 +1,54 @@
 # Possibility Engine
 
-## Skeleton Crew preparation status
+## Three first-class applications. One reusable foundation.
 
-What If? and Make It Weird have separate real application folders and dedicated
-browser entry points under `artifacts/multiverse-engine/apps/`. Their existing
-URLs and shared Replit service remain intact. Comic Lab remains the third,
-independently bundled experience with its own engine and browser-only collection.
+What If?, Make It Weird and Comic Lab are equally important flagship applications.
+Their real implementations and browser entries live in three root folders:
 
-The generic strategy extension and unrelated starter consumer are the remaining
-substantive Kiro stage, not delivered features or verified Kiro contributions.
+```text
+apps/what-if/                    portal exploration and causal timelines
+apps/make-it-weird/              invention creator and optional lab
+apps/comic-lab/                  characters, teams, stories and illustrated books
+packages/possibility-engine/     framework-independent foundation
+lib/creative-platform-react/    shared browser runtime, saves, speech and UI
+examples/engine-starter/         independent public-core consumer
+```
+
+**Three flagship apps; two current built-in shared-runner consumers; one
+independent starter.** Comic Lab retains its specialized local engine and saves.
+This technical distinction is not a hierarchy of product importance.
+What If? and Make It Weird still share their existing Replit frontend/API;
+Comic Lab keeps its independent frontend. No new production services are needed.
+
+Kiro implemented the reusable strategy contract, runner, registry, adapters,
+starter and tests, then the What If? causal extension. Replit performed original
+app development, entry preparation, stabilization and independent validation;
+the source migration is Replit work, not a new Kiro contribution.
 See [foundation status and checks](docs/skeleton-foundation.md),
 [actual provenance](docs/development-provenance.md) and
 [submission gates](docs/submission-checklist.md).
-The next stage is documented in the [Kiro handoff brief](docs/kiro-handoff.md).
+The [Kiro handoff brief](docs/kiro-handoff.md) is historical preparation.
+See [combined Phase 2 verification](docs/phase-2-validation.md) and the
+[current migration report](docs/three-app-migration-validation.md) for dated scope,
+commands and limitations. Historical totals must not be combined.
 Before any public release, review the [release-readiness report](docs/release-readiness.md)
-and [third-party notices](THIRD_PARTY_NOTICES.md). The repository and deployment
-remain private; the report is not permission to publish.
+and [third-party notices](THIRD_PARTY_NOTICES.md). The repository is already public
+at https://github.com/jdinovitser/multiverse-engine; local migration changes have
+not been pushed. Neither a passing test nor this report authorizes publishing.
 
 **One engine. Infinite possibilities.**
 
-One reusable possibility-generation platform, demonstrated through two distinct creative applications in the Multiverse experience:
+One creative platform with three distinct flagship applications:
 
 - **EXPLORE — The What If? Experience:** discover what could happen. Propose a hypothetical world, enter three interpretations, explore consequences and decisions, and revisit branching realities.
 - **CREATE — The Make It Weird Experience:** transform what exists into something unexpected. Mutate ordinary objects and ideas, combine variations, and download a concept poster.
+- **COMIC LAB — The character and comic studio:** create characters and teams,
+  develop stories and illustrated books using original local SVG art.
 
-These applications have different strategies, journeys and outcomes, not separate AI models or infrastructure. They share the UI-independent engine, saved workspace, history, and Storyteller.
+What If? and Make It Weird share the UI-independent engine, saved workspace,
+history and Storyteller, while retaining distinct strategies and journeys.
+Comic Lab has its own local domain engine and browser collection. None uses
+a required paid AI model.
 
 ## Run
 
@@ -90,6 +114,13 @@ Only installed `localService` voices are eligible. The app prefers American Engl
 
 ## Honest provenance
 
-All new application and engine code was built here using Replit Agent. No Kiro session has been run or verified. The supplied brief referred to pre-existing Open Door artwork, but only text was supplied; none of those external assets or old application code is included. The experience uses original pre-created paintings plus SVG/CSS. See [asset disclosure](docs/asset-disclosure.md) and [development provenance](docs/development-provenance.md).
+The original experiences and app-entry preparation were Replit work. Kiro's
+documented foundation and causal-multiverse implementations are distinct later
+contributions; Replit subsequently stabilized and verified them. Configured
+Kiro hooks are not proof of hook execution. The supplied brief referred to
+pre-existing Open Door artwork, but only text was supplied; none of those
+external assets or old application code is included. See
+[asset disclosure](docs/asset-disclosure.md) and
+[development provenance](docs/development-provenance.md).
 
 New source code is MIT-licensed. Third-party dependencies and fonts retain their own licenses. No rights to absent legacy artwork are granted.

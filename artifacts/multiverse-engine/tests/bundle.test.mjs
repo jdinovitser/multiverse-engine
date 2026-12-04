@@ -7,7 +7,7 @@ const output = new URL('../dist/public/', import.meta.url);
 const manifest = JSON.parse(await readFile(new URL('.vite/manifest.json', output), 'utf8'));
 const pages = ['what-if', 'make-it-weird', 'multiverse', 'history', 'engine']
   .map((name) => `src/pages/${name}.tsx`);
-const player = 'src/components/storyteller/story-session.tsx';
+const player = '../../lib/creative-platform-react/src/components/storyteller/story-session.tsx';
 
 function staticClosure(key, seen = new Set()) {
   if (seen.has(key)) return seen;

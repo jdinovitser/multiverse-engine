@@ -2,9 +2,9 @@
 
 ## Scope
 
-The `/architecture` page presents the reusable Possibility Engine, its two real
-application consumers, the independent writing-warmup starter and Kiro's actual
-contribution. `/judges-guide` provides the short inspection path. The existing
+The `/architecture` page presents three equal flagship applications, a reusable
+Possibility Engine with two current built-in runner consumers, the independent
+writing-warmup starter and Kiro's actual contribution. `/judges-guide` provides the short inspection path. The existing
 homepage and creative application behavior are preserved.
 
 This is engineering communication, not a claim of organizer eligibility,
@@ -15,7 +15,7 @@ production access or authorization to make the repository public.
 - The source review started from local `9c6241e` on
   `kiro/skeleton-foundation` on December 4, 2026.
 - What If? and Make It Weird have their own real app roots and browser entries
-  inside the existing Multiverse Engine frontend artifact. Both generation
+  in `apps/what-if` and `apps/make-it-weird`, served by their existing frontend. Both generation
   paths use the generic runner. They are not claimed to have separate backends.
 - Comic Lab remains a different frontend with its own local creative engine.
   The dependency diagram must never connect it to the shared core.
@@ -52,19 +52,19 @@ leaving.” Its constraint is “Include one smell and one sound.”
 The page labels the two outputs as recorded executions, not a live browser
 terminal or simulated command execution.
 
-## Upstream Phase 2 boundary
+## Phase 2 status — updated after combined verification
 
-An explicit remote branch refresh found implementation `422a58e` and handoff
-`ef09570`. Their upstream provenance reports causal-multiverse implementation
-and offline Kiro checks, with the actual Replit build, React suites and browser
-validation still pending.
+Implementation `422a58e` and handoff `ef09570` were subsequently integrated and
+validated in Replit. `phase-2-validation.md` records 319 passing checks, builds
+and a focused causal branch/compare/save/reload journey. This replaces the
+original pre-integration “validation pending” status. It is not a fresh source
+migration result, full browser certification or public-release approval.
 
-Those commits were inspected through remote-tracking references, not checked
-out or merged into this working tree. The engineering page labels the work as
-upstream implementation awaiting independent validation. It does not present
-those causal maps or related behavior as delivered in the current applications.
-Do not replace this status with “complete” merely because the files exist
-upstream.
+Current canonical homes are `apps/what-if`, `apps/make-it-weird`, and
+`apps/comic-lab`. Shared React behavior is in `lib/creative-platform-react`; the
+framework-independent foundation remains in `packages/possibility-engine`.
+The migration and factual presentation corrections are Replit work, not new
+Kiro authorship. See `three-app-migration-validation.md`.
 
 ## Preservation and access
 
@@ -73,10 +73,14 @@ storage behavior is changed. The engineering pages make no generation or
 storage API requests. No dependency was added.
 
 No merge, reset, rebase, history rewrite, Git push, visibility change or
-deployment was performed. The GitHub repository's public availability has not
-been authorized, so it has no public source link on the page.
+deployment was performed by the original page change. The repository is now
+already public at https://github.com/jdinovitser/multiverse-engine; local
+migration changes have not been pushed. Public pages disclose that distinction.
 
-## Verification
+## Historical showcase-implementation verification
+
+The original targeted record below is preserved; it does not certify the later
+source migration. Consult the separate migration report for current results.
 
 Executed in the Replit workspace on December 4, 2026:
 

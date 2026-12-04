@@ -9,7 +9,7 @@ import {
   discoverInWorld, recordWorldDiscovery, changePortalRule,
 } from './facility';
 import { sessionDocument } from '../../artifacts/api-server/src/lib/project-validation';
-import { projectHref } from '../../artifacts/multiverse-engine/src/lib/projects';
+import { projectHref } from '../../lib/creative-platform-react/src/lib/projects';
 import type { ExperimentSettings } from './facility-types';
 
 const lab = () => createLabSession({ text: 'A dinosaur discovers electricity', mode: 'make-it-weird', seed: 3 }, defaults);
@@ -205,12 +205,13 @@ describe('Facility persistence and cost boundaries', () => {
       const source = readFileSync(new URL(name, import.meta.url), 'utf8');
       assert.ok(!/\bfetch\s*\(|\bXMLHttpRequest\b|AI_INTEGRATIONS_|OPENAI_API_KEY|api\.openai|images\/generations/.test(source));
     }
-    const css = readFileSync(new URL('../../artifacts/multiverse-engine/src/components/facility/facility.css', import.meta.url), 'utf8');
+    const css = readFileSync(new URL('../../lib/creative-platform-react/src/styles/facility.css', import.meta.url), 'utf8');
     assert.ok(!/@import|https?:\/\//.test(css));
-    const chamberCss = readFileSync(new URL('../../artifacts/multiverse-engine/src/components/facility/portal-chamber.css', import.meta.url), 'utf8');
+    const chamberCss = readFileSync(new URL('../../apps/what-if/src/styles/portal-chamber.css', import.meta.url), 'utf8');
     assert.ok(!/@import|https?:\/\//.test(chamberCss), 'The portal atmosphere must not load remote generation or image resources.');
     for (const name of ['world-environment.tsx', 'lab-machine.tsx', 'dimensional-portal.tsx']) {
-      const art = readFileSync(new URL(`../../artifacts/multiverse-engine/src/components/facility/${name}`, import.meta.url), 'utf8');
+      const app = name === 'lab-machine.tsx' ? 'make-it-weird' : 'what-if';
+      const art = readFileSync(new URL(`../../apps/${app}/src/components/${name}`, import.meta.url), 'utf8');
       assert.ok(!/\bfetch\s*\(|https?:\/\/|AI_INTEGRATIONS_|OPENAI_API_KEY|images\/generations/.test(art));
     }
   });

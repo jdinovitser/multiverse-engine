@@ -1,6 +1,6 @@
 import { useState, type KeyboardEvent } from 'react';
 import { ChevronRight, FileText } from 'lucide-react';
-import { sourceEvidence, specificationEvidence, testSourceEvidence } from '@/lib/architecture-evidence';
+import { sourceEvidence, specificationEvidence, testSourceEvidence } from '../../lib/architecture-evidence';
 import { CodeBlock } from './code-block';
 
 export function SourceTabs() {

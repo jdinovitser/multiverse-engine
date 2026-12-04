@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { judgingApplications } from '@/lib/judging-content';
+import { judgingApplications } from '../../lib/judging-content';
 
 type NodeInfo = { id: string; label: string; kind: string; body: string };
 
@@ -20,7 +20,7 @@ const CONSUMERS: (NodeInfo & { tag: string })[] = [
 ];
 
 const OUTSIDE: NodeInfo[] = [
-  { id: 'comic', label: 'Comic Lab', kind: 'Separate ecosystem experience', body: 'A wider creative experience with its own local creative engine and separate bundle. It does not consume the Possibility Engine, so no dependency line is drawn to it.' },
+  { id: 'comic', label: 'Comic Lab', kind: 'Flagship app · independent domain engine', body: 'An equally important creative application with its own local engine and separate bundle. It does not consume the shared runner, so no dependency line is invented. Product importance and runtime dependencies are different facts.' },
   { id: 'kiro', label: 'Kiro', kind: 'Development tool, not runtime', body: 'Kiro worked from specifications and architecture steering to implement the generic core, adapters, registry, starter and new tests. Nothing in the running applications imports or calls Kiro.' },
 ];
 

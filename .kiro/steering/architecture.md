@@ -34,3 +34,10 @@ inclusion: always
 - What If? causal branches go through `causalBranchStrategy` (`packages/possibility-engine/causal.ts`). Do not add branch logic to UI components. Never change a parent world when branching; repeat choices return to the existing branch.
 - Causal explanations show only the user's choice, text copied from the parent, and generated consequences labeled as story. Older branches without `cause` are reconstructed from saved data and say so.
 - The What If? map uses `sessionToGraph` and `graph.ts` traversal; do not reimplement lineage in the app.
+
+## Canonical source ownership (Replit migration, 2026-12-04)
+
+- Three equally important flagship applications live in `apps/what-if`, `apps/make-it-weird` and `apps/comic-lab`. Shared-runner consumer count is two, not a product hierarchy.
+- `lib/creative-platform-react` owns common React/runtime/save/speech/UI behavior and must never import an app or the host router. The pure foundation remains `packages/possibility-engine`.
+- Existing `artifacts` directories retain service identities, legacy HTML bootstraps and Comic Lab command forwarding. Do not restore copied implementations there or change serving ports, output paths, storage identifiers or anonymous ownership.
+- The approved manifest and independent Comic Lab compatibility decision are in `docs/three-app-migration-validation.md`. Path corrections and this steering update are Replit work; configured hooks are not evidence of Kiro-session execution.

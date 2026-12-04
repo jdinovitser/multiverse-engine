@@ -6,14 +6,14 @@ import {
   saveMultiverseProject, useDuplicateMultiverseProject, useGetMultiverseIdentity, useListAllMultiverseImages, useListMultiverseProjects, useUpdateMultiverseProject,
   type MultiverseProject,
 } from '@workspace/api-client-react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { useToast } from '@/hooks/use-toast';
-import { levelName, loadSessions, timeAgo, usePageMeta, type ExplorationSession } from '@/lib/engine';
-import { usePrefs } from '@/lib/prefs';
-import { StaticPlate, WorldArt } from '@/components/world-art';
-import { ListenButton } from '@/components/storyteller/listen-button';
-import { LIST_QUERY, asSession, errorMessage, invalidateMultiverse, leadPossibility, modeName, newestReadyByProject, projectHref, sessionStats } from '@/lib/projects';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@workspace/creative-platform-react/components/ui/dropdown-menu';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@workspace/creative-platform-react/components/ui/dialog';
+import { useToast } from '@workspace/creative-platform-react/hooks/use-toast';
+import { levelName, loadSessions, timeAgo, usePageMeta, type ExplorationSession } from '@workspace/creative-platform-react/lib/engine';
+import { usePrefs } from '@workspace/creative-platform-react/lib/prefs';
+import { StaticPlate, WorldArt } from '@workspace/creative-platform-react/components/world-art';
+import { ListenButton } from '@workspace/creative-platform-react/components/storyteller/listen-button';
+import { LIST_QUERY, asSession, errorMessage, invalidateMultiverse, leadPossibility, modeName, newestReadyByProject, projectHref, sessionStats } from '@workspace/creative-platform-react/lib/projects';
 
 const TABS = ['continue', 'creations', 'discoveries', 'favorites', 'progress', 'trash', 'import'] as const;
 type Tab = (typeof TABS)[number];

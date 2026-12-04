@@ -3,6 +3,9 @@
   "compileOnSave": false,
   "files": [],
   "references": [
+    { "path": "./packages/possibility-engine" },
+    { "path": "./packages/door-experience" },
+    { "path": "./lib/creative-platform-react" },
     {
       "path": "./lib/db"
     },

@@ -15,7 +15,7 @@ export default defineConfig({
       'src/navigation.test.tsx',
       'src/architecture*.test.tsx',
       'src/judges-guide.test.tsx',
-      'apps/what-if/multiverse-map.test.tsx',
+      '../../apps/what-if/src/multiverse-map.test.tsx',
     ],
     clearMocks: true,
   },

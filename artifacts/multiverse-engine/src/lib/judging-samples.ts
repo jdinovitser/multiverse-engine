@@ -1,6 +1,6 @@
-import { generatePossibilities, mutatePossibility } from '../../../../packages/possibility-engine/index';
-import type { Possibility } from '../../../../packages/possibility-engine/types';
-export type { Possibility } from '../../../../packages/possibility-engine/types';
+import { generatePossibilities, mutatePossibility } from '@workspace/possibility-engine';
+import type { Possibility } from '@workspace/possibility-engine/types';
+export type { Possibility } from '@workspace/possibility-engine/types';
 
 /** Real engine output in memory only: no saves, API requests or paid generation.
  * Used as a clearly labeled sample, not as a screenshot of a saved project. */

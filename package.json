@@ -8,7 +8,7 @@
     "test:starter": "pnpm --filter @workspace/engine-starter test",
     "test:navigation": "pnpm --filter @workspace/multiverse-engine --filter @workspace/comic-lab run test:navigation",
     "typecheck:libs": "tsc --build",
-    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./examples/**\" --filter \"./scripts\" --if-present run typecheck"
+    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./apps/**\" --filter \"./examples/**\" --filter \"./scripts\" --if-present run typecheck"
   },
   "private": true,
   "dependencies": {

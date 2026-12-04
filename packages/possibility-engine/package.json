@@ -9,7 +9,17 @@
     "./graph": "./graph.ts",
     "./pipeline": "./pipeline.ts",
     "./persistence": "./persistence.ts",
-    "./causal": "./causal.ts"
+    "./causal": "./causal.ts",
+    "./facility-types": "./facility-types.ts",
+    "./facility-worlds": "./facility-worlds.ts",
+    "./facility": "./facility.ts",
+    "./knowledge": "./knowledge.ts",
+    "./random": "./random.ts",
+    "./session-graph": "./session-graph.ts",
+    "./storage": "./storage.ts",
+    "./strategies": "./strategies.ts",
+    "./types": "./types.ts",
+    "./weird-ideas": "./weird-ideas.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit --target es2022 --module esnext --moduleResolution bundler --strict --lib es2022,dom index.ts"

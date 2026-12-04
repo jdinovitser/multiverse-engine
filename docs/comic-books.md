@@ -50,7 +50,7 @@ Reading position is local to this browser. There is no cloud synchronization or 
 Run the domain checks from the workspace:
 
 ```sh
-pnpm --filter @workspace/scripts exec tsx --tsconfig ../artifacts/comic-lab/tsconfig.test.json --test ../artifacts/comic-lab/src/lib/comic-render.test.ts ../artifacts/comic-lab/src/lib/comic-book.test.ts ../artifacts/comic-lab/src/lib/comic-lab.test.ts
+pnpm --filter @workspace/scripts exec tsx --tsconfig ../apps/comic-lab/tsconfig.test.json --test ../apps/comic-lab/src/lib/comic-render.test.ts ../apps/comic-lab/src/lib/comic-book.test.ts ../apps/comic-lab/src/lib/comic-lab.test.ts
 pnpm --filter @workspace/comic-lab typecheck
 PORT=18107 BASE_PATH=/comic-lab/ pnpm --filter @workspace/comic-lab build
 ```

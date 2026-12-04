@@ -3,9 +3,9 @@ import { architectureSnapshot } from './architecture-evidence';
 /** Shared presentation claims. Architecture and judging UI consume these;
  * the future demo script identifies this same contract before recording. */
 export const submissionStory = {
-  position: 'Not three apps. A reusable foundation.',
+  position: 'One Possibility Engine. Three creative applications.',
   promise: 'One foundation. Infinite possibilities.',
-  foundationPitch: 'Two distinct creative applications. One reusable TypeScript foundation. An extensible architecture made possible through Kiro-assisted engineering.',
+  foundationPitch: 'Three first-class creative applications. A reusable TypeScript foundation with two current generation consumers and an independent starter, engineered with Kiro.',
   opening: 'The Multiverse Engine began with existing creative experiences. Through specification-driven development with Kiro, we developed a reusable TypeScript foundation that allows different applications to share execution infrastructure while retaining their own creative rules.',
   skeletonDistinction: "The Skeleton Crew demonstration is not simply that several applications exist in one repository. It is that distinct applications consume a common, reusable execution foundation, while a separate starter proves that new strategies can be added without importing either application's interface.",
   attribution: architectureSnapshot.attribution,
@@ -17,10 +17,10 @@ export const judgingApplications = [
     id: 'what-if', name: 'What If?', href: '/explore', consumesCore: true,
     premise: 'What if the ocean floated above the clouds?',
     summary: 'Turn a question into alternate worlds, then explore places, people and secrets.',
-    features: ['Scenario generation', 'World exploration and discoveries', 'Saved experiences'],
+    features: ['Scenario generation and discoveries', 'Causal branches and lineage maps', 'Timeline comparison and saved experiences'],
     steps: ['Enter “What if the ocean floated above the clouds?” and choose “Open the portal”.', 'Open “The Hanging Sea” and look for the traveling market following a whale’s shade.', 'Choose “Explore this world” to reveal a place. Notice the character and secret discovery options.', 'If saving, wait for confirmation. Browser identity controls access to saved projects.'],
     lookFor: 'One question becomes a specific world worth exploring. World-specific rules use the shared execution foundation.',
-    boundary: 'Causal timelines and outcome comparisons belong to the unverified Phase 2 work, not this completed-feature list.',
+    boundary: 'Causal consequences are locally generated fiction, not predictions. Original worlds are preserved; legacy branches disclose missing cause records.',
   },
   {
     id: 'make-it-weird', name: 'Make It Weird', href: '/create', consumesCore: true,
@@ -37,7 +37,7 @@ export const judgingApplications = [
     summary: 'Build a cast, select saved characters or teams and create a comic you can read.',
     features: ['Saved character and team selection', 'Comic creation with local SVG illustrations', 'Illustrated preview and book reader'],
     steps: ['Create and save an original character in Comic Lab, or use one already in your browser collection.', 'Open Comics, start a comic book and select saved characters or teams from the cast picker.', 'Enter a title and concept, then choose “Create comic book” to inspect the illustrated preview.', 'Choose “Save and read” and turn a page in the reader.'],
-    lookFor: 'A saved character becomes part of an illustrated book. This third experience has its own local creative engine.',
+    lookFor: 'A saved character becomes part of an illustrated book. This equally important flagship application has its own local creative engine.',
     boundary: 'Not a Possibility Engine consumer. Browser-only saves and a finite original SVG vocabulary; no cloud sync or paid image generation.',
   },
 ] as const;
@@ -56,6 +56,6 @@ export const judgingCriteria = [
   { title: 'Potential impact', why: 'Help creators get past the blank page and give developers a working foundation for another creative application.', evidence: 'Try the three creative experiences and inspect the independent writing starter.', href: '#applications' },
   { title: 'Technological implementation', why: 'Generic TypeScript contracts, one runner, registry dispatch, validation, seeded repeatability and explicit failures are integrated into two real generation paths.', evidence: 'Inspect actual core, adapter and test excerpts, then the recorded validation.', href: '#proof' },
   { title: 'Design', why: 'Distinct visual identities and interaction models support different creative jobs within a recognizable ecosystem.', evidence: 'Compare the working portal explorer, invention creator and comic studio.', href: '#applications' },
-  { title: 'Innovation / Idea', why: 'The reuse is behavioral, not just visual: different creative strategies share execution, and an unrelated starter can use the core independently.', evidence: 'Select consumers in the diagram and inspect the starter. Phase 2 is an unverified next extension.', href: '#foundation' },
-  { title: 'Presentation', why: 'An engine-first story connects the creator journeys, Kiro’s engineering contribution and evidence a judge can inspect.', evidence: 'Use this guide and the Architecture page. The revised video and public repository are not available yet.', href: '#submission-status' },
+  { title: 'Innovation / Idea', why: 'The reuse is behavioral, not just visual: different creative strategies share execution, and an unrelated starter can use the core independently.', evidence: 'Inspect the starter and What If? causal multiverse extension; consult the dated validation scope.', href: '#foundation' },
+  { title: 'Presentation', why: 'An engine-first story connects three equal creator journeys, Kiro’s engineering contribution and evidence a judge can inspect.', evidence: 'Use this guide, Architecture and the public repository. The revised video is not yet available; local migration changes have not been pushed.', href: '#submission-status' },
 ] as const;

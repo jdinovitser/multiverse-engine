@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createSession } from './index';
-import { buildStory,chunkStory,type Story } from '../../artifacts/multiverse-engine/src/lib/storyteller/story';
-import { chooseLocalVoice,SpeechController,type SpeechEnvironment } from '../../artifacts/multiverse-engine/src/lib/storyteller/speech-controller';
+import { buildStory,chunkStory,type Story } from '../../lib/creative-platform-react/src/lib/storyteller/story';
+import { chooseLocalVoice,SpeechController,type SpeechEnvironment } from '../../lib/creative-platform-react/src/lib/storyteller/speech-controller';
 
 const voice=(name:string,lang='en-US',localService=true,isDefault=false)=>({name,lang,localService,default:isDefault,voiceURI:name} as SpeechSynthesisVoice);
 function fakeEnvironment(voices=[voice('Microsoft David Desktop')]){

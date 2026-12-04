@@ -1,0 +1,24 @@
+{
+  "name": "@workspace/make-it-weird",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/App.tsx",
+    "./*": "./src/*"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@workspace/creative-platform-react": "workspace:*",
+    "lucide-react": "catalog:",
+    "react": "catalog:",
+    "wouter": "^3.3.5",
+    "react-dom": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@types/node": "catalog:",
+    "vite": "catalog:"
+  }
+}

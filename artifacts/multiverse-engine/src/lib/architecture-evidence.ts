@@ -9,8 +9,8 @@ import tasks from '../../../../.kiro/specs/skeleton-foundation/tasks.md?raw';
 import steering from '../../../../.kiro/steering/architecture.md?raw';
 import phase1Report from '../../../../docs/phase-1-validation.md?raw';
 import provenanceReport from '../../../../docs/development-provenance.md?raw';
-import whatIfEntry from '../../apps/what-if/main.tsx?raw';
-import weirdEntry from '../../apps/make-it-weird/main.tsx?raw';
+import whatIfEntry from '../../../../apps/what-if/src/main.tsx?raw';
+import weirdEntry from '../../../../apps/make-it-weird/src/main.tsx?raw';
 
 /** Explicit markers keep displayed snippets tied to source, never invented code. */
 export function sourceExcerpt(source: string, start: string, end?: string): string {
@@ -66,8 +66,8 @@ export const testSourceEvidence = [
 ] as const;
 
 export const additionalEvidence = [
-  { title: 'What If? independent browser entry', path: 'artifacts/multiverse-engine/apps/what-if/main.tsx', text: whatIfEntry },
-  { title: 'Make It Weird independent browser entry', path: 'artifacts/multiverse-engine/apps/make-it-weird/main.tsx', text: weirdEntry },
+  { title: 'What If? independent browser entry', path: 'apps/what-if/src/main.tsx', text: whatIfEntry },
+  { title: 'Make It Weird independent browser entry', path: 'apps/make-it-weird/src/main.tsx', text: weirdEntry },
   { title: 'Development history and attribution', path: 'docs/development-provenance.md', text: provenanceReport },
 ] as const;
 
@@ -101,15 +101,16 @@ export const starterEvidence = {
 export const architectureSnapshot = {
   reviewedOn: 'December 4, 2026',
   branch: 'kiro/skeleton-foundation',
-  sourceRevision: '9c6241e',
-  counts: { applications: 2, foundation: 1, starter: 1 },
-  repositoryPublicLinkAuthorized: false,
+  sourceRevision: 'Phase 2 baseline 6505316; local three-app migration',
+  counts: { applications: 3, coreConsumers: 2, foundation: 1, starter: 1 },
+  repositoryPublicLinkAuthorized: true,
+  repositoryUrl: 'https://github.com/jdinovitser/multiverse-engine',
   phase2: {
-    status: 'Upstream implementation · Replit validation pending',
+    status: 'Phase 2 integrated · Replit validation recorded',
     upstreamRevision: 'ef09570',
     implementationRevision: '422a58e',
-    explanation: 'Kiro’s fetched branch contains a causal-multiverse implementation and handoff. Its provenance reports offline checks, while the real workspace build, React suites and browser checks remain pending. It has not been merged into this checkout. The page therefore does not present causal maps, causal comparisons or new persistence behavior as delivered app features.',
-    source: 'Fetched origin/kiro/skeleton-foundation: docs/phase-2-handoff.md and docs/development-provenance.md',
+    explanation: 'The Kiro Phase 2 implementation has been merged and verified in Replit: causal branches, lineage maps and timeline comparisons extend What If? through the shared foundation. The combined Phase 2 report records 319 passing automated checks and a focused save/reload browser journey. Those dated results are not fresh migration results or public-release approval. Original-browser historical saved-content verification remains open.',
+    source: 'docs/phase-2-validation.md; migration scope and results: docs/three-app-migration-validation.md',
   },
   attribution: 'Kiro was used to engineer the reusable foundation, guided by project specifications and architecture steering. The original application experiences provided the starting point. Replit subsequently supported stabilization and verification of the complete project.',
 };
@@ -129,14 +130,14 @@ export const phase1Verification = {
     { area: 'Existing API regressions', result: '2 passed' },
     { area: 'Locked install, workspace typecheck and build', result: 'Passed in recorded Replit validation' },
   ],
-  caveat: 'Development validation, not public-release approval. Original-browser historical saved-content verification remains open. Kiro’s configured contract-guard hook has not been fired in a Kiro session. Phase 1 graph, pipeline and store interfaces are not yet integrated into application workflows.',
+  caveat: 'Historical Phase 1 development validation, not public-release approval. Original-browser historical saved-content verification remains open. Kiro’s configured contract-guard hook has not been fired in a Kiro session. At that checkpoint, graph, pipeline and store interfaces were not yet integrated; later Phase 2 integration is recorded separately.',
 };
 
 export const showcaseVerification = {
   date: 'December 4, 2026',
   total: 74,
   detail: '64 component, navigation and source-evidence checks; 6 application-boundary checks; 4 bundle checks. Workspace typechecking, all three Vite builds and the API build passed.',
-  scope: 'Recorded checks for this engineering-page change. These are separate from the historical 242-check Phase 1 report and do not validate the unmerged Phase 2 implementation.',
+  scope: 'Historical engineering-page checks, separate from the 242-check Phase 1 report and the later combined Phase 2 and migration reports.',
 };
 
 /** Latest judging-guide UI validation; deliberately not combined with older runs. */

@@ -1,24 +1,24 @@
 import { Link } from 'wouter';
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import '@/components/architecture/architecture.css';
-import { architectureSnapshot } from '@/lib/architecture-evidence';
-import { submissionStory } from '@/lib/judging-content';
-import { usePlatformMeta } from '@/components/architecture/page-meta';
-import { Section } from '@/components/architecture/section';
-import { ArchitectureDiagram } from '@/components/architecture/architecture-diagram';
-import { SourceTabs, SpecDisclosures, TestDisclosures } from '@/components/architecture/evidence-panels';
-import { ContributionList, Phase2Status, RepoNotice, SnapshotLine, StageTimeline, StarterRuns, VerificationTable } from '@/components/architecture/story-sections';
-import { CodeBlock } from '@/components/architecture/code-block';
-import { sourceEvidence } from '@/lib/architecture-evidence';
+import '../components/architecture/architecture.css';
+import { architectureSnapshot } from '../lib/architecture-evidence';
+import { submissionStory } from '../lib/judging-content';
+import { usePlatformMeta } from '../components/architecture/page-meta';
+import { Section } from '../components/architecture/section';
+import { ArchitectureDiagram } from '../components/architecture/architecture-diagram';
+import { SourceTabs, SpecDisclosures, TestDisclosures } from '../components/architecture/evidence-panels';
+import { ContributionList, Phase2Status, RepoNotice, SnapshotLine, StageTimeline, StarterRuns, VerificationTable } from '../components/architecture/story-sections';
+import { CodeBlock } from '../components/architecture/code-block';
+import { sourceEvidence } from '../lib/architecture-evidence';
 
 const starter = sourceEvidence.find((s) => s.id === 'starter')!;
 const COUNTS = [
-  { n: architectureSnapshot.counts.applications, label: 'primary applications consuming the shared foundation' },
+  { n: architectureSnapshot.counts.applications, label: 'equally important flagship applications' },
   { n: architectureSnapshot.counts.foundation, label: 'reusable Possibility Engine' },
   { n: architectureSnapshot.counts.starter, label: 'independent developer starter' },
 ];
 const WHY = [
-  ['Separate application boundaries', 'What If? and Make It Weird keep their own interfaces and creative rules.'],
+  ['Separate application boundaries', 'Three canonical app folders preserve their interfaces, creative rules and storage boundaries. Two generation paths consume the shared runner.'],
   ['Shared execution infrastructure', 'One runner parses, seeds, generates, validates and fails the same way for every consumer.'],
   ['Independent application strategies', 'Each consumer registers strategies without touching dispatch.'],
   ['A third-party-style starter', 'The writing warm-up uses only the public core.'],
@@ -28,7 +28,7 @@ const WHY = [
 ];
 
 export default function ArchitecturePage() {
-  usePlatformMeta('Architecture: The Engine Behind the Possibilities', 'How two creative apps and an independent starter share one reusable TypeScript Possibility Engine, what Kiro implemented, and the recorded evidence behind it.');
+  usePlatformMeta('Architecture: The Engine Behind the Possibilities', 'Three equal flagship applications: two current shared-runner consumers, Comic Lab’s independent engine, an extensible starter, Kiro’s contribution and dated verification.');
   return (
     <div className="arx">
       <header className="relative min-h-[88dvh] flex items-center">

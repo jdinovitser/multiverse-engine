@@ -1,9 +1,9 @@
 import { useState, type KeyboardEvent } from 'react';
 import { Link } from 'wouter';
 import { ArrowUpRight } from 'lucide-react';
-import { judgingApplications } from '@/lib/judging-content';
-import { DimensionalPortal } from '@/components/facility/dimensional-portal';
-import { WeirdObject } from '@/components/weird-objects';
+import { judgingApplications } from '../../lib/judging-content';
+import { DimensionalPortal } from '../../../../../apps/what-if/src/components/dimensional-portal';
+import { WeirdObject } from '../../../../../apps/make-it-weird/src/components/weird-objects';
 
 const comicArt = `${import.meta.env.BASE_URL}images/comic-lab-studio.webp`;
 

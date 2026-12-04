@@ -5,7 +5,7 @@
 | --- | --- | --- |
 | Causal model, strategy, consequences, explanations, comparison | `packages/possibility-engine/causal.ts` | Exported as `@workspace/possibility-engine/causal`. Not in the barrel, like `facility`. |
 | Cause record type | `packages/possibility-engine/types.ts` (`BranchCause`, optional `Possibility.cause`) | Additive and optional |
-| Map layout and keyboard movement | `artifacts/multiverse-engine/apps/what-if/lineage-layout.ts` | Pure, uses `sessionToGraph` and `graph.ts` traversal only |
+| Map layout and keyboard movement | `apps/what-if/src/lineage-layout.ts` | Pure, uses `sessionToGraph` and `graph.ts` traversal only |
 | Map, causal panel, comparison UI | `apps/what-if/MultiverseMap.tsx`, `CausalPanel.tsx`, `BranchCompare.tsx`, `multiverse-map.css` | What If? only |
 | Wiring | `apps/what-if/App.tsx` | `branchFrom` replaces the two legacy branch calls |
 

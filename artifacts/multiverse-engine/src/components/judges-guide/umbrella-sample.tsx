@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Sparkles } from 'lucide-react';
-import type { Possibility } from '@/lib/judging-samples';
-import { createUmbrellaSample, varyUmbrellaSample } from '@/lib/judging-samples';
+import type { Possibility } from '../../lib/judging-samples';
+import { createUmbrellaSample, varyUmbrellaSample } from '../../lib/judging-samples';
 
 /** Interactive local sample: real seeded engine output, computed in memory. No saves or network. */
 export function UmbrellaSample() {

@@ -5,7 +5,7 @@ import { Router } from 'wouter';
 import { memoryLocation } from 'wouter/memory-location';
 import ArchitecturePage from './pages/architecture';
 import JudgesGuidePage from './pages/judges-guide';
-import { AppShell } from './components/app-shell';
+import { AppShell } from '@workspace/creative-platform-react/components/app-shell';
 import { starterEvidence } from './lib/architecture-evidence';
 
 const originalScroll = Element.prototype.scrollIntoView;
@@ -30,12 +30,13 @@ function mount(guide = false) {
 }
 
 describe('public architecture showcase', () => {
-  it('leads with the engine and verified 2/1/1 counts', () => {
+  it('leads with the engine and separates three flagship apps from actual consumers', () => {
     mount();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('THE ENGINE');
     const metrics = screen.getAllByTestId(/^metric-/);
     expect(metrics).toHaveLength(3);
-    expect(metrics.map(m => m.querySelector('dd > span')?.textContent)).toEqual(['2', '1', '1']);
+    expect(metrics.map(m => m.querySelector('dd > span')?.textContent)).toEqual(['3', '1', '1']);
+    expect(metrics[0].textContent).toContain('equally important flagship applications');
     expect(screen.getByTestId('link-explore-architecture').getAttribute('href')).toBe('#diagram');
     expect(document.title).toContain('Architecture');
     expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toContain('Architecture');
@@ -62,7 +63,7 @@ describe('public architecture showcase', () => {
     expect(screen.getByTestId('node-run').getAttribute('aria-pressed')).toBe('false');
     expect(within(panel).getByRole('heading').textContent).toBe('What If?');
     fireEvent.click(screen.getByTestId('node-comic'));
-    expect(panel.textContent).toContain('does not consume the Possibility Engine');
+    expect(panel.textContent).toContain('does not consume the shared runner');
     fireEvent.click(screen.getByTestId('node-kiro'));
     expect(panel.textContent).toContain('Nothing in the running applications imports or calls Kiro');
   });
@@ -88,15 +89,15 @@ describe('public architecture showcase', () => {
     expect(screen.queryByRole('button', { name: /^run(?: command| example)?$/i })).toBeNull();
   });
 
-  it('qualifies Phase 2, historical results and private repository access', () => {
+  it('qualifies integrated Phase 2, historical results and the public repository revision', () => {
     const { container } = mount();
     const phase2 = screen.getByTestId('status-phase2').textContent;
-    expect(phase2).toContain('validation pending');
-    expect(phase2).toContain('has not been merged');
+    expect(phase2).toContain('validation recorded');
+    expect(phase2).toContain('not fresh migration results');
     expect(phase2).toContain('ef09570');
     expect(screen.getByTestId('text-verification-total').textContent).toContain('242');
-    expect(screen.getByTestId('text-repo-private').textContent).toContain('private');
-    expect(container.querySelector('a[href*="github.com"]')).toBeNull();
+    expect(screen.getByTestId('text-repo-private').textContent).toContain('have not been pushed');
+    expect(container.querySelector('a[href*="github.com"]')?.getAttribute('href')).toBe('https://github.com/jdinovitser/multiverse-engine');
     const report = screen.getByTestId('toggle-verification-report');
     fireEvent.click(report);
     expect(report.closest('details')?.open).toBe(true);

@@ -4,5 +4,5 @@
     "jsx": "react-jsx",
     "types": ["node"]
   },
-  "include": ["../artifacts/**/*.ts", "../artifacts/**/*.tsx", "../packages/**/*.ts"]
+  "include": ["../artifacts/**/*.ts", "../artifacts/**/*.tsx", "../apps/**/*.ts", "../apps/**/*.tsx", "../lib/**/*.ts", "../lib/**/*.tsx", "../packages/**/*.ts"]
 }

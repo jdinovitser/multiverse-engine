@@ -1,0 +1,9 @@
+{
+  "name": "@workspace/door-experience",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./index.tsx" },
+  "peerDependencies": { "react": ">=19" },
+  "devDependencies": { "react": "catalog:", "@types/react": "catalog:" }
+}

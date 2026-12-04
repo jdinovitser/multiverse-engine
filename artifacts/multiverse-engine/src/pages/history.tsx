@@ -7,11 +7,11 @@ import {
   useListAllMultiverseImages, useListMultiverseActivity, useListMultiverseProjects, useListMultiverseVersions, useRestoreMultiverseVersion,
   type MultiverseActivity, type MultiverseVersion,
 } from '@workspace/api-client-react';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { useToast } from '@/hooks/use-toast';
-import { usePageMeta, timeAgo } from '@/lib/engine';
-import { StaticPlate, WorldArt } from '@/components/world-art';
-import { ACTIVITY_LABEL, LIST_QUERY, activityLabel, asSession, dayKey, errorMessage, fmtTime, invalidateMultiverse, isConflict, newestReadyByProject, projectHref } from '@/lib/projects';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@workspace/creative-platform-react/components/ui/dialog';
+import { useToast } from '@workspace/creative-platform-react/hooks/use-toast';
+import { usePageMeta, timeAgo } from '@workspace/creative-platform-react/lib/engine';
+import { StaticPlate, WorldArt } from '@workspace/creative-platform-react/components/world-art';
+import { ACTIVITY_LABEL, LIST_QUERY, activityLabel, asSession, dayKey, errorMessage, fmtTime, invalidateMultiverse, isConflict, newestReadyByProject, projectHref } from '@workspace/creative-platform-react/lib/projects';
 
 const FILTERS = ['started', 'generated', 'explored', 'modified', 'variation', 'checkpoint', 'restored', 'imported', 'saved'];
 

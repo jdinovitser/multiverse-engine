@@ -2,18 +2,21 @@
 
 ## Implemented in Replit
 
-What If? and Make It Weird now have actual source folders and separate HTML,
-browser-bootstrap and application-root entries under:
+Three equal flagship applications have canonical source folders and real
+HTML/browser entry points:
 
 ```text
-artifacts/multiverse-engine/apps/what-if/
-artifacts/multiverse-engine/apps/make-it-weird/
+apps/what-if/           index.html; src/main.tsx; src/App.tsx
+apps/make-it-weird/     index.html; src/main.tsx; src/App.tsx; src/Lab.tsx
+apps/comic-lab/         index.html; src/main.tsx; src/App.tsx
 ```
 
 They share infrastructure and a build/service, but neither standalone bootstrap
 loads the collection router or the other application's implementation.
 Canonical URLs use the same application roots through compatibility exports.
-The optional lab stays inside Make It Weird. Comic Lab remains independent.
+The optional lab stays inside Make It Weird. Comic Lab remains an equally
+important, independent frontend. Common React behavior is owned by
+`lib/creative-platform-react`, separate from the pure engine.
 
 The existing Vite build emits root `index.html` and both app HTML files into
 the same `dist/public` location. The service port, manifest and rewrite rules
@@ -40,15 +43,18 @@ fallback; direct-entry and refresh checks are required before release.
 - `core.test.ts` (18 tests), starter tests (11), and a check that both app entry
   graphs include `core.ts`.
 
-## Still open
+## Subsequent validation and current limits
 
-- Run `pnpm install` once in Replit. The `examples/*` workspace entry and lockfile
-  importer were written by hand because the Kiro sandbox had no registry access.
-- Run the full check list below. Kiro could only run the engine, core, starter and
-  entry-graph tests plus two typechecks. Builds, Comic Lab, vitest, API and
-  browser checks were not run.
+Replit reconciled the lockfile and ran the full workspace checks after the
+original Kiro handoff. Phase 1 results are historical in `phase-1-validation.md`;
+Phase 2 causal branching, lineage and comparisons were subsequently integrated
+and validated in `phase-2-validation.md`. The source-migration run has its own
+`three-app-migration-validation.md` report, not a sum of earlier runs.
+
 - The Mad Scientist Lab generator does not use the runner. Generic branching and
   sessions are still typed to `Possibility`.
+- Original-browser historical saved-content verification and the broader
+  release/security/licensing review remain separate.
 
 Use [the Kiro handoff brief](kiro-handoff.md) for the original instructions.
 
@@ -81,7 +87,7 @@ run them separately and never against production or real existing user projects.
 One final changed-flow browser pass should verify direct entries, saves, blocked
 navigation on save failures, cross-app links and existing canonical URLs.
 
-## Private development and provenance
+## Development and provenance
 
 Replit stays primary. Work with the same GitHub repository in Kiro after the
 changes are approved/synchronized; do not rebuild or replace the applications.

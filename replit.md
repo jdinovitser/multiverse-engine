@@ -66,12 +66,15 @@ All app entrances need clearly bounded boxes in different colors and prominent n
 
 ## Structure
 
-- `artifacts/multiverse-engine`: Home, Explore, Create, My Multiverse, History and engine insights.
-- `artifacts/multiverse-engine/apps/what-if` and `apps/make-it-weird` contain the
-  real application roots and dedicated HTML/browser bootstraps. Existing route
-  pages are compatibility exports. Keep the standalone entries independent of
-  the collection router and of each other's UI; retain the same service/output.
-- `artifacts/comic-lab`: independent frontend, local character/narrative engines, validated browser storage and related regression tests.
+- `apps/what-if`, `apps/make-it-weird`, `apps/comic-lab`: three canonical source
+  packages with real implementations and browser entries, not copies.
+- `lib/creative-platform-react`: shared React runtime, identity/save policy,
+  recovery, speech and common UI; never imports apps or the platform host.
+- `artifacts/multiverse-engine`: launcher, platform router/pages and serving
+  tooling. Legacy app HTML/bootstrap files are thin canonical-entry adapters.
+  Standalone entries never load the collection router or each other's UI.
+- `artifacts/comic-lab`: original artifact identity and command wrapper; serves
+  the canonical Comic Lab source at the same port/base/output location.
 - `artifacts/api-server`: owner-scoped persistence and read-only artwork serving.
 - `packages/possibility-engine`: pure TypeScript generation plus a separate browser-storage adapter.
 - `packages/door-experience`: shared React/SVG door.
@@ -86,9 +89,11 @@ All app entrances need clearly bounded boxes in different colors and prominent n
 - `.kiro`: steering/specifications; actual Kiro contributions and Replit validation
   are documented separately in `docs/development-provenance.md`.
 - The strategy foundation, starter and Phase 1 graph/pipeline/store interfaces are
-  implemented. See `docs/phase-1-validation.md` for passed checks, isolated Replit
-  fixes and the pending original-browser saved-content check. New interfaces are
-  not yet integrated into app workflows; do not start later phases without approval.
+  implemented. What If? uses the causal strategy and shared lineage graph in
+  Phase 2. See `docs/phase-2-validation.md` and
+  `docs/three-app-migration-validation.md` for dated checks and limits.
+  Original-browser historical saved-content verification remains pending.
+  Do not infer that every foundation interface is integrated into every app.
 
 ## Boundaries and tradeoffs
 

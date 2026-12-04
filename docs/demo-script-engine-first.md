@@ -19,20 +19,21 @@ verified feature list and `src/lib/architecture-evidence.ts` in that same
 frontend for attribution, architecture, starter output and dated test results.
 Do not introduce separate feature claims for the video.
 
-- **Position:** Not three apps. A reusable foundation.
-- **Consumers:** What If? and Make It Weird consume the core; the writing warm-up
+- **Position:** One Possibility Engine. Three creative applications.
+- **Three equal flagship applications, two current shared-runner consumers:** What If? and Make It Weird consume the core; the writing warm-up
   is an independent starter. Comic Lab has its own local engine.
 - **Attribution:** Kiro was used to engineer the reusable foundation, guided by project specifications and architecture steering. The original application experiences provided the starting point. Replit subsequently supported stabilization and verification of the complete project.
-- **Phase 2:** Upstream implementation · Replit validation pending.
-  Causal branching, timelines and comparison are not completed-feature claims
-  for this cut. Re-verify the branch and update the shared evidence before adding
-  such a scene; no new Phase 2 narration is approved by this document.
+- **Phase 2:** Phase 2 integrated · Replit validation recorded.
+  Causal branching, lineage and comparison are implemented in What If?; the
+  combined report records 319 checks and a focused save/reload journey. That is
+  a dated result, not fresh migration verification or release approval. This
+  draft does not add a new causal scene without separate storyboard approval.
 - **Verification:** The 242-check foundation report is dated December 2, 2026.
   The separate 74-check engineering-showcase record is dated December 4, 2026.
   These are historical recorded runs, not live totals to combine, a newly rerun
   full suite, or public-release approval. Any later guide-specific validation is
   recorded separately in `docs/judges-guide.md`.
-- **Availability:** The repository remains private. The revised demo is a script,
+- **Availability:** The repository is already public at https://github.com/jdinovitser/multiverse-engine; local migration changes have not been pushed. The revised demo is a script,
   not an approved recording or published video. Do not link the rejected cut.
 - **Closing:** One foundation. Infinite possibilities.
 
@@ -47,7 +48,7 @@ Do not introduce separate feature claims for the video.
 - **00:00–00:03:** Existing magical-machine animation, tightly framed on the machine rather than the three-app connectors. Show “POSSIBILITY ENGINE” immediately. This is a visual introduction, not a fictional control panel or a claim that a physical machine exists.
 - **00:03–00:10:** Cut into actual What If? footage: the ocean premise, portal activation and the resulting world. By ten seconds, viewers have seen working-product output, not just an animated logo.
 - **00:10–00:15:** Brief glimpse of the actual Walking Umbrella result in Make It Weird. Retain the application's visible name and distinct colors.
-- **00:15–00:20:** Hold on the two real results with a restrained editorial label: “One reusable foundation. Two distinct apps.” Do not include Comic Lab in this shared-core pairing.
+- **00:15–00:20:** Hold on the two real results with a restrained editorial label: “Three flagship apps. Two shared-core consumers.” Comic Lab receives its own equally prominent product scene; do not invent a shared-runner dependency.
 
 **Viewer takeaway:** The engine has a visible purpose before any engineering evidence appears.
 
@@ -102,7 +103,7 @@ Do not introduce separate feature claims for the video.
 **Shots and reveal**
 - **01:30–01:37:** “WHAT KIRO CONTRIBUTED.” Three short outcome labels: “Reusable foundation,” “Two existing apps connected,” and “A working starter.” These are editorial labels, not a simulated Kiro interface.
 - **01:37–01:42:** Briefly show genuine specification/checklist evidence for the implemented foundation. Focus on the completed core, two adapters and starter; do not present unchecked build/browser tasks as Kiro-completed.
-- **01:42–01:47:** Brief, pauseable repository evidence showing the two real application folders and their dedicated `index.html` / `main.tsx` entries, followed by the actual shared generation-to-runner connection. Caption: “Separate app entries. Shared generation foundation.” Credit app-entry preparation to Replit, not Kiro; Kiro adapted the generation paths to the new core.
+- **01:42–01:47:** Brief, pauseable repository evidence showing all three canonical application folders and their dedicated `index.html` / `src/main.tsx` entries, followed by the two actual generation-to-runner connections. Caption: “Three flagship apps. Two shared-core consumers.” Credit original app-entry preparation and this source migration to Replit; Kiro adapted the two generation paths to the new core.
 - **01:47–01:55:** Replace code with a simple relationship visual: “Possibility Engine” connects to “What If?”, “Make It Weird” and “Writing warm-up starter.” Show Comic Lab outside those arrows, labeled “Own local engine.”
 - **01:55–02:00:** On the testing sentence, show a concise genuine evidence excerpt. Distinguish “Kiro: foundation and starter tests” from “Replit: whole-project validation.” No test-count recital or terminal montage.
 - **02:00–02:05:** Reveal the actual starter command and its first generated writing exercise. Continue holding that output into the next section.
@@ -177,12 +178,13 @@ No preparation actions in this section have been performed as part of this scrip
    pnpm --filter @workspace/engine-starter start -- --theme "a lighthouse" --seed 42
    ```
 
-9. Use genuine current repository evidence. The two app-entry folders can appear together briefly:
+9. Use genuine current repository evidence. Show all three canonical app folders with equal prominence; only two consume the shared runner:
 
    ```text
-   artifacts/multiverse-engine/apps/
-   ├── what-if/          App.tsx · index.html · main.tsx
-   └── make-it-weird/    App.tsx · index.html · main.tsx
+   apps/
+   ├── what-if/          index.html · src/App.tsx · src/main.tsx
+   ├── make-it-weird/    index.html · src/App.tsx · src/main.tsx
+   └── comic-lab/        index.html · src/App.tsx · src/main.tsx
    ```
 
 10. Treat the old silent video and the stopped narration attempt as prior materials, not the approved cut or the approved audio. Leave all prior files intact.
@@ -192,13 +194,13 @@ No preparation actions in this section have been performed as part of this scrip
 | Script claim or planned action | Existing support | Production boundary |
 | --- | --- | --- |
 | What If? and Make It Weird use the common reusable core | `packages/possibility-engine/index.ts`: both built-in strategies and `generatePossibilities` → `runStrategy`; both app sources and their local engine imports | Shared core, not merely matching branding or two routes |
-| Two real application roots and dedicated browser entries | `artifacts/multiverse-engine/apps/what-if/` and `apps/make-it-weird/`, each with `App.tsx`, `index.html`, `main.tsx` | Remain in one frontend artifact; do not claim separately deployed backends |
+| Three real flagship application homes and browser entries | `apps/what-if/`, `apps/make-it-weird/`, `apps/comic-lab/`; each owns `index.html`, `src/App.tsx`, `src/main.tsx` | Two apps share their original frontend host; Comic Lab keeps its separate service. Do not imply three shared-runner consumers. |
 | Floating ocean, Hanging Sea and whale-following market | `packages/possibility-engine/facility-worlds.ts`, `sky-ocean` profile | Existing curated fiction; no newly generated whale animation |
-| Portal launch, world selection and local discoveries | What If? `App.tsx`, `WorldExpedition`, and `createPortalSession` | Show existing controls; not the future causal/pipeline interfaces |
+| Portal launch, world selection and local discoveries | What If? `App.tsx`, `WorldExpedition`, and `createPortalSession` | Show existing controls; causal maps/comparison are verified separately, while not every generic pipeline/store interface is an app workflow |
 | Walking Umbrella and stranger variation | `packages/possibility-engine/weird-ideas.ts`, umbrella level 2 and stranger variation; `mutatePossibility` | Generated invention descriptions, not physical capabilities or new AI illustrations |
 | A new version keeps the original | Make It Weird `onIdeaCreated` / session add, plus “Your ideas” gallery | Use normal mutation, not deletion or reset |
 | Saved characters can be selected for a comic | Comic Studio's `ComicCastPicker`, `createComic` and saved-reader flow | Browser-local cast and books; no implied inter-app import |
-| Comic Lab uses its own local engine and original local art | `artifacts/comic-lab/src/pages/comics.tsx`, local comic engine and art components | It is not another consumer of Possibility Engine's reusable core |
+| Comic Lab uses its own local engine and original local art | `apps/comic-lab/src/pages/comics.tsx`, local comic engine and art components | It is not another consumer of Possibility Engine's reusable core |
 | Kiro implemented the core, built-in adapters, starter and new tests | `docs/development-provenance.md`, “Kiro implementation”; `.kiro/specs/skeleton-foundation/tasks.md` | Original experiences and separate app-entry preparation were Replit work |
 | Specifications and guidance informed Kiro's work | Provenance and real `.kiro` specification/steering files | Do not attribute all original specs to Kiro or pretend every checkbox is complete |
 | Replit separately checked the complete project | `docs/phase-1-validation.md`, executed checks and provenance | Recorded development validation, not a fresh run, production clearance or full historical-browser sign-off |
@@ -212,7 +214,7 @@ No preparation actions in this section have been performed as part of this scrip
 - The engine uses live AI to understand arbitrary questions.
 - Comic Lab consumes the shared core or automatically imports What If? worlds.
 - The Kiro contract-guard hook was executed. It is configured but has not been fired in a Kiro session.
-- Phase 1 graph, pipeline, replay, fork or store interfaces are already integrated into the apps' workflows.
+- Every Phase 1 graph, pipeline, replay, fork or store interface is integrated into every app. What If? uses the causal strategy and lineage graph; broader integration is not implied.
 - Public release, contest eligibility, clean-machine reproducibility or pre-upgrade browser access have been certified by this script.
 - Local generation means hosting is free or there are no overall Replit usage costs.
 
@@ -225,3 +227,7 @@ No preparation actions in this section have been performed as part of this scrip
 - The comic shot sequence was checked against the existing saved-cast and saved-reader implementation and prior recorded three-app verification. No new browser journey was run. Source/fixture checks support shot feasibility; they do not certify a new browser take, a new full-project test run or historical saved-data access.
 - No new recording, edit, render, narration synthesis, music, images, upload, repository push, visibility change or deployment was performed.
 - **Next approval:** Review the words and visual order. Recording and any paid generation remain separate decisions.
+
+### Source-migration consistency update — 2026-12-04
+
+This update corrects source paths, three-equal-product framing and dated Phase 2/repository status. Spoken narration and the previously estimated pacing remain a draft, not a new approved recording. Future capture must use the migration report for current checks and limitations. Kiro built the documented foundation and causal extension; Replit performed the original app work, entry preparation, migration and independent verification. Three equal flagship apps are not three shared-runner consumers.

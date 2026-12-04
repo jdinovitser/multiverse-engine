@@ -1,6 +1,6 @@
 import { ChevronRight } from 'lucide-react';
-import { additionalEvidence, guideVerification } from '@/lib/architecture-evidence';
-import { judgingCriteria, kiroEngineeringSteps } from '@/lib/judging-content';
+import { additionalEvidence, guideVerification } from '../../lib/architecture-evidence';
+import { judgingCriteria, kiroEngineeringSteps } from '../../lib/judging-content';
 import { goToSection } from './guide-progress';
 
 export function KiroTimeline() {

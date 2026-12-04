@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { Router } from 'wouter';
 import { memoryLocation } from 'wouter/memory-location';
 import JudgesGuidePage from './pages/judges-guide';
-import { AppShell } from './components/app-shell';
+import { AppShell } from '@workspace/creative-platform-react/components/app-shell';
 import { GUIDE_SECTIONS } from './components/judges-guide/guide-progress';
 import { judgingApplications, judgingCriteria, submissionStory } from './lib/judging-content';
 import { architectureSnapshot, starterEvidence } from './lib/architecture-evidence';
@@ -44,7 +44,8 @@ describe('official judges’ guide', () => {
     expect(screen.getByText(submissionStory.position)).toBeTruthy();
     expect(screen.getByText(/quick path 3–4 minutes/)).toBeTruthy();
     expect(within(screen.getByRole('navigation', { name: 'Quick path' })).getAllByRole('link')).toHaveLength(3);
-    expect(judgingApplications.filter(a => a.consumesCore)).toHaveLength(architectureSnapshot.counts.applications);
+    expect(judgingApplications).toHaveLength(architectureSnapshot.counts.applications);
+    expect(judgingApplications.filter(a => a.consumesCore)).toHaveLength(architectureSnapshot.counts.coreConsumers);
   });
 
   it('shows each app’s real steps, features and launch destination through keyboard tabs', () => {
@@ -94,11 +95,11 @@ describe('official judges’ guide', () => {
     expect(screen.getByTestId('button-select-sample-1').getAttribute('aria-pressed')).toBe('true');
   });
 
-  it('uses the same exact attribution and unverified Phase 2 status as Architecture', () => {
+  it('uses the same exact attribution and dated Phase 2 status as Architecture', () => {
     mount();
     expect(screen.getByTestId('text-guide-attribution').textContent).toBe(architectureSnapshot.attribution);
     expect(screen.getByTestId('status-phase2').textContent).toContain(architectureSnapshot.phase2.status);
-    expect(screen.getByTestId('status-phase2').textContent).toContain('has not been merged');
+    expect(screen.getByTestId('status-phase2').textContent).toContain('not fresh migration results');
     expect(screen.getAllByTestId(/^step-kiro-/)).toHaveLength(6);
   });
 
@@ -142,7 +143,7 @@ describe('official judges’ guide', () => {
     const summary = screen.getByTestId('toggle-extra-evidence-0');
     fireEvent.click(summary);
     expect(summary.closest('details')?.open).toBe(true);
-    expect(screen.getByLabelText('Contents of artifacts/multiverse-engine/apps/what-if/main.tsx').textContent).toContain('application="what-if"');
+    expect(screen.getByLabelText('Contents of apps/what-if/src/main.tsx').textContent).toContain('application="what-if"');
     for (const a of container.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
       expect(document.getElementById(a.hash.slice(1)), a.hash).not.toBeNull();
     }
@@ -151,11 +152,12 @@ describe('official judges’ guide', () => {
     expect(screen.getAllByRole('main')).toHaveLength(1);
   });
 
-  it('shows honest unavailable statuses instead of dead repository or video links', () => {
+  it('links the public repository but discloses unpushed changes and the unavailable video', () => {
     const { container } = mount();
     expect(screen.getByTestId('status-demo').textContent).toContain(submissionStory.demo.status);
-    expect(screen.getByTestId('status-repository').textContent).toContain('not public');
-    expect(container.querySelector('a[href*="github.com"], a[href*="youtube.com"], a[href="#"]')).toBeNull();
+    expect(screen.getByTestId('status-repository').textContent).toContain('have not been pushed');
+    expect(container.querySelector('a[href*="github.com"]')?.getAttribute('href')).toBe(architectureSnapshot.repositoryUrl);
+    expect(container.querySelector('a[href*="youtube.com"], a[href="#"]')).toBeNull();
     expect(screen.queryByRole('button', { name: /play video/i })).toBeNull();
   });
 

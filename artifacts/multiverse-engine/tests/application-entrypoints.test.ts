@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { applicationDestination, applicationLocation, navigateApplication, APPLICATION_ENTRIES, type ApplicationNavigation } from '../src/lib/application-entry';
+import { applicationDestination, applicationLocation, navigateApplication, APPLICATION_ENTRIES, type ApplicationNavigation } from '@workspace/creative-platform-react/lib/application-entry';
 
 test('standalone identity maps only its own entry to its canonical workspace', () => {
   for (const application of ['what-if', 'make-it-weird'] as const) {

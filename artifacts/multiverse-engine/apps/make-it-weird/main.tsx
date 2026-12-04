@@ -1,5 +1,2 @@
-import App from './App';
-import { ApplicationRuntime } from '../../src/application-runtime';
-import { mountApplication } from '../../src/bootstrap';
-
-mountApplication(<ApplicationRuntime application="make-it-weird"><App /></ApplicationRuntime>);
+// Legacy document entrance; the only application bootstrap lives in apps/make-it-weird.
+import '../../../../apps/make-it-weird/src/main';

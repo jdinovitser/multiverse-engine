@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
-import { generatePossibilities, validateInput, type Mode, type PossibilitySet, usePageMeta } from '@/lib/engine';
-import { ScoreMeter } from '@/components/score-meter';
-import { PlatformArchitecture } from '@/components/platform-architecture';
-import { ProceduralWorld, StaticPlate } from '@/components/world-art';
+import { generatePossibilities, validateInput, type Mode, type PossibilitySet, usePageMeta } from '@workspace/creative-platform-react/lib/engine';
+import { ScoreMeter } from '@workspace/creative-platform-react/components/score-meter';
+import { PlatformArchitecture } from '../components/platform-architecture';
+import { ProceduralWorld, StaticPlate } from '@workspace/creative-platform-react/components/world-art';
 
 const STEPS = [
   ['Normalize', 'Your words are trimmed, cleaned, and checked locally. Generation makes no network request; saving is separate.'],

@@ -2,7 +2,10 @@
 
 ## Status
 
-**Proposed, not implemented. No application files have been moved.**
+**Approved and implemented on 2026-12-04.** The user explicitly approved this
+exact manifest before structural moves. This document preserves the approved
+plan; actual commands, results and limitations are in
+[the migration validation report](three-app-migration-validation.md).
 
 This is the detailed approval gate for the assigned three-application
 organization work. The user's newer repository-repair brief requires an exact
@@ -293,8 +296,8 @@ do not replace them with placeholders or delete existing work. Reversal means
 an explicit forward corrective change following the manifest, not a destructive
 reset or history rewrite.
 
-## Decision required
+## Decision record
 
-Approve the exact migration above, request the broader audit first, or retain
-the current source folders and narrow the work to nonstructural corrections.
-No structural implementation begins until that choice is explicit.
+The user selected **Approve the exact migration**. Structural work followed
+that approval. No GitHub push, main merge, deployment or visibility change was
+part of that approval or performed by this migration.

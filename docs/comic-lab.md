@@ -48,7 +48,7 @@ Teams read their actual members and approved relationships. Matchups use documen
 ```sh
 pnpm --filter @workspace/comic-lab typecheck
 PORT=18107 BASE_PATH=/comic-lab/ pnpm --filter @workspace/comic-lab build
-pnpm --filter @workspace/scripts exec tsx --test ../artifacts/comic-lab/src/lib/comic-lab.test.ts
+pnpm --filter @workspace/scripts exec tsx --test ../apps/comic-lab/src/lib/comic-lab.test.ts
 pnpm --filter @workspace/scripts exec tsx --test ../packages/possibility-engine/engine.test.ts ../packages/possibility-engine/weird-ideas.test.ts ../packages/possibility-engine/storyteller.test.ts ../packages/possibility-engine/api.test.ts
 ```
 

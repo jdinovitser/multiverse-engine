@@ -10,7 +10,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test:navigation": "vitest run --config vitest.config.ts",
     "test:bundle": "node --test tests/bundle.test.mjs",
-    "test:applications": "node --test tests/application-boundaries.test.mjs"
+    "test:applications": "node --test tests/application-boundaries.test.mjs tests/source-ownership.test.mjs"
   },
   "devDependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -55,6 +55,10 @@
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "@workspace/api-client-react": "workspace:*",
+    "@workspace/creative-platform-react": "workspace:*",
+    "@workspace/make-it-weird": "workspace:*",
+    "@workspace/possibility-engine": "workspace:*",
+    "@workspace/what-if": "workspace:*",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
     "cmdk": "^1.1.1",

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { builtInStrategies } from '../../../packages/possibility-engine/index';
+import { builtInStrategies } from '@workspace/possibility-engine';
 import { createWarmup } from '../../../examples/engine-starter/src/warmup';
 import {
   architectureSnapshot, phase1Verification, sourceEvidence, sourceExcerpt,
@@ -10,7 +10,7 @@ import {
 describe('source-backed architecture evidence', () => {
   it('counts the real built-in application strategies, not the wider ecosystem', () => {
     expect(Object.keys(builtInStrategies)).toEqual(['what-if', 'make-it-weird']);
-    expect(architectureSnapshot.counts).toEqual({ applications: 2, foundation: 1, starter: 1 });
+    expect(architectureSnapshot.counts).toEqual({ applications: 3, coreConsumers: 2, foundation: 1, starter: 1 });
   });
 
   it('loads actual contract, runner, registry and both generation adapters', () => {
@@ -65,10 +65,13 @@ describe('source-backed architecture evidence', () => {
     expect(phase1Verification.caveat).toContain('has not been fired');
   });
 
-  it('does not present fetched Phase 2 work as merged or independently verified', () => {
+  it('ties integrated Phase 2 claims to dated evidence without certifying this migration or a release', () => {
     expect(architectureSnapshot.phase2.upstreamRevision).toBe('ef09570');
-    expect(architectureSnapshot.phase2.status).toContain('validation pending');
-    expect(architectureSnapshot.phase2.explanation).toContain('has not been merged');
-    expect(architectureSnapshot.repositoryPublicLinkAuthorized).toBe(false);
+    expect(architectureSnapshot.phase2.status).toContain('validation recorded');
+    expect(architectureSnapshot.phase2.explanation).toContain('319 passing');
+    expect(architectureSnapshot.phase2.explanation).toContain('not fresh migration results');
+    expect(architectureSnapshot.phase2.source).toContain('docs/phase-2-validation.md');
+    expect(architectureSnapshot.repositoryPublicLinkAuthorized).toBe(true);
+    expect(architectureSnapshot.repositoryUrl).toBe('https://github.com/jdinovitser/multiverse-engine');
   });
 });

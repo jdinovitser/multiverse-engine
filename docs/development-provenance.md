@@ -225,3 +225,9 @@ Total offline: 150 passed, 0 failed.
 ### Not run
 `pnpm install`, `test:local` through tsx, the vitest suites (navigation and the new What If? suite), Comic Lab and starter tests (code untouched), `api.test.ts`, root typecheck and `pnpm run build`, `test:bundle`, the two output-document checks in `test:applications`, and any browser check. The new hook has not fired.
 
+
+## Replit source organization, 2026-12-04
+
+After the documented combined Phase 2 validation and main integration, the user approved an exact source-move manifest. Replit moved the real implementations into three equal root application homes and extracted only shared React/runtime behavior. Existing generation rules, storage formats and service identities were retained. Comic Lab remains an independent domain engine; no third shared-runner consumer is claimed.
+
+Replit also corrected stale current-use presentation, canonical paths and configured hook paths, and extracted the existing machine geometry into a local static SVG without introducing runtime generation. These edits are not new Kiro-authored implementation or proof that a Kiro hook fired. Executed commands and migration/browser limits are recorded separately in `three-app-migration-validation.md`; historical Kiro sandbox and Phase 1/2 reports remain unchanged. No migration push, deployment, visibility change or main merge was performed.

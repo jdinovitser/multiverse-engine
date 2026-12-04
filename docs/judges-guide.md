@@ -27,9 +27,9 @@ progress indicates the current section, not a judging score or proof of review.
   recording contract. Its literal starter-output caption was corrected to match
   the real recorded output. The approved direction remains engine-first and
   product-focused, not a technical narration.
-- The public-facing claim is a reusable foundation, demonstrated by two core
-  consumers and an independent starter. Comic Lab belongs to the ecosystem but
-  has its own local engine.
+- The public-facing claim is three equal flagship applications, a reusable
+  foundation with two current built-in runner consumers, and an independent
+  starter. Comic Lab is first-class while retaining its own local engine.
 - Kiro engineered the foundation and adapters from project specifications.
   Replit developed the original experiences, prepared their separate entries
   and subsequently stabilized and verified the workspace.
@@ -42,16 +42,20 @@ results or a saved project. Selections and variations do not write user data,
 call a backend or invoke paid generation. Original app imagery is identified
 as artwork, not fabricated screenshots.
 
-Phase 2 remains upstream implemented, unmerged and not Replit-validated. Causal
-maps, timelines and comparisons must not be advertised as completed features.
-The guide shows its actual status rather than a simulated causal demonstration.
+Phase 2 is integrated and has dated Replit validation: see
+`phase-2-validation.md` for the 319-check run and focused causal save/reload
+journey. The canonical source migration is later Replit work, recorded in
+`three-app-migration-validation.md`; old results do not certify that revision.
 
-The repository remains private and public access is not authorized. Available
-paths and real excerpts replace public GitHub links. The revised demo remains a
+The repository is already public at https://github.com/jdinovitser/multiverse-engine.
+Local migration changes have not been pushed. The revised demo remains a
 script, not an approved recording or public video. Do not link the rejected cut
 or invent a Play button or public URL.
 
-## Validation records
+## Historical guide-implementation validation records
+
+Current migration checks and limits are recorded separately in
+`three-app-migration-validation.md`. The original results below are preserved.
 
 The December 2 foundation report (242 checks) and December 4 architecture
 showcase record (74 checks) remain separate historical records. Guide-specific

@@ -25,11 +25,11 @@ const APPS = [
 ] as const;
 
 const KIRO = [
-  { n: 'Specs', d: 'Defined the architecture, requirements, and implementation phases.' },
-  { n: 'Steering', d: 'Established shared engineering standards, architecture, and application boundaries.' },
-  { n: 'Kiro Agent', d: 'Assisted with architecture, implementation, debugging, and refinement.' },
+  { n: 'Specs', d: 'Replit-authored requirements guided Kiro’s implementation.' },
+  { n: 'Steering', d: 'Project standards guided Kiro; source ownership updated in Replit.' },
+  { n: 'Kiro Agent', d: 'Implemented the foundation, starter and causal extension.' },
   { n: 'Hooks & Testing', d: 'Contract hook configured; tests verified in Replit.' },
-  { n: 'Documentation', d: 'Captured decisions, implementation details, and project guidance.' },
+  { n: 'Documentation', d: 'Kiro recorded its handoff; Replit recorded independent validation.' },
 ];
 
 function Glyph({ k }: { k: string }) {
@@ -109,7 +109,7 @@ export function EngineShowcase() {
           <div className="es-kiro__head">
             <p className="es-kiro__eyebrow">Engineering contribution layer · development, not runtime</p>
             <h3 id="es-kiro-h" className="es-kiro__title">BUILT WITH KIRO</h3>
-            <p className="es-kiro__lede">Kiro is the engineering environment behind the shared foundation: the generic strategy runner and registry, a starter consumer, graph, pipeline and persistence interfaces, specs, steering and test contracts. The original app experiences were built earlier in Replit.</p>
+            <p className="es-kiro__lede">Kiro implemented the reusable foundation, starter and causal extension from project specifications and steering. Replit built the original apps and entry preparation, then performed this source migration and independent verification. Kiro is a development tool, not a runtime service.</p>
           </div>
           <ol className="es-kiro__grid">
             {KIRO.map((k, i) => (

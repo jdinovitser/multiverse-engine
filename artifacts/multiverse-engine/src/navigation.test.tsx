@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { Router } from 'wouter';
 import { memoryLocation } from 'wouter/memory-location';
 import Home from './pages/home';
-import { AppShell } from './components/app-shell';
+import { AppShell } from '@workspace/creative-platform-react/components/app-shell';
 
 afterEach(() => {
   cleanup();
