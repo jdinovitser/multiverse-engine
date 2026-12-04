@@ -33,3 +33,12 @@ Native cross-artifact links retain the existing browser leave/recovery protectio
 
 See `docs/skeleton-foundation.md` at the repository root for foundation limits,
 the remaining Kiro stage and verification commands.
+
+## Causal multiverse (Phase 2)
+
+- **Multiverse map** (`MultiverseMap.tsx`): every world as a portal, joined by the choice that created it. Select a world to open it. Arrow keys follow lineage; Home returns to the original world. A list view shows the same lineage as text.
+- **How this world came to be** (`CausalPanel.tsx`): the parent, the divergence, what changed, why, the parent sentence it builds on, the consequence right away and years later, facts still true, and links to child branches. Older branches show what was saved and say that their cause was not recorded.
+- **Open a new door**: a listed decision, a part of the world to explore, or your own change creates a branch. The parent world is never changed. Repeating a choice returns to the branch you already made.
+- **Compare timelines** (`BranchCompare.tsx`): two to four worlds with their shared origin and the facts true only in each.
+
+Logic comes from the shared engine: `causal.ts` here re-exports `packages/possibility-engine/causal.ts`, and the map layout uses `sessionToGraph` and `graph.ts`. See `docs/phase-2-handoff.md`.

@@ -2,6 +2,15 @@
 
 Multiverse Engine contains three distinct creative applications. Explore and Create share Possibility Engine; Comic Lab is a separately bundled writing studio with its own local rules and saved universe:
 
+**Product identity:** What If?, Make It Weird and Comic Lab are THREE equally
+important, first-class flagship applications. Never present this as two primary
+apps plus a secondary Comic Lab feature. Current engine dependencies are technical
+implementation facts, not a hierarchy of product importance. Present all three
+equally while accurately distinguishing current shared-core consumers from
+Comic Lab's domain engine; do not invent an integration that has not been built.
+The platform message is: **One Possibility Engine. Three creative applications.
+Limitless ways to explore, invent, and create.**
+
 - **EXPLORE — The What If? Experience:** discover what could happen through hypothetical worlds, consequences and branching realities.
 - **CREATE — The Make It Weird Experience:** transform existing objects and ideas through mutations, combinations and creative variations.
 - **COMIC LAB — Create the characters. Invent the legends:** original character dossiers, relationships, teams, narrative encounters and continuing stories at `/comic-lab/`.
@@ -9,7 +18,7 @@ Multiverse Engine contains three distinct creative applications. Explore and Cre
 My Multiverse, History and The Storyteller are shared Explore/Create capabilities, not additional competing applications. Comic Lab has independent navigation and browser-only saved content. Protect the existing two apps; do not rebuild them or mix their internal state with Comic Lab.
 
 The homepage is the shared home for all three apps, not the What If? dashboard. Show distinct app entrances, not world projects, world activity, “Doors left ajar,” rumored worlds, or the two-app architecture diagram. Keep saved projects and activity inside their relevant apps. Navigation must use the full app names (What If?, Make It Weird, Comic Lab), distinguish “All apps” from each app’s home, and separate app switching from in-app tools.
-Below the three app entrances, showcase Multiverse Engine as an animated magical machine connecting all three apps. Keep the architecture honest: Comic Lab has its own local engine; Kiro has prepared specifications but no verified implementation, and is not a runtime dependency. The showcase uses a pre-made GIF, never visitor-triggered image generation.
+Below the unchanged three app entrances, showcase Multiverse Engine as an animated magical machine with three equally prominent, direct application connections and a readable **Built with Kiro** engineering layer. The platform illustration is not a runtime call graph: keep a readable note that Comic Lab currently retains its own local engine. Attribute only Kiro's actual development contributions using `docs/development-provenance.md`, never as a fourth app or runtime dependency; distinguish its configured contract hook from tests actually executed. Use responsive, original local SVG/CSS for readable labels and pausable animation; retain the old pre-made GIF/SVG assets without displaying their obsolete claims. Never introduce visitor-triggered image generation.
 All app entrances need clearly bounded boxes in different colors and prominent numbered app labels. What If? must not visually blend into the page background. Comic Lab has a midnight/burnt-orange identity, distinct from both other apps.
 
 ## Run
@@ -24,7 +33,7 @@ All app entrances need clearly bounded boxes in different colors and prominent n
 
 ## Navigation regression checks
 
-- `pnpm test:navigation` runs the focused launcher and navigation component suites for both frontends; no running API, build, `PORT`, or `BASE_PATH` is required.
+- `pnpm test:navigation` runs launcher/navigation suites for both frontends plus the architecture interaction and source-evidence checks; no running API, build, `PORT`, or `BASE_PATH` is required.
 - Each frontend also supports `pnpm --filter @workspace/multiverse-engine test:navigation` or `pnpm --filter @workspace/comic-lab test:navigation`.
 - These checks render the real homepage and shells with Wouter memory routing. They cover the three entrances, full app names, canonical destinations, native cross-artifact links, separate workspace tools, current-route aliases, All apps returns, keyboard-operated mobile menus, and skip links. They do not test save safety or delayed Storyteller loading.
 - The component environment does not apply responsive styles or verify server-side deep-link fallbacks; it checks menu state, accessible names, keyboard activation, and navigation behavior rather than browser layout.
@@ -67,14 +76,23 @@ All app entrances need clearly bounded boxes in different colors and prominent n
 - `packages/possibility-engine`: pure TypeScript generation plus a separate browser-storage adapter.
 - `packages/door-experience`: shared React/SVG door.
 - `docs`: architecture, usage, engine, asset disclosure, and provenance.
-- `.kiro`: preparatory steering/specifications, not proof of Kiro execution.
-- `.kiro/specs/skeleton-foundation` is the real handoff for the generic strategy
-  interface and working starter consumer. The user reserved this stage for Kiro;
-  do not implement it in Replit or mark it verified without their approval.
+- `/architecture` and `/judges-guide` are lazy-loaded platform pages, not creative
+  applications. Their evidence, dated verification records and scope are documented
+  in `docs/architecture-showcase.md`; never present unmerged Kiro work as validated.
+- The official guide also works at `/judge-guide.html`. Architecture, the guide
+  and the eventual demo must share verified features, attribution, architecture
+  and dated results. Competition presentation leads with the reusable Possibility
+  Engine, not merely a collection of three apps. See `docs/judges-guide.md`.
+- `.kiro`: steering/specifications; actual Kiro contributions and Replit validation
+  are documented separately in `docs/development-provenance.md`.
+- The strategy foundation, starter and Phase 1 graph/pipeline/store interfaces are
+  implemented. See `docs/phase-1-validation.md` for passed checks, isolated Replit
+  fixes and the pending original-browser saved-content check. New interfaces are
+  not yet integrated into app workflows; do not start later phases without approval.
 
 ## Boundaries and tradeoffs
 
-- Both experiences are routes in one web app backed by the shared API.
+- What If and Make It Weird have separate app roots and browser entries while sharing one frontend artifact and API. Preserve their compatibility routes and independent entries.
 - Comic Lab is a separate frontend artifact under `/comic-lab/`; plain anchors cross between artifacts. Its routes are base-prefixed and it never calls the project API.
 - Generator scores are local heuristics, not validated measures. Keyword-based content has explicit knowledge limits.
 - Anonymous identity is tied to this browser's cookie. Clearing it loses access; no account recovery or cross-device synchronization is promised.

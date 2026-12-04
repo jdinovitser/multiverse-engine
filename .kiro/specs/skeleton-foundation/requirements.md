@@ -1,6 +1,9 @@
 # Skeleton foundation requirements
 
-Status: Replit-authored implementation handoff; no verified Kiro execution.
+Status: requirements authored in Replit. Items 1 to 4 and 7 were implemented and
+tested by Kiro on 2026-12-02 (branch `kiro/skeleton-foundation`). Items 5 and 6
+and the production build still need a networked `pnpm install` to verify; see
+`tasks.md` and `docs/development-provenance.md` for exactly what ran.
 
 1. A consumer MUST be able to define an unrelated strategy with typed input/output
    and run it through the public Possibility Engine core without changing core
@@ -26,3 +29,15 @@ Status: Replit-authored implementation handoff; no verified Kiro execution.
 Acceptance evidence: runner/consumer tests, fixed-seed baseline tests, import
 boundary checks, builds, existing regressions, and a changed-flow preservation
 check. Organizer eligibility is not something tests can guarantee.
+
+## Requirement to evidence map
+
+| Requirement | Evidence (all in `packages/possibility-engine` unless noted) |
+| --- | --- |
+| 1 Unrelated strategy through the public core | `core.ts`; `core.test.ts` (dice strategy); `examples/engine-starter/src/warmup.test.ts` |
+| 2 Public contract: validation, seed, output checks, failures | `core.ts` (`StrategyDefinition`, `runStrategy`, `StrategyError`); `core.test.ts` "strategy contract" |
+| 3 Built-ins run through the shared runner, output unchanged | `index.ts` (`builtInStrategies`); `skeleton-baseline.test.ts` (unchanged hashes); `core.test.ts` "built-in strategies" |
+| 4 CLI uses only public API, deterministic, no services | `examples/engine-starter/src/cli.ts`, `cli.test.ts` |
+| 5 Fresh locked install discovers and runs the starter | `pnpm-workspace.yaml` (`examples/*`), `pnpm-lock.yaml` importer. Not yet run with a real install |
+| 6 Existing apps and Comic Lab keep working | Import-boundary test for both apps. Browser and build checks still pending |
+| 7 Honest records | `docs/development-provenance.md` |

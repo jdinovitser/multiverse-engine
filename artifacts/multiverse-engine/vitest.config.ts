@@ -11,7 +11,12 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    include: ['src/navigation.test.tsx'],
+    include: [
+      'src/navigation.test.tsx',
+      'src/architecture*.test.tsx',
+      'src/judges-guide.test.tsx',
+      'apps/what-if/multiverse-map.test.tsx',
+    ],
     clearMocks: true,
   },
 });

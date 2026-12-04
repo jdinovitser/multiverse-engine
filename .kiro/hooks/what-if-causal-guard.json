@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "What If causal guard",
+      "trigger": "PostFileSave",
+      "matcher": "(packages/possibility-engine/(causal|session-graph|graph|pipeline|core)\\.ts|artifacts/multiverse-engine/apps/what-if/[^/]+\\.(ts|tsx))$",
+      "action": {
+        "type": "command",
+        "command": "pnpm --filter @workspace/scripts exec tsx --tsconfig tsconfig.tests.json --test ../packages/possibility-engine/causal.test.ts ../packages/possibility-engine/causal-persistence.test.ts ../artifacts/multiverse-engine/apps/what-if/lineage-layout.test.ts ../packages/possibility-engine/skeleton-baseline.test.ts"
+      }
+    }
+  ]
+}

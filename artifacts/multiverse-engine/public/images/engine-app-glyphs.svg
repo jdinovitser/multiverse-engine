@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="explore" viewBox="0 0 64 64">
+    <path d="M14 58V30a18 18 0 0 1 36 0v28" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M21 58V31a11 11 0 0 1 22 0v27" fill="currentColor" opacity=".22"/>
+    <circle cx="32" cy="34" r="4" fill="currentColor"/>
+  </symbol>
+  <symbol id="weird" viewBox="0 0 64 64">
+    <path d="M25 8h14M27 8v16L12 52a5 5 0 0 0 4 7h32a5 5 0 0 0 4-7L37 24V8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M17 44h30l5 9H12z" fill="currentColor" opacity=".3"/>
+    <circle cx="28" cy="38" r="2.5" fill="currentColor"/>
+    <circle cx="36" cy="32" r="1.8" fill="currentColor"/>
+  </symbol>
+  <symbol id="comic" viewBox="0 0 64 64">
+    <rect x="8" y="10" width="48" height="44" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M8 30h26M34 10v44M34 38h22" stroke="currentColor" stroke-width="3" fill="none"/>
+    <path d="M44 16l3 6 6 1-5 4 2 6-6-3-6 3 2-6-5-4 6-1z" fill="currentColor" opacity=".5"/>
+  </symbol>
+</svg>

@@ -1,43 +1,74 @@
-# Proposed extension design
+# Strategy contract: design as implemented
 
-Status: design only. The generic runner and starter have not been implemented.
+Status: implemented on branch `kiro/skeleton-foundation`. Deviations from the
+original proposal are listed at the end.
 
 ## Boundary
 
-Add browser-independent `core.ts` and `strategy.ts` under Possibility Engine and
-explicit package subpath exports. Retain the legacy barrel and adapter exports.
-Do not move UI or API infrastructure into the pure generation core.
+`packages/possibility-engine/core.ts` is the browser-independent entry. It imports
+only `./random` and is exported as `@workspace/possibility-engine/core`. The legacy
+barrel (`index.ts`) still exports everything it did, plus the strategy runner,
+registry and error type. `core.test.ts` fails if `core.ts` ever reaches another
+module, a package, storage, React or an application.
 
-Define an additive `StrategyDefinition<Input, Output>` with a strategy identifier,
-input validation and generation function. A runner receives the strategy, raw
-input and explicit seed; context provides deterministic random utilities.
-Specify normalization, output validation, mutation ownership and failure semantics.
+## Contract
 
-Do not replace the legacy GenerationStrategy/EngineInput/Possibility contracts
-with a breaking generic type. Do not widen persisted Mode to an arbitrary string.
-Use compatible adapters for the two built-in strategies. Preserve the existing
-normalization order and seed derivation; run the fixed-seed baseline tests.
+```ts
+interface StrategyDefinition<Input, Output> {
+  id: string;                                   // lowercase kebab-case
+  parseInput(raw: unknown): Validation<Input>;  // normalize and validate, never throw for bad input
+  deriveSeed?(input: Input): number;            // default: hash of id + stable JSON of input
+  generate(input: Input, context: StrategyContext): Output;
+  validateOutput?(output: Output): string | null;
+  finalize?(output: Output, context: StrategyContext, input: Input): Output;
+}
+```
+
+`runStrategy(strategy, raw, { seed? })` runs these in order: check the definition,
+parse input, choose the seed (explicit seed, then `deriveSeed`, then the default),
+build a context (`seed`, `rng`, `pick`, `hash`), generate, validate, finalize. The
+result is `{ strategyId, seed, output }`.
+
+Failures are `StrategyError` with a `code`: `invalid-strategy`, `unknown-strategy`,
+`invalid-input`, `invalid-output` or `generation-failed`. The message of an invalid
+input or output is the strategy's own message, so existing user-facing text is
+unchanged. Nothing falls back silently. `createStrategyRegistry` stores strategies
+by id and rejects duplicates and unknown ids.
+
+`finalize` exists because the built-in strategies must compute diversity scores
+only after the three results have been validated, as the legacy code did.
+
+## Built-in adapters
+
+`index.ts` wraps `whatIfStrategy` and `makeItWeirdStrategy` (legacy
+`GenerationStrategy`) as `builtInStrategies['what-if' | 'make-it-weird']`. The strategy
+id equals the persisted `Mode`, so saved data needs no migration. The adapter keeps
+the legacy normalization, validation order, messages and seed formula.
+`generatePossibilities` now calls `runStrategy`. What If? reaches it through
+`createSession` and `createPortalSession`, and the Make It Weird creator through
+`createSession`. The optional Mad Scientist Lab uses its own `generateLabExperiments`
+and does not go through the runner. The legacy
+`GenerationStrategy`, `EngineInput` and `Possibility` types are unchanged.
 
 ## Starter consumer
 
-Create `examples/engine-starter` as `@workspace/engine-starter` with explicit
-dependencies, local CLI entry, independent writing-warmup strategy, tests and
-README. Add workspace discovery and check orchestration as required.
-The consumer must import public package exports, not relative engine internals.
+`examples/engine-starter` (`@workspace/engine-starter`) defines `writing-warmup`
+with its own input and output types, a CLI and tests. It imports only
+`@workspace/possibility-engine/core`.
 
-The CLI is developer evidence, not a fourth public creative product. It must
-demonstrate real extension, not map an unrelated concept onto mode `what-if`.
+## Deviations from the original proposal
 
-## Integration constraints
+- `strategy.ts` was not created. The contract and runner live together in `core.ts`
+  because they are about 200 lines and always used together.
+- The runner takes an optional `finalize` step, which the proposal did not list.
+- Core validation uses plain functions, not a schema library, so the engine package
+  keeps no dependencies.
+- Persisted `Mode` stays closed. Consumer strategies use their own ids and are not
+  saved as `ExplorationSession` records.
 
-Keep the new app folders/entries and existing collection routes intact. The
-current provider runtime and standalone navigation save gate must stay shared.
-No changes to storage identifiers, API contracts, cookies, schema, artwork,
-Comic Lab or managed artifact locations are needed.
+## Not done
 
-## Evidence
-
-Actual Kiro implementation should produce reviewable source changes and executable
-tests linked to requirements. Preserve factual test commands/results and a short
-contribution account. Add no theatrical hooks, fabricated sessions or invented
-completion dates. A useful hook may be documented only if genuinely used.
+- Branching, mutation, combination and sessions remain typed to `Possibility`.
+  They are exposed through the barrel but are not generic over a consumer's output.
+- No UI shows strategy ids.
+- The Mad Scientist Lab generator (`facility.ts`) and portal-world discovery are not strategies yet.

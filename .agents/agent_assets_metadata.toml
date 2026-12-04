@@ -14,3 +14,59 @@ mtime_ms = 1796243747859
 storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:d613108c-1122-4612-acf3-e23ddb02171a/66f5e4d7-c647-4664-b8c5-c1f9d6bb627d/49c4f086-eafa-44f4-8229-d2f0af474c5e"
 storage_version_token = "1796243853481860"
 content_type = "text/markdown"
+
+[[outputs]]
+id = "LbUdFFrimTpe_OwgV9UXw"
+uri = "file://generated-artifacts/multiverse-demo/multiverse-engine-demo-captioned.mp4"
+type = "video"
+title = "Multiverse Engine — Captioned Demo"
+description = "2:45 MP4 with real app recordings, verified source evidence and burned-in captions. Silent: no voiceover or music."
+logical_id = "88c15d70-a458-4bfd-b2b2-1ae3849d3ba4"
+content_hash = "sha256:4b22639ff3bd05027cfffaec8137ec1a0c5992eeda1609c288a672794c8a225b"
+size = 4847796
+mtime_ms = 1796345604556
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:d613108c-1122-4612-acf3-e23ddb02171a/88c15d70-a458-4bfd-b2b2-1ae3849d3ba4/0b76a845-5e7d-4a76-94ac-aaff1d1655b5"
+storage_version_token = "1796345743643535"
+content_type = "video/mp4"
+
+[[outputs]]
+id = "v83Y4sBudMAVLmUOw__R6"
+uri = "file://generated-artifacts/multiverse-demo/multiverse-engine-demo-clean.mp4"
+type = "video"
+title = "Multiverse Engine — Clean Video"
+description = "The same 2:45 edit without captions or audio, ready for your own narration."
+logical_id = "f847297f-ad5a-4bcc-9906-e1f334bcab5a"
+content_hash = "sha256:b403ed15ba35288b08d7227a813f667bd11dc6b07369fabce235f110dae6b717"
+size = 4475043
+mtime_ms = 1796345595974
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:d613108c-1122-4612-acf3-e23ddb02171a/f847297f-ad5a-4bcc-9906-e1f334bcab5a/14cc06ee-0762-4515-86b6-c2b42c59a2aa"
+storage_version_token = "1796345744173681"
+content_type = "video/mp4"
+
+[[outputs]]
+id = "MipWb1ukG8lYHJ9IR_nGS"
+uri = "file://generated-artifacts/multiverse-demo/multiverse-engine-demo.srt"
+type = "unspecified"
+title = "Multiverse Engine — Timed Subtitles"
+description = "Timed SRT subtitles containing the approved 320-word narration."
+logical_id = "b136e777-e4a1-47f0-b17c-20c50b95884b"
+content_hash = "sha256:6d49c64fb877fa534b10c34a1e92f0a8673c614dd358305fe381cdf17e83c5fc"
+size = 3295
+mtime_ms = 1796345577118
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:d613108c-1122-4612-acf3-e23ddb02171a/b136e777-e4a1-47f0-b17c-20c50b95884b/3f651757-8a9f-4c00-af33-d84c3894a225"
+storage_version_token = "1796345744570883"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "NOyZvOH5nqHV47A-hDVy2"
+uri = "file://docs/demo-script-engine-first.md"
+type = "text"
+title = "Multiverse Engine — Revised Demo Script"
+description = "Approval draft: 320 spoken words, 2:45 storyboard, real product reveals and Kiro contribution evidence. No new video or audio generated."
+logical_id = "90d5305a-1c73-48ae-8044-841489449371"
+content_hash = "sha256:711e1a1a9d646ba7362a10d229498cddfb2bd4e5b28de32afada5fc6bbf8a581"
+size = 20660
+mtime_ms = 1796349650995
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:d613108c-1122-4612-acf3-e23ddb02171a/90d5305a-1c73-48ae-8044-841489449371/03d5f4fc-29a0-4867-806e-dbda3e03f25c"
+storage_version_token = "1796349655967501"
+content_type = "text/markdown"

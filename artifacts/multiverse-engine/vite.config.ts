@@ -67,6 +67,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         collection: path.resolve(import.meta.dirname, 'index.html'),
+        judgeGuide: path.resolve(import.meta.dirname, 'judge-guide.html'),
         whatIf: path.resolve(import.meta.dirname, 'apps/what-if/index.html'),
         makeItWeird: path.resolve(import.meta.dirname, 'apps/make-it-weird/index.html'),
       },

@@ -28,22 +28,29 @@ fallback; direct-entry and refresh checks are required before release.
 - Not Comic Lab's engine, storage or cast/story generation.
 - Not shared runtime AI: there is no required LLM/image-generation service.
 
-## Still required: substantive Kiro stage
+## Implemented by Kiro (2026-12-02, branch `kiro/skeleton-foundation`)
 
-The current strategy contract is documented in
-`packages/possibility-engine/README.md`. It supports two fixed modes and is not
-yet a general extension interface.
+- `packages/possibility-engine/core.ts`: typed `StrategyDefinition`, `runStrategy`,
+  `StrategyError`, `createStrategyRegistry`, exported as
+  `@workspace/possibility-engine/core`. See the package README.
+- `index.ts`: both built-in strategies run through the runner. Fixed-seed hashes
+  in `skeleton-baseline.test.ts` are unchanged.
+- `examples/engine-starter`: an unrelated `writing-warmup` strategy with a CLI and
+  tests, using only the public `core` entry.
+- `core.test.ts` (18 tests), starter tests (11), and a check that both app entry
+  graphs include `core.ts`.
 
-Kiro should implement the additive generic core/strategy entry, compatible
-built-in adapters and runnable unrelated starter consumer, with automated tests.
-The approved handoff is `.kiro/specs/skeleton-foundation/`. It is preparation
-authored in Replit, not evidence that Kiro has executed it.
+## Still open
 
-Use [the Kiro handoff brief](kiro-handoff.md) for the concrete implementation
-instructions and existing verification commands.
+- Run `pnpm install` once in Replit. The `examples/*` workspace entry and lockfile
+  importer were written by hand because the Kiro sandbox had no registry access.
+- Run the full check list below. Kiro could only run the engine, core, starter and
+  entry-graph tests plus two typechecks. Builds, Comic Lab, vitest, API and
+  browser checks were not run.
+- The Mad Scientist Lab generator does not use the runner. Generic branching and
+  sessions are still typed to `Possibility`.
 
-**Do not claim the starter works, the extension interface is complete, or the
-submission is compliant until this stage and final release gates are verified.**
+Use [the Kiro handoff brief](kiro-handoff.md) for the original instructions.
 
 ## Reproducible Replit checks
 
@@ -52,6 +59,7 @@ From the repository root:
 ```sh
 # Local tests only: this command does not write API/database projects.
 pnpm --filter @workspace/scripts test:local
+pnpm run test:starter
 
 pnpm --filter @workspace/multiverse-engine typecheck
 PORT=19149 BASE_PATH=/ pnpm --filter @workspace/multiverse-engine build

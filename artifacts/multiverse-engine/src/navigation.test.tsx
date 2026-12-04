@@ -74,7 +74,7 @@ describe('three-app launcher', () => {
     expect(screen.queryByRole('navigation', { name: /shared workspace/i })).toBeNull();
     // Keep the real three-app showcase in this check so a legacy diagram below the cards fails too.
     expect(within(main).getByRole('heading', { name: 'The machine behind three apps' })).toBeTruthy();
-    expect(main.textContent).toContain('Comic Lab runs its own character and comic engine');
+    expect(main.textContent).toMatch(/Comic Lab.*(?:own|domain).*(?:local|generation|engine)/i);
   });
 
   it('uses document navigation for the Comic Lab entrance, not the ecosystem router', () => {
@@ -89,6 +89,94 @@ describe('three-app launcher', () => {
     const location = mount('/', true);
     fireEvent.click(screen.getByTestId(id));
     expect(location.history.at(-1)).toBe(destination);
+  });
+});
+
+describe('homepage engine presentation', () => {
+  it('gives every app a sibling position and an equivalent direct connector', () => {
+    mount('/', true);
+    const nodes = ['explore', 'weird', 'comic'].map((app) => screen.getByTestId(`node-app-${app}`));
+    expect(new Set(nodes.map((node) => node.parentElement)).size).toBe(1);
+    expect(nodes[0].parentElement?.children.length).toBe(3);
+    for (const [index, app] of ['explore', 'weird', 'comic'].entries()) {
+      const connector = within(nodes[index]).getByTestId(`connector-${app}`);
+      expect(connector.querySelector('path')?.getAttribute('d')).toBe('M10 0V100');
+      expect(nodes[index].querySelectorAll('[data-testid^="node-app-"]').length).toBe(0);
+    }
+  });
+
+  it('presents three named apps with working canonical launch links', () => {
+    mount('/', true);
+    const showcase = screen.getByTestId('section-engine-showcase');
+    for (const name of [/^What If\?$/i, /^Make It Weird$/i, /^Comic Lab$/i]) {
+      expect(within(showcase).getByRole('heading', { name })).toBeTruthy();
+    }
+    for (const [id, href] of [
+      ['link-engine-explore', '/explore'],
+      ['link-engine-create', '/create'],
+      ['link-engine-comic-lab', '/comic-lab/'],
+    ]) {
+      expect(within(showcase).getByTestId(id).getAttribute('href')).toBe(href);
+    }
+    expectNativeNavigation(within(showcase).getByTestId('link-engine-comic-lab'));
+  });
+
+  it('makes verified Kiro engineering contributions prominent without claiming hook execution', () => {
+    mount('/', true);
+    const kiro = screen.getByTestId('section-kiro-contributions');
+    expect(within(kiro).getByRole('heading', { name: /built with kiro/i })).toBeTruthy();
+    for (const name of [/^Specs$/i, /^Steering$/i, /^Kiro Agent$/i, /^Hooks & Testing$/i, /^Documentation$/i]) {
+      expect(within(kiro).getByRole('heading', { name })).toBeTruthy();
+    }
+    expect(kiro.textContent).toMatch(/hook.*configured/i);
+    expect(kiro.textContent).toMatch(/(?:not|never).*(?:fired|triggered|run)|hasn.t.*(?:fired|triggered|run)/i);
+    expect(kiro.textContent).toMatch(/Replit/);
+  });
+
+  it('distinguishes platform relationships from runtime dependencies and removes obsolete image claims', () => {
+    mount('/', true);
+    const showcase = screen.getByTestId('section-engine-showcase');
+    expect(showcase.textContent).toMatch(/not a runtime call graph/i);
+    expect(showcase.textContent).toMatch(/What If\?.*Make It Weird.*shared strategy runner/i);
+    expect(showcase.textContent).toMatch(/Comic Lab.*own local generation engine/i);
+    expect(showcase.textContent).not.toMatch(/Kiro has not been run|no Kiro implementation has been verified|feeds apps 1 and 2 only/i);
+    expect(showcase.querySelector('img[src*="engine-machine"]')).toBeNull();
+  });
+
+  it('keeps animation disabled when the browser requests reduced motion', () => {
+    mount('/', true);
+    const toggle = screen.getByTestId('button-toggle-engine-animation') as HTMLButtonElement;
+    expect(toggle.disabled).toBe(true);
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('allows visitors to pause and resume animation without changing app destinations', async () => {
+    vi.stubGlobal('matchMedia', vi.fn(() => ({
+      matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn(),
+    })));
+    const location = mount('/', true);
+    const toggle = screen.getByTestId('button-toggle-engine-animation') as HTMLButtonElement;
+    expect(toggle.disabled).toBe(false);
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    await userEvent.click(toggle);
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    await userEvent.click(toggle);
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(location.history).toEqual(['/']);
+  });
+
+  it('honors the site calm preference even if browser motion is enabled', () => {
+    vi.stubGlobal('matchMedia', vi.fn(() => ({
+      matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn(),
+    })));
+    document.documentElement.classList.add('calm');
+    try {
+      mount('/', true);
+      expect((screen.getByTestId('button-toggle-engine-animation') as HTMLButtonElement).disabled).toBe(true);
+    } finally {
+      cleanup();
+      document.documentElement.classList.remove('calm');
+    }
   });
 });
 
