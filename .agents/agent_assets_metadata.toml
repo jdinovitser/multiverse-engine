@@ -98,3 +98,17 @@ mtime_ms = 1796401359146
 storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:d613108c-1122-4612-acf3-e23ddb02171a/19a738c7-76a3-4f8b-90c4-cb132cb3e224/77cdacb4-2013-4394-aa6e-3442ac4a02bd"
 storage_version_token = "1796401386420686"
 content_type = "text/markdown"
+
+[[outputs]]
+id = "C8W9X_lwdM_BQdYGypsA1"
+uri = "file://docs/three-app-migration-validation.md"
+type = "text"
+title = "Three-app migration: verified results"
+description = "Exact source/route mapping, 327 passing tests, production builds, browser save/reload evidence and remaining limits. Local commit 64a02f1; nothing pushed or deployed."
+logical_id = "c82d1469-553d-4d72-96f6-da5f99d6dc86"
+content_hash = "sha256:595adc4d92b43b4c7c7ec1353c1db4605b6d45e4ee48347409bbcdbe3f25aacf"
+size = 11152
+mtime_ms = 1796404471101
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:d613108c-1122-4612-acf3-e23ddb02171a/c82d1469-553d-4d72-96f6-da5f99d6dc86/2d558396-8fa4-41a9-83a6-da32024a0169"
+storage_version_token = "1796404552971653"
+content_type = "text/markdown"
