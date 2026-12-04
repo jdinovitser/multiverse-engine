@@ -128,9 +128,33 @@ standalone What If? entry at approximately **566 KB uncompressed**. Its Vite
 500 KB warning is not hidden. The managed platform's 450 KB startup-closure
 guard still passed; these are different build outputs.
 
-Post-push GitHub checkout/receipt is the final synchronization check, distinct
-from this pre-push local-clone result. Do not claim an earlier prepared-workspace
-install was a public GitHub checkout.
+### Actual post-push public GitHub checkout
+
+Both GitHub branches were atomically fast-forwarded to
+**`dc1e2bcea21a7c323caf2c7a1e97d0cbdd807b4e`**. GitHub's API confirmed identical
+branch SHAs, default `main`, public visibility and MIT. Then a genuinely new
+checkout was cloned from **https://github.com/jdinovitser/multiverse-engine.git**,
+branch `main`, with no initial `node_modules`.
+
+In that public GitHub checkout, **all 11 commands passed**: frozen install,
+root build/typecheck (all three managed Vite builds and API), both independent
+app builds, all six repository test commands in the table (**329 cases**) and
+the real starter CLI. The two development API cases above were deliberately
+not repeated against production or used to create extra unnecessary test data:
+**329 repository cases + 2 development API cases = 331 unique passing tests**.
+The final receipt commit changes only these two evidence/checklist documents;
+it does not change the executable inputs tested at `dc1e2bc`.
+
+The public checkout lockfile matched the workspace exactly:
+`98a6f895851a6f318e9f87a8b5a40b2741d0670b1114b02b6aae5d4f93ac065d`.
+One nonblocking reproducibility caveat was observed: the Mockup Sandbox build
+rewrote the ordering of the two imports in its tracked generated
+`src/.generated/mockup-components.ts` map. Both component paths remained present,
+all tests/builds passed and no application or user content changed. This
+generated ordering difference is **not concealed as a clean post-build Git
+working tree**; the scratch checkout/diff was preserved, not reset or discarded.
+Actual install/run instructions have now been verified from GitHub, not inferred
+from the prepared workspace.
 
 ## Security and Git tracking
 
@@ -140,8 +164,11 @@ install was a public GitHub checkout.
   success is not a guarantee against every possible vulnerability.
 - Gitleaks was run with redaction against the Git history using `--all` and
   against an archive of tracked source. Both exited zero with no leaks found.
-  The history invocation reported 41 scanned commits; the repo had 96 reachable
-  commits across refs at that checkpoint. No broader coverage count is invented.
+  The first invocation reported 41 scanned commits against 96 reachable refs'
+  commits. A subsequent merge-aware run explicitly used `--diff-merges=separate`
+  with `--all --full-history`, reported **70** scanned commits against **97**
+  reachable commits and zero leaks. Diff-bearing/scanner counts are not presented
+  as the total commit count. Final tracked source was also scanned separately.
 - No tracked `.env`, private key or credential file was found. Secret values
   were never printed or placed in these reports.
 - Root MIT is tracked and GitHub metadata returned detected license **MIT**,

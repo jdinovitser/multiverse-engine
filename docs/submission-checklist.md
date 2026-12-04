@@ -23,15 +23,19 @@ zero-finding scans from unverified media/notice and eligibility claims.
 - [x] Two guard JSON files are present; **hook execution is not claimed**.
 - [x] A local narrated 2:50 MP4 has been exported and technically checked.
   It is not represented as a public YouTube upload.
-- [x] Frozen install/root build passed in a clean Git checkout. **331 unique tests**
-  passed across the clean-checkout suite and subsequent team UI guards, with
-  scope recorded in the execution report. Public three-app save/reload checks
-  and the narrow team-save/cast follow-up passed.
+- [x] Fresh public GitHub clone, frozen install, root build/typecheck, all three
+  managed Vite builds, individual app builds and starter CLI passed at `dc1e2bc`.
+  **329 repository tests + 2 development API tests = 331 unique passing cases.**
+  The generated Mockup Sandbox import-order caveat is disclosed in the report.
+- [x] Public three-app save/reload checks and the narrow team-save/cast
+  follow-up passed without changing working persistence logic.
 - [x] Fresh dependency scan returned zero advisories after bounded remediation;
   static/privacy scans and redacted Gitleaks runs returned zero findings.
 - [x] Owner approved both GitHub branch updates and explicitly authorized the
   subsequent implementation/synchronization. Verify final refs against the
   execution handoff, not an old local-only status message.
+- [x] Both remote branches were atomically fast-forwarded to the reviewed source;
+  GitHub API confirmed identical heads, public visibility and detected MIT.
 
 ## Required before submission
 
@@ -46,8 +50,6 @@ zero-finding scans from unverified media/notice and eligibility claims.
   zero security findings are not legal clearance.
 - [ ] Disclose prior work and asset origins accurately. The first visible Git
   timestamp alone does not prove that every source/asset was newly created.
-- [ ] Verify install/run instructions from a fresh GitHub checkout; a frozen
-  install in this prepared workspace is not that check.
 - [ ] Preserve public access through judging and recheck the official current
   rules, eligibility and final form. Only the organizer decides eligibility.
 
