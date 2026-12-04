@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'wouter';
 import { ArrowRight, Pause, Play } from 'lucide-react';
 import './engine-showcase.css';
+import { MachineCore } from './MachineCore';
 
 function useMotionAllowed() {
   const [allowed, setAllowed] = useState(false);
@@ -39,21 +40,6 @@ function Glyph({ k }: { k: string }) {
   );
 }
 
-function Core() {
-  return (
-    <img
-      src={`${import.meta.env.BASE_URL}images/engine-core-rotor.svg`}
-      width={240}
-      height={240}
-      loading="lazy"
-      decoding="async"
-      alt=""
-      aria-hidden
-      className="es-core__svg es-core__rotor"
-    />
-  );
-}
-
 export function EngineShowcase() {
   const motionAllowed = useMotionAllowed();
   const [paused, setPaused] = useState(false);
@@ -85,11 +71,11 @@ export function EngineShowcase() {
           </div>
 
           <div className="es-core" data-testid="node-engine-core">
-            <Core />
             <div className="es-core__label">
               <span className="es-core__eyebrow">Multiverse Engine</span>
               <strong>Shared Possibility Engine</strong>
             </div>
+            <MachineCore />
           </div>
 
           <ol className="es-apps">
