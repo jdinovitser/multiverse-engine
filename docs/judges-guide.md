@@ -1,5 +1,41 @@
 # Official judges’ walkthrough
 
+## Three equal flagship apps: direct judging route
+
+| Application | Direct public URL | Overview and compelling interaction |
+| --- | --- | --- |
+| **WHAT IF?** | https://multiverse-engine.replit.app/explore | Explore alternate realities and branching consequences. Enter “What if the ocean floated above the clouds?”, open The Hanging Sea, then add a tidal lantern route for night travel as a causal change. Compare the branch with its parent; revisit the saved exploration. |
+| **MAKE IT WEIRD** | https://multiverse-engine.replit.app/create | Experiment, invent and create unexpected possibilities. Enter “an umbrella”, choose Very weird, create three ideas, open The Walking Umbrella and choose Make it stranger. Reopen both original and variation. |
+| **COMIC LAB** | https://multiverse-engine.replit.app/comic-lab/ | Build characters, heroes, villains, teams and comic universes. Save a hero and rival, create a team with a selected leader and both members, use Make a team comic, enter a title/concept, create the comic, then Save and read and turn a page. |
+
+All three are first-class products, not two primary apps plus a bonus studio.
+Start at https://multiverse-engine.replit.app/judge-guide.html (existing
+`/judges-guide` also works). The live page is deployed separately from this
+source correction; see [the current validation and synchronization report](final-submission-validation.md)
+for any remaining published-copy discrepancy.
+
+### What to look for
+
+1. **Reusable foundation:** What If? and Make It Weird have separate actual
+   source folders and standalone browser entries; both use the shared runner.
+   Inspect [architecture](architecture.md) and [the contract/starter](skeleton-foundation.md).
+2. **Extensibility:** run the independent writing-warmup consumer:
+   `pnpm --filter @workspace/engine-starter start --theme lighthouse --seed 42`.
+   No product UI, browser, server or credentials are required.
+3. **Third flagship:** Comic Lab retains its own domain engine, build and
+   browser collection; that honest technical distinction does not reduce its importance.
+4. **Actual Kiro use:** [commit evidence, specifications, steering, hooks, tests
+   and limitations](KIRO-CONTRIBUTION.md). Hooks are configured, not observed firing.
+5. **Preservation:** wait for acknowledged saves in What If?/Make It Weird.
+   Comic Lab reports browser-only saves. Use test-created records, do not clear
+   browser data, and do not infer cross-device recovery or preservation of an
+   inaccessible historical identity from a fresh-session test.
+
+Generation is local fiction, not scientific prediction or an unlimited model.
+Comic illustrations use a finite original SVG vocabulary and no paid image calls.
+Verify actual recorded results in [the dated report](final-submission-validation.md);
+neither the guide nor passing tests certify contest eligibility.
+
 ## Scope
 
 `/judges-guide` remains the existing route. `/judge-guide.html` is an alias for
@@ -48,9 +84,11 @@ journey. The canonical source migration is later Replit work, recorded in
 `three-app-migration-validation.md`; old results do not certify that revision.
 
 The repository is already public at https://github.com/jdinovitser/multiverse-engine.
-Local migration changes have not been pushed. The revised demo remains a
-script, not an approved recording or public video. Do not link the rejected cut
-or invent a Play button or public URL.
+Revision synchronization is recorded in the current validation report.
+The new 2:50 narrated MP4 has been exported locally and technically checked;
+human editorial approval and a public YouTube URL remain pending. The earlier
+engine-first script is a historical draft, not the new recorded script.
+Do not link the rejected cut or invent a public video URL.
 
 ## Historical guide-implementation validation records
 

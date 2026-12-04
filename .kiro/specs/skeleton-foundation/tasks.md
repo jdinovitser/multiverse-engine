@@ -4,6 +4,12 @@ Checked items were done and checked by Kiro on 2026-12-02. See
 `docs/development-provenance.md` for commands and results. Items left open were
 not run, and the reason is stated.
 
+**Historical Kiro sandbox checklist:** open installation/build/browser items
+below mean Kiro did not execute them there. They do not negate the later,
+separately attributed Replit checks in `docs/phase-1-validation.md`,
+`docs/phase-2-validation.md`, `docs/three-app-migration-validation.md` and
+`docs/final-submission-validation.md`. No checkbox is retroactively credited to Kiro.
+
 - [x] Review current provenance, requirements, architecture steering and seeded baselines.
 - [x] Implement the additive generic strategy contract, pure runner and public exports (`core.ts`, package `exports`).
 - [x] Adapt both built-in generation paths without changing saved types or seeded output (`index.ts`; baseline hashes unchanged).

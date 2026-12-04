@@ -1,6 +1,12 @@
 # THE MULTIVERSE ENGINE — Engine-First Demo
 
-**Status:** Approval draft. This is a script and storyboard, not a new recording.
+**Status:** Historical approval draft, superseded by the newly produced 2:50 cut.
+This document's spoken copy and calculated timings are not the final recording.
+The actual complete narration and timeline are retained at
+`generated-artifacts/kiroween-final-demo-2026/narration-and-shot-list.md`,
+alongside the exported MP4 and production notes. These large production outputs
+are intentionally excluded from Git. Human editorial review and a public
+YouTube URL remain pending; see [current submission gates](submission-checklist.md).
 
 **Target:** 2:45, including the closing hold; under three minutes. The spoken copy below is the complete voiceover. Shot directions, captions and evidence notes are not spoken.
 

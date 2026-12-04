@@ -1,8 +1,22 @@
-# Possibility Engine
+# Multiverse Engine
 
 ## Three first-class applications. One reusable foundation.
 
 What If?, Make It Weird and Comic Lab are equally important flagship applications.
+The **Possibility Engine** is the reusable TypeScript foundation, not another app.
+
+| Flagship application | What to try | Public application |
+| --- | --- | --- |
+| **WHAT IF?** | Explore alternate realities and branching consequences. | [Open What If?](https://multiverse-engine.replit.app/explore) |
+| **MAKE IT WEIRD** | Experiment, invent and create unexpected possibilities. | [Open Make It Weird](https://multiverse-engine.replit.app/create) |
+| **COMIC LAB** | Build characters, heroes, villains, teams and comic universes. | [Open Comic Lab](https://multiverse-engine.replit.app/comic-lab/) |
+
+**Start here:** [All apps](https://multiverse-engine.replit.app/) ·
+[Judges’ Guide](docs/judges-guide.md) ([live walkthrough](https://multiverse-engine.replit.app/judge-guide.html)) ·
+[Architecture](docs/architecture.md) ([live evidence](https://multiverse-engine.replit.app/architecture)) ·
+[Actual Kiro contribution](docs/KIRO-CONTRIBUTION.md) ·
+[MIT license](LICENSE).
+
 Their real implementations and browser entries live in three root folders:
 
 ```text
@@ -33,8 +47,16 @@ See [combined Phase 2 verification](docs/phase-2-validation.md) and the
 commands and limitations. Historical totals must not be combined.
 Before any public release, review the [release-readiness report](docs/release-readiness.md)
 and [third-party notices](THIRD_PARTY_NOTICES.md). The repository is already public
-at https://github.com/jdinovitser/multiverse-engine; local migration changes have
-not been pushed. Neither a passing test nor this report authorizes publishing.
+at https://github.com/jdinovitser/multiverse-engine. The application is publicly
+reachable at the links above. Source synchronization, site deployment and
+competition submission are separate operations; see the dated
+[final correction and validation report](docs/final-submission-validation.md)
+for the checked revision and remaining gates. Neither a passing test nor this
+README authorizes a push, deployment or visibility change.
+
+The new **2:50 narrated demo has been exported locally** for review. A public
+YouTube URL is still required before submission; no unavailable video is linked
+or presented as published.
 
 **One engine. Infinite possibilities.**
 
@@ -55,13 +77,24 @@ a required paid AI model.
 Use pnpm with Node.js 22 or newer:
 
 ```sh
-pnpm install
+pnpm install --frozen-lockfile
 PORT=19149 BASE_PATH=/ pnpm --filter @workspace/multiverse-engine dev
 ```
 
 Open `/` for Home, `/explore` for alternate realities, `/create` for the creative laboratory, `/multiverse` for your collection, and `/history` for the journal and version history. Original `/what-if`, `/make-it-weird` and `/saved` URLs still work.
 
-Run both managed workflows: **Multiverse Engine** and **API Server**. The API requires PostgreSQL, `SESSION_SECRET`, and App Storage for the four preserved paintings. Apply development schema with `pnpm --filter @workspace/db push`. No mandatory account or external AI generation service is required. The preview proxy routes `/api` to the API server.
+Run **Multiverse Engine** and **API Server** for What If? and Make It Weird;
+run **Comic Lab** for the independent comic frontend. The API requires PostgreSQL,
+`SESSION_SECRET`, and App Storage for the four preserved paintings. Apply
+development schema with `pnpm --filter @workspace/db push` only against an
+intended development database. No mandatory account or external AI generation
+service is required. The preview proxy routes `/api` to the API server.
+
+To run the independent developer starter (no browser, API or credentials):
+
+```sh
+pnpm --filter @workspace/engine-starter start --theme lighthouse --seed 42
+```
 
 ## Checks and builds
 
@@ -79,11 +112,17 @@ The frontend output is `artifacts/multiverse-engine/dist/public/`. Serve it with
 ## Repository map
 
 ```text
-artifacts/multiverse-engine/  React application, both experience routes
+apps/what-if/                What If? implementation and browser entry
+apps/make-it-weird/          Make It Weird implementation and browser entry
+apps/comic-lab/              Comic Lab implementation, local engine and entry
+artifacts/multiverse-engine/ platform launcher/router and shared serving shell
+artifacts/comic-lab/         preserved Comic Lab service/command wrapper
+lib/creative-platform-react/ shared browser runtime and UI for the two consumers
 packages/possibility-engine/ UI-independent deterministic TypeScript engine
 packages/door-experience/    Shared original SVG door interaction
+examples/engine-starter/     unrelated consumer of the public strategy contract
 docs/                       Architecture, engine, usage, and disclosures
-.kiro/                      Requirements and steering for future Kiro work
+.kiro/                      Actual specifications, steering and configured hooks
 ```
 
 ## What is local generation?

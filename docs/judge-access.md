@@ -1,6 +1,14 @@
 # Judge-access check sheet
 
-## Current state
+## Current public access and historical sheet
+
+The final correction independently confirmed a successful **public** deployment
+and the same production URL using deployment metadata. Exact anonymous HTTP and
+browser results, including any old published-copy discrepancies, are in
+[final submission validation](final-submission-validation.md).
+This correction does not deploy a new build or change access settings.
+
+## Earlier December 2 checkpoint
 
 The deployment service identifies https://multiverse-engine.replit.app as the
 production URL. On December 2, 2026 it was private, with anonymous requests
@@ -9,7 +17,8 @@ in production.** Check metadata again before using the URL.
 
 The working Replit preview is not the submission URL. Do not hand out workspace
 credentials, anonymous identity cookies, bypass tokens or API keys. Public
-repository access and app-access changes need separate owner approval.
+repository and app-access changes still need separate owner approval; current
+public access is not an invitation to change visibility.
 
 ## After the release blockers and access approval are resolved
 

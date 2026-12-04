@@ -96,7 +96,7 @@ describe('public architecture showcase', () => {
     expect(phase2).toContain('not fresh migration results');
     expect(phase2).toContain('ef09570');
     expect(screen.getByTestId('text-verification-total').textContent).toContain('242');
-    expect(screen.getByTestId('text-repo-private').textContent).toContain('have not been pushed');
+    expect(screen.getByTestId('text-repo-private').textContent).toContain('source synchronization and deployment are separate');
     expect(container.querySelector('a[href*="github.com"]')?.getAttribute('href')).toBe('https://github.com/jdinovitser/multiverse-engine');
     const report = screen.getByTestId('toggle-verification-report');
     fireEvent.click(report);

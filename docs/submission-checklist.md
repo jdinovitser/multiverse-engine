@@ -1,37 +1,63 @@
 # Submission gates — not an eligibility certificate
 
-Reviewed gates, evidence and open blockers:
-[public-release readiness](release-readiness.md).
-Prepared production checks: [judge-access sheet](judge-access.md).
-Deadline rechecked December 2: **December 4, 2026 at 5:00 p.m. Eastern**.
+Current evidence: [final submission validation](final-submission-validation.md),
+[Kiro contribution](KIRO-CONTRIBUTION.md) and [three-app architecture](architecture.md).
+Historical pre-Kiro security/licensing findings remain in
+[release-readiness](release-readiness.md); this correction does not silently
+close them.
 
-## Existing evidence
+## Confirmed artifacts and attribution
 
-- [x] Root .kiro contains tracked preparation.
-- [x] Repository contains an MIT license file.
-- [x] What If? and Make It Weird have separate executable application entries.
-- [x] Both applications use the existing shared Possibility Engine.
+- [x] Public GitHub repository confirmed by GitHub metadata:
+  https://github.com/jdinovitser/multiverse-engine.
+- [x] Root MIT license is tracked; GitHub now detects **MIT**, not NOASSERTION.
+- [x] Root `.kiro/` contains tracked specifications, task lists, steering and two
+  actual guard configurations; it is not ignored.
+- [x] What If? and Make It Weird use the shared foundation, with separate actual
+  application homes and browser entries in the reviewed local source.
+- [x] Comic Lab is an equal flagship, independently bundled with its own engine
+  and browser-only collection.
+- [x] Generic strategy runner/registry and an unrelated working starter exist.
+- [x] Actual Kiro implementation and subsequent Replit stabilization are
+  separated, with commit evidence and honest sandbox-test limits.
+- [x] Two guard JSON files are present; **hook execution is not claimed**.
+- [x] A local narrated 2:50 MP4 has been exported and technically checked.
+  It is not represented as a public YouTube upload.
+- [x] Requested frozen install, production build, **325 automated tests** and
+  the focused three-app browser tour passed; exact scope and limits are recorded
+  in the final validation report. This does not close the separate items below.
 
-## Required before declaring Skeleton Crew ready
+## Required before submission
 
-- [x] Generic strategy interface and working unrelated starter are implemented and tested offline (engine, core, starter). Clean-install run, builds and browser checks still need Replit.
-- [ ] Meaningful actual Kiro implementation is verified and attributed honestly. Implemented and recorded in `development-provenance.md`; review and merge pending.
-- [ ] Creation history and any pre-period material are disclosed accurately.
-- [ ] All preservation checks pass; actual results are recorded.
-- [x] Redacted review of reachable Git history/current text found no credential-pattern matches.
-- [ ] Remaining package/media distribution rights and final revision are cleared; pattern scans are not a safety guarantee.
-- [ ] GitHub detects the intended open-source license (currently reported NOASSERTION).
-- [ ] User explicitly authorizes changing the repository from private to public.
-- [ ] Judges can access and use the published app without collaborator access.
-- [ ] Public YouTube demo is under three minutes and demonstrates the working apps.
-- [ ] Submission explains the audience, foundation, actual reuse and Kiro contribution.
-- [ ] Official current rules/deadline are rechecked at submission.
+- [ ] Approve the final diff and intended source synchronization/main merge.
+  Public remote main is not assumed to contain unpushed local changes.
+- [ ] Resolve any original-browser historical-data preservation claim; a
+  fresh-context pass is not blanket approval of inaccessible earlier collections.
+- [ ] Review any live-site copy/source-version discrepancy; deployment is a
+  separate approval and is not performed by this correction.
+- [ ] Finish a human watch/listen of the new video and approve its editorial cut.
+- [ ] Upload the approved demo to **public YouTube** and put the real URL on
+  Devpost. Duration must remain below three minutes.
+- [ ] Resolve or explicitly review outstanding dependency/media/notice findings;
+  this documentation correction is not a new security or licensing clearance.
+- [ ] Disclose prior work and asset origins accurately. The first visible Git
+  timestamp alone does not prove that every source/asset was newly created.
+- [ ] Verify install/run instructions from a fresh GitHub checkout; a frozen
+  install in this prepared workspace is not that check.
+- [ ] Preserve public access through judging and recheck the official current
+  rules, eligibility and final form. Only the organizer decides eligibility.
 
-Root LICENSE has been normalized locally to the canonical MIT text, with the
-same third-party scope notice preserved in `THIRD_PARTY_NOTICES.md`.
-GitHub detection still needs verification after an approved private sync.
+## Official requirements rechecked for this correction
 
-The published application and repository were private when reviewed. Preparation
-does not change either visibility. A working preview is not proof of public access.
+Source: https://kiroween.devpost.com/rules (Kiroween 2026).
+The page requires an open-source public GitHub repository, root `/.kiro` not
+ignored, two separate application folders for Skeleton Crew, a functional app
+URL, a Kiro usage write-up and a publicly visible YouTube demo. It says the video
+should be less than three minutes; judges need not watch beyond three minutes.
 
-Official rules: https://kiroween.devpost.com/rules
+Submission closes **December 4, 2026 at 2 p.m. Pacific / 5 p.m. Eastern**.
+The work period starts October 30, 2026; other incorporated pre-existing work
+must be disclosed. No extension or late-submission permission is implied.
+
+This document authorizes no push, main merge, visibility change, deployment,
+new release, YouTube upload or Devpost submission.

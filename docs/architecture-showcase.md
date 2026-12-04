@@ -74,8 +74,10 @@ storage API requests. No dependency was added.
 
 No merge, reset, rebase, history rewrite, Git push, visibility change or
 deployment was performed by the original page change. The repository is now
-already public at https://github.com/jdinovitser/multiverse-engine; local
-migration changes have not been pushed. Public pages disclose that distinction.
+already public at https://github.com/jdinovitser/multiverse-engine. Source
+synchronization and deployment are separate; public pages direct readers to dated
+reports rather than promising identical revisions. See
+[the final correction report](final-submission-validation.md) for current results.
 
 ## Historical showcase-implementation verification
 

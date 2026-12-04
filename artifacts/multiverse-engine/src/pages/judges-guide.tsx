@@ -127,7 +127,7 @@ export default function JudgesGuidePage() {
             <NextStop from="attribution" />
           </GuideSection>
 
-          <GuideSection id="repository" index="Section eight · Source code and repository" title="EVIDENCE YOU CAN OPEN HERE" lede="The repository is private, so there are no public links. These are exact paths; excerpts on this page are loaded from those files at build time.">
+          <GuideSection id="repository" index="Section eight · Source code and repository" title="EVIDENCE YOU CAN OPEN HERE" lede="The GitHub repository is public. These are exact source paths; excerpts are loaded from this checkout at build time. Consult dated validation reports when comparing source and deployment revisions.">
             <ul className="grid sm:grid-cols-2 gap-x-8 text-sm">
               {REPO_PATHS.map(([l, p]) => <li key={p} className="py-2.5 border-t border-[hsl(var(--arx-line))] jg-min0"><span className="block">{l}</span><code className="text-xs arx-dim break-all">{p}</code></li>)}
             </ul>
@@ -146,8 +146,8 @@ export default function JudgesGuidePage() {
               <Link href="/architecture" className="arx-btn arx-btn--ghost" data-testid="link-final-architecture">Read the Architecture</Link>
             </nav>
             <div className="mt-6 grid sm:grid-cols-2 gap-3 text-sm">
-              <p className="arx-caveat p-4 flex gap-3" data-testid="status-demo"><VideoOff size={16} className="arx-caveat-ink shrink-0 mt-0.5" aria-hidden="true" /><span><strong className="block">Demo video unavailable</strong><span className="arx-dim">{demo.status}</span></span></p>
-              <p className="arx-caveat p-4 flex gap-3" data-testid="status-repository"><Lock size={16} className="arx-caveat-ink shrink-0 mt-0.5" aria-hidden="true" /><span><strong className="block">Public source repository</strong><a className="underline" href={architectureSnapshot.repositoryUrl}>jdinovitser/multiverse-engine</a><span className="block arx-dim">Local migration changes have not been pushed. Video and public-release approval remain separate.</span></span></p>
+              <p className="arx-caveat p-4 flex gap-3" data-testid="status-demo"><VideoOff size={16} className="arx-caveat-ink shrink-0 mt-0.5" aria-hidden="true" /><span><strong className="block">Public video link pending</strong><span className="arx-dim">{demo.status}</span></span></p>
+              <p className="arx-caveat p-4 flex gap-3" data-testid="status-repository"><Lock size={16} className="arx-caveat-ink shrink-0 mt-0.5" aria-hidden="true" /><span><strong className="block">Public source repository</strong><a className="underline" href={architectureSnapshot.repositoryUrl}>jdinovitser/multiverse-engine</a><span className="block arx-dim">See dated validation reports for the tested revision. Source synchronization, deployment and public video approval are separate operations.</span></span></p>
             </div>
           </GuideSection>
         </div>

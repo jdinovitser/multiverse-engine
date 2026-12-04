@@ -152,10 +152,15 @@ describe('official judges’ guide', () => {
     expect(screen.getAllByRole('main')).toHaveLength(1);
   });
 
-  it('links the public repository but discloses unpushed changes and the unavailable video', () => {
+  it('links the public repository without claiming source/deployment sync or a published video', () => {
     const { container } = mount();
     expect(screen.getByTestId('status-demo').textContent).toContain(submissionStory.demo.status);
-    expect(screen.getByTestId('status-repository').textContent).toContain('have not been pushed');
+    expect(screen.getByTestId('status-repository').textContent).toContain('Source synchronization, deployment');
+    expect(screen.getByTestId('status-demo').textContent).toContain('2:50 narrated demo');
+    expect(submissionStory.demo.available).toBe(false);
+    expect(container.textContent).not.toMatch(/repository is private|has not yet validated Phase 2|unmerged, validation pending|demo scripted, not recorded/i);
+    expect(screen.getByTestId('panel-attribution-kiro').textContent).toContain('Phase 2 causal branching');
+    expect(screen.getByTestId('panel-attribution-replit').textContent).toContain('validated the Phase 2 integration');
     expect(container.querySelector('a[href*="github.com"]')?.getAttribute('href')).toBe(architectureSnapshot.repositoryUrl);
     expect(container.querySelector('a[href*="youtube.com"], a[href="#"]')).toBeNull();
     expect(screen.queryByRole('button', { name: /play video/i })).toBeNull();

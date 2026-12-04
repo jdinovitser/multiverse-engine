@@ -1,6 +1,13 @@
 # Public-release readiness review
 
-Reviewed December 2, 2026. **Decision: keep private; not submission-ready yet.**
+> **Historical pre-Kiro review — December 2, 2026.** Its private-access,
+> NOASSERTION and unimplemented-Kiro findings describe that checkpoint, not the
+> current public repository. The current correction, public MIT detection and
+> remaining gates are in [final submission validation](final-submission-validation.md);
+> actual Kiro implementation is in [the contribution write-up](KIRO-CONTRIBUTION.md).
+> Historical scan and licensing findings below have not been silently cleared.
+
+Reviewed December 2, 2026. **Decision at that time: keep private; not submission-ready yet.**
 This is a readiness report, not a security, legal or eligibility certificate.
 No application behavior, repository visibility, publishing configuration, user
 data or Git history was changed by this review.

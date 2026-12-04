@@ -1,7 +1,7 @@
 import { architectureSnapshot } from './architecture-evidence';
 
 /** Shared presentation claims. Architecture and judging UI consume these;
- * the future demo script identifies this same contract before recording. */
+ * the recorded demo follows these same factual boundaries. */
 export const submissionStory = {
   position: 'One Possibility Engine. Three creative applications.',
   promise: 'One foundation. Infinite possibilities.',
@@ -9,7 +9,7 @@ export const submissionStory = {
   opening: 'The Multiverse Engine began with existing creative experiences. Through specification-driven development with Kiro, we developed a reusable TypeScript foundation that allows different applications to share execution infrastructure while retaining their own creative rules.',
   skeletonDistinction: "The Skeleton Crew demonstration is not simply that several applications exist in one repository. It is that distinct applications consume a common, reusable execution foundation, while a separate starter proves that new strategies can be added without importing either application's interface.",
   attribution: architectureSnapshot.attribution,
-  demo: { available: false, status: 'The revised demo is scripted, not yet recorded or published. No approved video link is available.' },
+  demo: { available: false, status: 'A new 2:50 narrated demo has been exported locally for review. A public YouTube URL and final human watch-through are still pending.' },
 };
 
 export const judgingApplications = [
@@ -48,7 +48,7 @@ export const kiroEngineeringSteps = [
   { title: 'Implementation', detail: 'Kiro implemented the generic contract, runner, registry, validation, seeded execution support and explicit failures.' },
   { title: 'Integration', detail: 'Kiro adapted the existing What If? and Make It Weird generation paths to the shared core. Separate application-entry preparation was earlier Replit work.' },
   { title: 'Extensibility', detail: 'Kiro added a writing warm-up starter that imports only the public core, not either application interface.' },
-  { title: 'Testing', detail: 'Kiro added foundation, starter and baseline-protection tests. Replit subsequently stabilized and independently checked the workspace.' },
+  { title: 'Testing', detail: 'Kiro added foundation and starter tests while preserving the existing seeded baselines. Replit subsequently stabilized and independently checked the workspace.' },
 ] as const;
 
 /** Labels supplied by the judging brief, not self-assigned scores. */
@@ -57,5 +57,5 @@ export const judgingCriteria = [
   { title: 'Technological implementation', why: 'Generic TypeScript contracts, one runner, registry dispatch, validation, seeded repeatability and explicit failures are integrated into two real generation paths.', evidence: 'Inspect actual core, adapter and test excerpts, then the recorded validation.', href: '#proof' },
   { title: 'Design', why: 'Distinct visual identities and interaction models support different creative jobs within a recognizable ecosystem.', evidence: 'Compare the working portal explorer, invention creator and comic studio.', href: '#applications' },
   { title: 'Innovation / Idea', why: 'The reuse is behavioral, not just visual: different creative strategies share execution, and an unrelated starter can use the core independently.', evidence: 'Inspect the starter and What If? causal multiverse extension; consult the dated validation scope.', href: '#foundation' },
-  { title: 'Presentation', why: 'An engine-first story connects three equal creator journeys, Kiro’s engineering contribution and evidence a judge can inspect.', evidence: 'Use this guide, Architecture and the public repository. The revised video is not yet available; local migration changes have not been pushed.', href: '#submission-status' },
+  { title: 'Presentation', why: 'An engine-first story connects three equal creator journeys, Kiro’s engineering contribution and evidence a judge can inspect.', evidence: 'Use this guide, Architecture and the public repository. The narrated video is recorded locally, not yet available on public YouTube. Check dated reports for source/deployment revisions.', href: '#submission-status' },
 ] as const;

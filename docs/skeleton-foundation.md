@@ -11,12 +11,14 @@ apps/make-it-weird/     index.html; src/main.tsx; src/App.tsx; src/Lab.tsx
 apps/comic-lab/         index.html; src/main.tsx; src/App.tsx
 ```
 
-They share infrastructure and a build/service, but neither standalone bootstrap
-loads the collection router or the other application's implementation.
+What If? and Make It Weird share infrastructure and a build/service, but neither
+standalone bootstrap loads the collection router or the other application's implementation.
 Canonical URLs use the same application roots through compatibility exports.
 The optional lab stays inside Make It Weird. Comic Lab remains an equally
 important, independent frontend. Common React behavior is owned by
 `lib/creative-platform-react`, separate from the pure engine.
+Comic Lab has its own frontend build/service, local domain engine and browser
+storage; it is not a third shared-runner consumer.
 
 The existing Vite build emits root `index.html` and both app HTML files into
 the same `dist/public` location. The service port, manifest and rewrite rules
@@ -57,6 +59,9 @@ and validated in `phase-2-validation.md`. The source-migration run has its own
   release/security/licensing review remain separate.
 
 Use [the Kiro handoff brief](kiro-handoff.md) for the original instructions.
+For current commit-level attribution, actual Kiro test scope and configured-hook
+limits, use [Kiro contribution](KIRO-CONTRIBUTION.md). The latest focused
+correction checks are in [final validation](final-submission-validation.md).
 
 ## Reproducible Replit checks
 

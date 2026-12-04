@@ -33,8 +33,8 @@ export function CriteriaCards() {
   );
 }
 
-const KIRO = ['Specification-driven implementation', 'Architecture steering', 'Reusable TypeScript foundation', 'Contracts, runner and registry', 'Adapting What If? and Make It Weird generation paths to the core', 'Independent starter consumer', 'Tests protecting the new architecture', 'Phase 2 implementation upstream (unmerged, validation pending)'];
-const REPLIT = ['Existing creative application development and integration context', 'Original strategies and separate browser entry preparation', 'Requirements authoring for the foundation', 'Subsequent implementation stabilization', 'Workspace validation, build and regression verification', 'Recording and final presentation preparation (demo scripted, not recorded)'];
+const KIRO = ['Specification-driven implementation', 'Architecture steering', 'Reusable TypeScript foundation', 'Contracts, runner and registry', 'Adapting What If? and Make It Weird generation paths to the core', 'Independent starter consumer', 'Tests protecting the new architecture', 'Phase 2 causal branching, lineage map and comparisons'];
+const REPLIT = ['Existing creative application development and integration context', 'Original strategies and separate browser entry preparation', 'Requirements authoring for the foundation', 'Subsequent implementation stabilization', 'Workspace validation, build and regression verification', 'Locally recorded 2:50 narrated demo; public YouTube link pending'];
 
 export function AttributionColumns() {
   return (
@@ -47,7 +47,7 @@ export function AttributionColumns() {
       <div className="arx-panel jg-col-replit p-6" data-testid="panel-attribution-replit">
         <p className="arx-kicker !text-[hsl(var(--arx-ice))]">Replit</p><h3 className="text-xl mt-1">APPLICATION DEVELOPMENT AND VALIDATION</h3>
         <ul className="mt-4 space-y-2 text-sm">{REPLIT.map((k) => <li key={k} className="flex gap-2"><span className="text-[hsl(var(--arx-ice))]" aria-hidden="true">/</span>{k}</li>)}</ul>
-        <p className="text-xs arx-dim mt-4">Replit did not implement the Phase 1 foundation and has not yet validated Phase 2.</p>
+        <p className="text-xs arx-dim mt-4">Kiro authored the initial foundation. Replit subsequently stabilized it and validated the Phase 2 integration; dated reports keep those contributions separate.</p>
       </div>
     </div>
   );
@@ -99,4 +99,6 @@ export const REPO_PATHS = [
   ['Baseline tests', 'packages/possibility-engine/skeleton-baseline.test.ts'],
   ['Validation documentation', 'docs/phase-1-validation.md'],
   ['Development provenance', 'docs/development-provenance.md'],
+  ['Kiro contribution write-up', 'docs/KIRO-CONTRIBUTION.md'],
+  ['Current correction validation', 'docs/final-submission-validation.md'],
 ] as const;

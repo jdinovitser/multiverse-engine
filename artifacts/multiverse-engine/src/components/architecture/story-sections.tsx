@@ -134,7 +134,7 @@ export function RepoNotice() {
   return (
     <p className="flex items-start gap-2 text-sm arx-dim" data-testid="text-repo-private">
       <Lock size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
-      <span>Public repository: <a className="underline" href={architectureSnapshot.repositoryUrl}>jdinovitser/multiverse-engine</a>. Local migration changes have not been pushed. Source excerpts here come directly from this checkout at build time.</span>
+      <span>Public repository: <a className="underline" href={architectureSnapshot.repositoryUrl}>jdinovitser/multiverse-engine</a>. Consult dated validation reports for the tested revision; source synchronization and deployment are separate. Excerpts here come directly from this checkout at build time.</span>
     </p>
   );
 }

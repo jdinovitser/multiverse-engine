@@ -2,6 +2,11 @@
 
 Executed November 27, 2026, against the development preview.
 
+This is a historical first-build report, before the later Kiro work and source
+organization. Its no-Kiro and two-application statements are scoped to that
+checkpoint. See [actual Kiro contributions](KIRO-CONTRIBUTION.md) and
+[current validation](final-submission-validation.md).
+
 ## Automated checks
 
 - **26/26 checks passed:** 12 generation/storage checks, 2 API integration checks and 12 Storyteller checks.

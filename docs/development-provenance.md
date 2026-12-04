@@ -6,9 +6,21 @@ Replit Agent implemented the new TypeScript engine, application experiences, sha
 
 ## Kiro status
 
-**Kiro implemented the Skeleton Foundation stage on 2026-12-02 (see "Kiro implementation" below); earlier work remains Replit-authored.** The requirements and steering files under `.kiro` are genuine preparation for subsequent Kiro-assisted work, not evidence of Kiro implementation or contest eligibility.
+**Kiro implemented the generic foundation, independent starter, Phase 1 engine
+interfaces and Phase 2 causal extension. Replit subsequently stabilized and
+validated the integrated source.** See [Kiro contribution evidence](KIRO-CONTRIBUTION.md)
+for commit-level attribution, actual checks and limits.
 
-To satisfy a requirement for meaningful Kiro usage, open the project in Kiro, have it implement or substantively refine an actual feature, run applicable checks, and record the real contribution and evidence here. Do not fabricate an activity log or describe Replit-generated specifications as Kiro work.
+The original foundation requirements and application-entry preparation were
+Replit work; Kiro later updated those records and authored the six roadmap spec
+sets described below. Files alone do not prove an IDE session or hook execution.
+No Kiro hook execution, MCP use, custom agent or property-based testing session
+is claimed.
+
+The dated sections below are historical checkpoint records. “Not run,” private
+access and pending-work statements describe that checkpoint, not today's
+repository state. Current validation and public-access evidence are in
+[the final correction report](final-submission-validation.md).
 
 ## Skeleton preparation on 2026-12-02
 
@@ -25,10 +37,9 @@ It also wrote the Skeleton Foundation handoff specifications and documentation.
 This is new integration work on existing applications, not new authorship of
 their original features and not Kiro implementation.
 
-The generic extension runner and unrelated starter consumer remain reserved for
-actual Kiro work described in `.kiro/specs/skeleton-foundation`. Do not mark that
-stage complete until its implementation and evidence exist. No project history
-was rewritten, and repository publication is a separate approval.
+At this preparation checkpoint, the generic extension runner and unrelated
+starter were reserved for later Kiro work. They were subsequently delivered in
+`fcc76d5`, as recorded below. No project history was rewritten.
 
 ## Verification scope
 
@@ -135,7 +146,7 @@ install dependencies. This must be confirmed in Replit.
 
 ## Platform directive, Phase 1, 2026-12-02 (branch `kiro/skeleton-foundation`)
 
-**Specs written by Kiro** (requirements, design and tasks each): `engine-evolution`, `what-if-causal-multiverse`, `weird-mutation-lab`, `comic-story-continuity`, `my-multiverse-persistence`, `platform-integration-demo`, plus `docs/roadmap.md`. Only `engine-evolution` has implemented tasks; the other five are plans with no tasks started.
+**Specs written by Kiro** (requirements, design and tasks each): `engine-evolution`, `what-if-causal-multiverse`, `weird-mutation-lab`, `comic-story-continuity`, `my-multiverse-persistence`, `platform-integration-demo`, plus `docs/roadmap.md`. At this Phase 1 checkpoint only `engine-evolution` had implemented tasks. The causal spec was implemented subsequently in Phase 2; the other four roadmap specs are not claimed complete merely because pre-existing product features overlap their titles.
 
 **Implemented (Phase 1, shared foundation)**
 - `graph.ts`: typed possibility graph, integrity validation, traversal, safe parsing.

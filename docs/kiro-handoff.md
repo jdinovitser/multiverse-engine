@@ -1,8 +1,13 @@
 # Kiro handoff: extend the existing Possibility Engine
 
+**Historical preparation brief.** The foundation and causal Kiro work have since
+been delivered and separately validated. Use [actual contribution evidence](KIRO-CONTRIBUTION.md)
+and [current validation](final-submission-validation.md) for present status.
+This is not an instruction to redo that work.
+
 ## Before starting
 
-Review the Replit changes and synchronize them to the existing private GitHub
+Review the Replit changes and synchronize them to the existing GitHub
 repository using the normal approved Git workflow. This document does not imply
 that uncommitted workspace changes are already available on GitHub.
 Open that same project in Kiro; Replit remains the primary environment.
