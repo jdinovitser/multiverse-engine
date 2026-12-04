@@ -77,6 +77,30 @@ describe('three-app launcher', () => {
     expect(main.textContent).toMatch(/Comic Lab.*(?:own|domain).*(?:local|generation|engine)/i);
   });
 
+  it('renders the supplied portal artwork uncropped with positioned, focusable hotspots', async () => {
+    mount('/', true);
+    const img = screen.getByTestId('img-multiverse-portals') as HTMLImageElement;
+    expect(img.getAttribute('src')).toMatch(/images\/multiverse-portals-hero\.webp$/);
+    expect([img.getAttribute('width'), img.getAttribute('height'), img.getAttribute('loading')]).toEqual(['1672', '941', 'eager']);
+    expect(img.getAttribute('fetchpriority')).toBe('high');
+    expect(img.getAttribute('srcset')).toMatch(/hero-mobile\.webp 800w, .*hero\.webp 1672w$/);
+    expect(img.getAttribute('sizes')).toContain('100vw');
+    expect(img.getAttribute('decoding')).toBe('sync');
+    expect(img.className).not.toMatch(/object-cover/);
+    const hero = screen.getByTestId('hero-multiverse-portals');
+    const spots = ['explore', 'create', 'comic-lab'].map((id) => screen.getByTestId(`link-hero-${id}`));
+    for (const spot of spots) expect(spot.parentElement).toBe(hero);
+    expect(spots.map(s => s.querySelector('.portal-spot__mobile-name')?.textContent))
+      .toEqual(['1 · What If?', '2 · Make It Weird', '3 · Comic Lab']);
+    expect(spots.map((s) => s.className.match(/portal-spot--(\w+)/)?.[1])).toEqual(['explore', 'create', 'comic']);
+    const user = userEvent.setup();
+    spots[0].focus();
+    await user.tab();
+    expect(document.activeElement).toBe(spots[1]);
+    await user.tab();
+    expect(document.activeElement).toBe(spots[2]);
+  });
+
   it('uses document navigation for the Comic Lab entrance, not the ecosystem router', () => {
     mount('/', true);
     expectNativeNavigation(screen.getByRole('link', { name: 'App 3 — Comic Lab: The Character and Story Universe' }));

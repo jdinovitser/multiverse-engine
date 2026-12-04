@@ -1,0 +1,30 @@
+.portal-hero { position: relative; border-radius: 1.75rem; overflow: hidden; background: #0d0a24; border: 2px solid #7b5cff55; box-shadow: 0 30px 80px -30px #3a1d8f99; isolation: isolate; }
+.portal-hero__img { display: block; width: 100%; height: auto; aspect-ratio: 1672 / 941; transition: filter .5s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.portal-hero:has(.portal-spot:hover, .portal-spot:focus-visible) .portal-hero__img { filter: saturate(.75) brightness(.7); }
+.portal-spot { position: absolute; display: block; border-radius: 50%; min-width: 44px; min-height: 44px; outline: none; -webkit-tap-highlight-color: transparent; z-index: 2; }
+.portal-spot::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px dashed var(--spot); opacity: .55; animation: portal-breathe 3.6s ease-in-out infinite; transition: opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1.3); }
+.portal-spot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, transparent 55%, color-mix(in srgb, var(--spot) 45%, transparent) 72%, transparent 76%); opacity: 0; transform: scale(.92); transition: opacity .35s, transform .5s cubic-bezier(.2,.8,.2,1.3); backdrop-filter: brightness(1.45) saturate(1.3); -webkit-mask: radial-gradient(circle, #000 70%, transparent 71%); mask: radial-gradient(circle, #000 70%, transparent 71%); }
+.portal-spot:hover::after, .portal-spot:focus-visible::after { opacity: 1; transform: scale(1.04); }
+.portal-spot:hover::before, .portal-spot:focus-visible::before { opacity: 1; border-style: solid; transform: scale(1.06); animation: none; }
+.portal-spot:focus-visible::before { border-width: 4px; }
+.portal-spot--explore { --spot: #8fd8ff; left: 38.5%; top: 3.5%; width: 23%; height: 35%; }
+.portal-spot--create { --spot: #c78bff; left: 9.5%; top: 21%; width: 27.5%; height: 43%; }
+.portal-spot--comic { --spot: #ffab4a; left: 63%; top: 18.5%; width: 28%; height: 46%; }
+.portal-spot__tag { position: absolute; left: 50%; bottom: -.35rem; transform: translate(-50%, 100%); white-space: nowrap; display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .8rem; border-radius: 999px; background: #120c2ce6; color: #f4efff; border: 1.5px solid var(--spot); font-family: var(--font-mono, ui-monospace, monospace); font-size: .7rem; font-weight: 700; letter-spacing: .12em; transition: transform .35s cubic-bezier(.2,.8,.2,1.3), background .3s, color .3s; z-index: 3; }
+.portal-spot--explore .portal-spot__tag { bottom: auto; top: 100%; transform: translate(-50%, .9rem); }
+.portal-spot:hover .portal-spot__tag, .portal-spot:focus-visible .portal-spot__tag { background: var(--spot); color: #120c2c; }
+.portal-spot--explore:hover .portal-spot__tag, .portal-spot--explore:focus-visible .portal-spot__tag { transform: translate(-50%, .6rem) scale(1.05); }
+.portal-spot--create:hover .portal-spot__tag, .portal-spot--create:focus-visible .portal-spot__tag,
+.portal-spot--comic:hover .portal-spot__tag, .portal-spot--comic:focus-visible .portal-spot__tag { transform: translate(-50%, 85%) scale(1.05); }
+.portal-spot__go { opacity: .7; }
+.portal-spot__mobile-name { display: none; }
+@keyframes portal-breathe { 0%,100% { transform: scale(.98); opacity: .35; } 50% { transform: scale(1.03); opacity: .75; } }
+@media (max-width: 640px) {
+  .portal-hero { border-radius: 1rem; }
+  .portal-spot__tag { font-size: .66rem; padding: .35rem .5rem; letter-spacing: 0; }
+  .portal-spot__kind { display: none; }
+  .portal-spot__mobile-name { display: inline; }
+  .portal-spot__go { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .portal-spot::before { animation: none; } .portal-spot *, .portal-spot::after, .portal-hero__img { transition: none; } }
+html.calm .portal-spot::before { animation: none; }
