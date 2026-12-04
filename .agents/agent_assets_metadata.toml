@@ -56,3 +56,17 @@ mtime_ms = 1796345577118
 storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:d613108c-1122-4612-acf3-e23ddb02171a/b136e777-e4a1-47f0-b17c-20c50b95884b/3f651757-8a9f-4c00-af33-d84c3894a225"
 storage_version_token = "1796345744570883"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "NOyZvOH5nqHV47A-hDVy2"
+uri = "file://docs/demo-script-engine-first.md"
+type = "text"
+title = "Multiverse Engine — Revised Demo Script"
+description = "Approval draft: 320 spoken words, 2:45 storyboard, real product reveals and Kiro contribution evidence. No new video or audio generated."
+logical_id = "90d5305a-1c73-48ae-8044-841489449371"
+content_hash = "sha256:711e1a1a9d646ba7362a10d229498cddfb2bd4e5b28de32afada5fc6bbf8a581"
+size = 20660
+mtime_ms = 1796349650995
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:d613108c-1122-4612-acf3-e23ddb02171a/90d5305a-1c73-48ae-8044-841489449371/03d5f4fc-29a0-4867-806e-dbda3e03f25c"
+storage_version_token = "1796349655967501"
+content_type = "text/markdown"
