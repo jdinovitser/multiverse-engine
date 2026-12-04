@@ -70,3 +70,31 @@ mtime_ms = 1796349650995
 storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:d613108c-1122-4612-acf3-e23ddb02171a/90d5305a-1c73-48ae-8044-841489449371/03d5f4fc-29a0-4867-806e-dbda3e03f25c"
 storage_version_token = "1796349655967501"
 content_type = "text/markdown"
+
+[[outputs]]
+id = "Tvtm869XEm_LivnJyRE5k"
+uri = "file://docs/migrations/three-app-move-manifest.csv"
+type = "table"
+title = "Exact three-app file-move manifest"
+description = "286 existing files inventoried: 230 proposed moves and 56 retained paths, with current hashes and compatibility notes. No moves have been performed."
+logical_id = "aa7b13a2-c44b-4e9c-bb60-6dfc4837c3d5"
+content_hash = "sha256:44404c06be15fcffe18b300276491cbbc0b852ee97762e8dd7ef3d65b49f4e64"
+size = 85071
+mtime_ms = 1796401131830
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:d613108c-1122-4612-acf3-e23ddb02171a/aa7b13a2-c44b-4e9c-bb60-6dfc4837c3d5/c84138ff-d6d2-41d3-92a9-37014a9876bc"
+storage_version_token = "1796401386024699"
+content_type = "text/csv"
+
+[[outputs]]
+id = "8wwV2aewV3p4sDZ8ZK7Ge"
+uri = "file://docs/three-app-migration-plan.md"
+type = "text"
+title = "Three-app migration plan and baseline"
+description = "Proposed canonical tree, compatibility boundaries, new metadata, baseline results, rollback approach and approval gate."
+logical_id = "19a738c7-76a3-4f8b-90c4-cb132cb3e224"
+content_hash = "sha256:949bef69e278a9f14e2c5bfd1ec10b8b567cf07932322f7c457cd3ef2be6c3a5"
+size = 13966
+mtime_ms = 1796401359146
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:d613108c-1122-4612-acf3-e23ddb02171a/19a738c7-76a3-4f8b-90c4-cb132cb3e224/77cdacb4-2013-4394-aa6e-3442ac4a02bd"
+storage_version_token = "1796401386420686"
+content_type = "text/markdown"
