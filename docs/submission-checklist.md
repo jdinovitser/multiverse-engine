@@ -1,10 +1,10 @@
 # Submission gates — not an eligibility certificate
 
-Current evidence: [final submission validation](final-submission-validation.md),
+Current evidence: [final repository execution](final-repository-repair.md),
 [Kiro contribution](KIRO-CONTRIBUTION.md) and [three-app architecture](architecture.md).
 Historical pre-Kiro security/licensing findings remain in
-[release-readiness](release-readiness.md); this correction does not silently
-close them.
+[release-readiness](release-readiness.md). The new report distinguishes fresh
+zero-finding scans from unverified media/notice and eligibility claims.
 
 ## Confirmed artifacts and attribution
 
@@ -14,7 +14,7 @@ close them.
 - [x] Root `.kiro/` contains tracked specifications, task lists, steering and two
   actual guard configurations; it is not ignored.
 - [x] What If? and Make It Weird use the shared foundation, with separate actual
-  application homes and browser entries in the reviewed local source.
+  application homes, individual build commands and browser entries.
 - [x] Comic Lab is an equal flagship, independently bundled with its own engine
   and browser-only collection.
 - [x] Generic strategy runner/registry and an unrelated working starter exist.
@@ -23,14 +23,18 @@ close them.
 - [x] Two guard JSON files are present; **hook execution is not claimed**.
 - [x] A local narrated 2:50 MP4 has been exported and technically checked.
   It is not represented as a public YouTube upload.
-- [x] Requested frozen install, production build, **325 automated tests** and
-  the focused three-app browser tour passed; exact scope and limits are recorded
-  in the final validation report. This does not close the separate items below.
+- [x] Frozen install/root build passed in a clean Git checkout. **331 unique tests**
+  passed across the clean-checkout suite and subsequent team UI guards, with
+  scope recorded in the execution report. Public three-app save/reload checks
+  and the narrow team-save/cast follow-up passed.
+- [x] Fresh dependency scan returned zero advisories after bounded remediation;
+  static/privacy scans and redacted Gitleaks runs returned zero findings.
+- [x] Owner approved both GitHub branch updates and explicitly authorized the
+  subsequent implementation/synchronization. Verify final refs against the
+  execution handoff, not an old local-only status message.
 
 ## Required before submission
 
-- [ ] Approve the final diff and intended source synchronization/main merge.
-  Public remote main is not assumed to contain unpushed local changes.
 - [ ] Resolve any original-browser historical-data preservation claim; a
   fresh-context pass is not blanket approval of inaccessible earlier collections.
 - [ ] Review any live-site copy/source-version discrepancy; deployment is a
@@ -38,8 +42,8 @@ close them.
 - [ ] Finish a human watch/listen of the new video and approve its editorial cut.
 - [ ] Upload the approved demo to **public YouTube** and put the real URL on
   Devpost. Duration must remain below three minutes.
-- [ ] Resolve or explicitly review outstanding dependency/media/notice findings;
-  this documentation correction is not a new security or licensing clearance.
+- [ ] Resolve or explicitly review media rights and third-party notices;
+  zero security findings are not legal clearance.
 - [ ] Disclose prior work and asset origins accurately. The first visible Git
   timestamp alone does not prove that every source/asset was newly created.
 - [ ] Verify install/run instructions from a fresh GitHub checkout; a frozen

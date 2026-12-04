@@ -97,7 +97,9 @@ navigation/Comic Lab/bundle suites in that sandbox. Its React stubs are not a
 real React typecheck. Later Replit reports establish those checks separately.
 Do not add historical totals together or credit Replit's execution to Kiro.
 
-Current commands/results: [final submission validation](final-submission-validation.md).
+Current commands/results: [final repository execution](final-repository-repair.md).
+The preceding [submission correction](final-submission-validation.md) records
+its own earlier 325-test snapshot, not the latest test count.
 Earlier evidence: [Phase 1](phase-1-validation.md),
 [Phase 2](phase-2-validation.md) and [source migration](three-app-migration-validation.md).
 
@@ -110,8 +112,9 @@ flagship with its own domain engine and browser-only storage, not a third
 shared-runner consumer.
 
 Fresh-context journeys do not verify the original user's historical cookie- or
-browser-owned collection. A frozen install in this prepared workspace is not a
-fresh GitHub checkout. Original creation/asset history cannot be established by
+browser-owned collection. Clean-checkout and post-push verification scopes are
+recorded in the current execution report; they are not Kiro sandbox results.
+Original creation/asset history cannot be established by
 the first visible Git timestamp alone. No new session recordings, legal clearance
 or organizer eligibility decision is implied.
 

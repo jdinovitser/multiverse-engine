@@ -11,7 +11,7 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    include: ['src/navigation.test.tsx'],
+    include: ['src/navigation.test.tsx', 'src/teams.test.tsx'],
     clearMocks: true,
   },
 });

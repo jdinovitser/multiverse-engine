@@ -1,7 +1,7 @@
 - [App Storage SDK compatibility](storage-sdk-compatibility.md) — preserve the template's compatible SDK family; newer storage/auth majors broke the sidecar client.
 - [Atomic session actions](atomic-session-actions.md) — add content and reset its input in one update; a stale second snapshot can silently erase the new content.
 - [Bundle splitting tradeoffs](bundle-splitting.md) — prefer demand-based feature boundaries over forced vendor groups; compare startup dependency closures, not just entry files.
-- [Fixed controls and page motion](fixed-controls-and-page-motion.md) — verify fixed actions and sticky navigation in real phone viewports, including after scrolling.
+- [Fixed controls and page motion](fixed-controls-and-page-motion.md) — verify controls after scrolling; confirm actual save-click delivery before diagnosing data loss.
 - [Development workflow](development-workflow.md) — Replit stays primary; GitHub provides access for Kiro-assisted work on this existing project.
 - [JSX test configuration](jsx-test-configuration.md) — custom TSX test configs must include dependency source trees outside their own directory.
 - [Demo creative direction](demo-creative-direction.md) — lead with Possibility Engine, product outcomes and Kiro's role; prioritize wow moments over technical explanation.

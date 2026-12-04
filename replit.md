@@ -35,7 +35,8 @@ All app entrances need clearly bounded boxes in different colors and prominent n
 
 - `pnpm test:navigation` runs launcher/navigation suites for both frontends plus the architecture interaction and source-evidence checks; no running API, build, `PORT`, or `BASE_PATH` is required.
 - Each frontend also supports `pnpm --filter @workspace/multiverse-engine test:navigation` or `pnpm --filter @workspace/comic-lab test:navigation`.
-- These checks render the real homepage and shells with Wouter memory routing. They cover the three entrances, full app names, canonical destinations, native cross-artifact links, separate workspace tools, current-route aliases, All apps returns, keyboard-operated mobile menus, and skip links. They do not test save safety or delayed Storyteller loading.
+- These checks render the real homepage and shells with Wouter memory routing. They cover the three entrances, full app names, canonical destinations, native cross-artifact links, separate workspace tools, current-route aliases, All apps returns, keyboard-operated mobile menus, and skip links. The navigation assertions do not cover Explore/Create save safety or delayed Storyteller loading.
+- The command also runs Comic Lab team save/reload and failed-write preservation regressions with its real provider and isolated jsdom storage. These are not browser-layout checks or Explore/Create save-safety coverage.
 - The component environment does not apply responsive styles or verify server-side deep-link fallbacks; it checks menu state, accessible names, keyboard activation, and navigation behavior rather than browser layout.
 
 ## Product constraints
